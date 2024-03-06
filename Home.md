@@ -8,7 +8,7 @@ To learn more about the language, read the language documentation in order:
 
 ## Syntax
 - [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
-- [Shelves](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
+- [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
 - [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
 - [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
 - [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
