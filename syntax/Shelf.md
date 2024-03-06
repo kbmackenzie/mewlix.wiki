@@ -4,6 +4,8 @@ Due to its nature as a **persistent data structure**, a shelf behaves like a *'v
 - Shelves are **immutable**.
 - Any operations on a shelf will create a new shelf, preserving its previous version.
 
+![Looping animation of a cat resting on a shelf.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-shelf.webp)
+
 > "A new shelf is created every time? Wouldn't that make the operation O(n)?"
 
 No, thankfully! Mewlix's shelves are implemented as singly-linked lists with immutable nodes behind the scenes, and all of the basic shelf operations (`push`, `knock over` and `peek`) operate only on the 'top' of the list. Shelves will share nodes, which is perfectly fine to do, as nodes are immutable.

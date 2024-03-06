@@ -1,6 +1,6 @@
 In Mewlix, a module is called a **yarn ball**. 
 
-> [todo: image of a cat playing with a yarn ball]
+![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-yarnball.webp)
 
 Yarn balls have **string keys**, which you can use to identify them. To set the **string key** for a given yarn ball, include the `yarn ball` declaration at the top of your file:
 ```mewlix
@@ -65,7 +65,7 @@ takes foo
 ```
 Trying to import either of these yarn balls will lead to a stack overflow, as they recursively import each other, without end.
 
-> [todo: image of cats chasing each other through a portal]
+![Looping animation of a cartoon cat falling through a portal.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-portal.webp)
 
 A workaround for this issue is to use **nested imports**:
 ```mewlix
