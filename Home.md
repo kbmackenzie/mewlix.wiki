@@ -7,22 +7,22 @@ As most esoteric programming languages, Mewlix was created to be fun and whimsic
 To learn more about the language, read the language documentation in order:
 
 ## Syntax
-- [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
-- [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
-- [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
-- [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
-- [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
-- [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
-- [Yarn Balls](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
+1. [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
+2. [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
+3. [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
+4. [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
+5. [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
+6. [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
+7. [Yarn Balls](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 ## Compilation
-- [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
-- [Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
+1. [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
+2. [Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
 
 ## Standard Library
-- [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
-- [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
-- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
+1. [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
+2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
+3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
 ## Miscellaneous
-- [Creating Language Extensions](#)
+1. [Creating Language Extensions](#)
