@@ -65,9 +65,9 @@ This function expends a valid hex code as argument.
 
 ----
 
-### console.hide_prompt
+### console.see_prompt
 **type:** *(boolean) -> nothing*
 
-Hide the virtual console prompt message. When enabled, the prompt message will not be displayed.
+Sets whether or not to show the virtual console's prompt message.
 
 This function's effects only apply to lines added *after* it was called.
