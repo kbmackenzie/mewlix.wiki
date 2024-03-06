@@ -57,6 +57,8 @@ A list of paths for your project's source files. Instead of listing individual f
 
 **Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your source files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
+![Looping animation of a cartoon cat falling through a portal.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-portal.webp)
+
 ### Assets
 A list of paths for your project's 'assets': any file or directory you wish to include in the compiled project. When you build a project, all asset files are copied to the `output/` folder. If you include a directory in this list, the entire directory (and all of its subdirectories) are copied recursively.
 
