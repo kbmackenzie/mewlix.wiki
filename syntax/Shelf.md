@@ -59,7 +59,7 @@ If you wish to iterate over a shelf, use the `it's raining/catch` statement. To 
 ### Indexing / Lookup
 As shelves are a stack-like, LIFO data structure, indexing into a shelf requires traversing it, which makes it an O(n) operation. For this reason, you should almost never index into a shelf.
 
-If you **really** want to, however, the `std.poke` function from the base library will let you do it.
+If you **really** want to, however, the [std.poke](https://github.com/KBMackenzie/mewlix/wiki/std#stdpoke) function from the base library will let you do it.
 
 ### Higher Order Functions: `map()`, `filter()`, `fold()`
 The base library includes a few higher order functions for working with shelves in a simple and concise way; namely [map](https://github.com/KBMackenzie/mewlix/wiki/std#stdmap), [filter](https://github.com/KBMackenzie/mewlix/wiki/std#stdfilter) and [fold](https://github.com/KBMackenzie/mewlix/wiki/std#stdfold).
