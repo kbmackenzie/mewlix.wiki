@@ -5,7 +5,10 @@ A variable is declared with the `mew` keyword:
 ```mewlix
 mew foo = ":3"
 ```
-A variable is always local to the block it was declared in.
+A few things you should know about variables in Mewlix are:
+- A variable is always local to the block it was declared in.
+- You cannot reference a variable before creating it.
+- Variables do not have types, and can contain values of any type.
 
 ## Functions
 A function is declared with the `=^.x.^=` statement:
@@ -56,15 +59,15 @@ meowmeow
 ```
 
 ## Loops
-A simple `while` loop can be written with the `stare while` statement:
+A simple *'while'* loop can be written with the `stare while` statement:
 ```mewlix
 stare while x > 0
   x = x - 1
 meowmeow
 ```
-This is all you need; any other loop can be created from this `while`-like loop.
+This is all you need; any other kind of loop can be created from a *'while'* loop.
 
-For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop. It works similarly to a `foreach` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item:
+For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop. It works similarly to a `foreach` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item.
 ```mewlix
 mew kitties = [1, 2, 3]
 

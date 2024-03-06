@@ -2,7 +2,7 @@ Mewlix is a cat-themed esoteric programming language. It's dynamically typed and
 
 Like most esoteric programming languages, Mewlix was designed primarily for entertainment purposes, and should not be used in production.
 
-A Mewlix file should be encoded in UTF8 and should have the `.mews` extension.
+A Mewlix source file should be an UTF-8 text file and should have the `.mews` extension.
 
 To learn more about the language, read the language documentation in order:
 
