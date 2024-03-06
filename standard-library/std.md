@@ -24,9 +24,9 @@ Trims any whitespace at the start and end of a string.
 **type:** *(string, number, number) -> string*
 
 Gets a substring from a string. It expects the following arguments:
-1. The original string. *(required)*
-2. The start index. *(required)*
-3. The end index; non-inclusive. *(required)*
+1. The original string.
+2. The start index.
+3. The end index; non-inclusive.
 
 ```mewlix
 std.tear("cat", 1, 2)       -- "a"
