@@ -1,4 +1,3 @@
-# Clowders
 Mewlix has supported for select few features from object-oriented programming: namely, classes and inheritance.
 
 In Mewlix, classes are called **clowders**. If you're wondering: [a clowder is a group of cats](https://www.merriam-webster.com/dictionary/clowder)!
@@ -22,7 +21,7 @@ The `home` keyword can be used inside methods to refer to the clowder instance t
 
 A clowder instance's methods are always statically bound to the instance that owns them. This means assigning a clowder instance's method to another box will **not** change the value of `home`; the `home` keyword of a method will always refer to the clowder instance that owns it.
 
-#### Inheritance
+## Inheritance
 When defining a clowder, we can specify inheritance with the `is` keyword:
 ```mewlix
 clowder Charlie is Cat
@@ -42,5 +41,5 @@ meow charlie.introduction()
 -- prints: "meow, i'm charlie"
 ```
 
-#### Instantiation
+## Instantiation
 You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions).

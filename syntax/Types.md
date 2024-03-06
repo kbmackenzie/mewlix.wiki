@@ -1,4 +1,3 @@
-# Types
 Mewlix has five primitive types and two reference types, along with the `nothing` type, which represents the absence of any value.
 
 | Type      | Behavior       | Description                          |
@@ -22,7 +21,7 @@ true        -- type: "boolean"
 nothing     -- type: "nothing"
 ```
 
-### Type Conversions
+## Type Conversions
 Mewlix performs **no implicit type conversions** in operations, with *very few exceptions*. This is because the author believes implicit type conversions are the devil and should be avoided at all costs—even in a very silly cat-themed esolang.
 
 As an example, basic arithmetic operations like addition (`+`) and multiplication (`*`) will only accept __numbers__, throwing an exception on any other value.
@@ -33,12 +32,12 @@ The only places where type conversion occurs in Mewlix are as follows:
 - The `!` operator, which always converts its operand to a boolean value before negating it.
 - The `meow` expression, which must always convert its value to a string before displaying it.
 
-### Truthy Values
+## Truthy Values
 In Mewlix, a *truthy* value is any value that's considered 'true' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `true`. 
 
 All values in Mewlix are truthy except `false` and `nothing`, which are *falsey* values. They're considered 'false' in a condition expression, and return `false` when converted to a boolean.
 
-### String Concatenation (`..`)
+## String Concatenation (`..`)
 As a side note, the `+` operator can't be used for concatenating strings like in other languages. This is __by design.__ You should instead use the `..` operator:
 ```mewlix
 "hello" + "world"  -- Bad!
@@ -57,7 +56,7 @@ nothing .. []        -- "nothing[]"
 
 It's heavily inspired by Lua's `..` operator. You can read about Lua's `..` operator [here](https://www.lua.org/pil/3.4.html)!
 
-### The 'unrecognized' type
+## The 'unrecognized' type
 At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
 ```lua
 takes tutorial

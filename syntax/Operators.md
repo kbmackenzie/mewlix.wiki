@@ -1,4 +1,3 @@
-# Operators
 Mewlix operators, listed in order of precedence, from highest to lowest:
 
 | Operator     | Type    | Description                                                                    |

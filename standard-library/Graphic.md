@@ -1,9 +1,8 @@
-# Graphic
 The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
 
 The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!
 
-### `meow` and `listen`
+## `meow` and `listen`
 When using the `graphic` project mode, the `meow` and `listen` expressions gain special definitions:
 
 - The `meow` expression writes text to the canvas. The text options for the `meow` statement—such as font, color and alignment—can be set with the `meow_options()` function from `std.graphic`.
@@ -16,15 +15,19 @@ The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 ca
 
 In addition to (x, y) coordinates, the pixel canvas can be divided into a *grid* of 16 x 16 pixel tiles, with 8 rows and 8 columns. The `std.graphic` yarn ball provides a way of converting from (x, y) coordinates to grid slots and vice versa.
 
-## The `std.graphic` Yarn Ball
+# The `std.graphic` Yarn Ball
 The `std.console` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
 It includes a number of functions for writing to the console and otherwise manipulating the console window:
+
+----
 
 ### graphic.init
 **type:** *(() -> nothing) -> nothing*
 
 Initialize the canvas, passing your game loop function as argument.
+
+----
 
 ### graphic.delta
 **type:** *() -> number*
@@ -32,6 +35,8 @@ Initialize the canvas, passing your game loop function as argument.
 Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
 
 **Note:** This function should only ever be called inside of the game loop passed to `init()`.
+
+----
 
 ### graphic.load
 **type:** *(string, string, box?) -> nothing*
@@ -58,12 +63,16 @@ graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
 
 **Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
 
+----
+
 ### graphic.thumbnail
 **type:** *(() -> nothing) -> nothing*
 
 Accepts a callback function for drawing a *'thumbnail'* for the game while it's waiting for permission to start.
 
 The thumbnail will be shown at the start, behind the *'click to start'* graphic.
+
+----
 
 ### graphic.spritesheet
 
@@ -80,6 +89,8 @@ Each sprite is bound to a string key defined as `base .. "-" .. n`, where `base`
 
 See [this example project](todo) for a simple and clear showcase of how to use this function.
 
+----
+
 ### graphic.draw
 **type:** *(string, number, number) -> nothing*
 
@@ -87,6 +98,8 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 1. A string key associated with an already-loaded sprite.
 2. The x coordinate to draw the sprite in.
 3. The y coordinate to draw the sprite in.
+
+----
 
 ### graphic.write
 **type:** *(any, number, number, box?) -> nothing
@@ -105,6 +118,8 @@ The optional box parameter can contain any of these fields:
 - base: A string defining the text baseline. Choose from 'top', 'middle' and 'bottom'.
 You can omit any of the options above from the box, and a default value will be used for the omitted field.
 
+----
+
 ### graphic.measure_text
 **type:** *(any, box?) -> number*
 
@@ -115,6 +130,8 @@ It accepts the following arguments:
 2. An optional box holding a number of text options.
 
 The optional box parameter follows the same rules as the one in [graphic.write](#graphicwrite).
+
+----
 
 ### graphic.meow_options
 **type:** *(box) -> nothing*
@@ -127,6 +144,8 @@ Additionally, the box parameter expected by this function can also contain any o
 - x: The x coordinate to use when drawing the text. Defaults to 0.
 - y: The y coordinate to use when drawing the text. Defaults to 0.
 
+----
+
 ### graphic.key_pressed
 **type:** *(string) -> boolean*
 
@@ -136,12 +155,16 @@ Its argument should be a string identifying the key to listen to. For most keys 
 
 The [graphic.keys](#graphic.keys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
 
+----
+
 ### graphic.key_down
 **type:** *(string) -> boolean*
 
 Asks whether a key is being pressed. Triggers multiple times until the key is released.
 
 Its argument follows the same rules as the argument for [graphic.key_pressed](#graphickey_pressed).
+
+----
 
 ### graphic.keys
 **type:** *box*
@@ -158,35 +181,49 @@ The included keys are:
 | `keys.up`    | The up arrow key.    |
 | `keys.down`  | The down arrow key.  |
 
+----
+
 ### graphic.play_music
 **type:** *(string) -> nothing*
 
 Begin playing an already-loaded music track on loop.
+
+----
 
 ### graphic.play_sfx
 **type:** *(string) -> nothing*
 
 Play an already-loaded sound once.
 
+----
+
 ### graphic.volume
 **type:** *(number) -> nothing*
 
 Sets the master volume. It accepts a numeric value between 0 and 100.
+
+----
 
 ### graphic.music_volume
 **type:** *(number) -> nothing*
 
 Sets the music volume. It accepts a numeric value between 0 and 100.
 
+----
+
 ### graphic.sfx_volume
 **type:** *(number) -> nothing*
 
 Sets the SFX volume. It accepts a numeric value between 0 and 100.
 
+----
+
 ### graphic.stop_music
 **type:** *() -> nothing*
 
 Stops all music.
+
+----
 
 ### graphic.lerp
 **type:** *(number, number, number) -> number*
@@ -195,6 +232,8 @@ A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) fun
 1. A start value.
 2. An end value.
 3. An interpolation value between the two numbers.
+
+----
 
 ### graphic.Vector2
 **clowder constructor:** *(number, number) -> box*
@@ -214,6 +253,8 @@ It contains the following methods:
 | distance | *(Vector2) -> Vector2*          | Distance between two points.                                        |
 | clamp    | *(Vector2, Vector2) -> Vector2* | Clamp the Vector2's `x` and `y` coordinates.                        |
 
+----
+
 ### graphic.Rectangle
 **clowder constructor:** *(number, number, number, number) -> box*
 
@@ -231,6 +272,8 @@ It contains the following methods:
 | contains | *(Vector2) -> boolean*   | Asks whether a point is inside a Rectangle.         |
 | collides | *(Rectangle) -> Vector2* | Asks whether a Rectangle is colliding with another. |
 
+----
+
 ### graphics.GridSlot
 **clowder constructor:** *(number, number) -> box*
 
@@ -247,15 +290,21 @@ It contains the following methods:
 |----------|-----------------|-----------------------------------------|
 | position | *() -> Vector2* | Get the world position for a grid slot. |
 
+----
+
 ### graphics.grid_slot
 **type:** *(box) -> box*
 
 Converts a [Vector2](#graphicsVector2) world point to a grid slot stored as a [GridSlot](#graphicsGridSlot) box.
 
+----
+
 ### graphics.slot_point
 **type:** *(box) -> box*
 
 Converts a [GridSlot](#graphicsGridSlot) grid slot to a world point stored as a [Vector2](#graphicsVector2) box.
+
+----
 
 ### graphics.Color
 **clowder constructor:** *(number, number, number, number?) -> box*
@@ -275,6 +324,8 @@ It contains the following methods:
 |--------|----------------|--------------------------------------------------------|
 | alpha  | *() -> number* | Get the alpha byte value for the color, from 0 to 255. |
 | to_hex | *() -> string* | Get the stored color represented as a hex color code.  |
+
+----
 
 ### graphics.from_hex
 **type:** *(string) -> box*

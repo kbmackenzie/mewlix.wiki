@@ -1,17 +1,22 @@
-# The `std` Yarn Ball
 Mewlix's standard library's core is the `std` yarn ball, containing functions for type conversion, string manipulation and mathematical operations.
 
 All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
+
+----
 
 ### std.purr
 **type:** *(any) -> string*
 
 Converts any value to a string.
 
+----
+
 ### std.trim
 **type:** *(string) -> string*
 
 Trims any whitespace at the start and end of a string.
+
+----
 
 ### std.tear
 **type:** *(string, number, number) -> string*
@@ -26,15 +31,21 @@ std.tear("cat", 1, 2)       -- "a"
 std.tear("esoteric", 0, 3)  -- "eso"
 ```
 
+----
+
 ### std.push_down
 **type:** *(string) -> string*
 
 Converts a string to all lowercase.
 
+----
+
 ### std.push_up
 **type:** *(string) -> string*
 
 Converts a string to all uppercase.
+
+----
 
 ### std.poke
 **type:** ((shelf | string), number) -> (shelf | string)
@@ -54,6 +65,8 @@ std.poke(["a", "b", "c"], 2)  -- "a"
 std.poke("cat", 2)            -- "t"
 ```
 
+----
+
 ### std.nuzzle
 **type:** *(any) -> boolean*
 
@@ -65,10 +78,14 @@ In practice, all values in Mewlix are truthy except for `false` and `nothing`.
 
 Read the [documentation page for truthy values and type conversion](https://github.com/KBMackenzie/mewlix/wiki/Types#truthy-values) to learn more.
 
+----
+
 ### std.empty
 **type:** *((shelf | string)) -> boolean*
 
 Checks if a shelf or string is empty and returns `true` if it is.
+
+----
 
 ### std.join
 **type:** *((shelf | string), (shelf | string)) -> (shelf | string)
@@ -82,10 +99,14 @@ std.join([1, 2, 3], [4, 5, 6])  -- [1, 2, 3, 4, 5, 6]
 std.join("foo", "foo")          -- "foofoo"
 ```
 
+----
+
 ### std.reverse
 **type:** *((shelf | string)) -> (shelf | string)*
 
 Reverses a shelf or a string.
+
+----
 
 ### std.slap
 **type:** *((number | string | boolean)) -> number*
@@ -96,20 +117,28 @@ Converts a value to a number. It has a special behavior for each type:
 3. Strings are parsed. If a string can be parsed as a number, that number is returned. An exception is thrown otherwise.
 4. Any other value results in an exception being thrown.
 
+----
+
 ### std.round
 **type:** *(number) -> number*
 
 Rounds a number to its nearest integer.
+
+----
 
 ### std.floor
 **type:** *(number) -> number*
 
 Rounds down a number.
 
+----
+
 ### std.ceiling
 **type:** *(number) -> number*
 
 Rounds up a number.
+
+----
 
 ### std.clamp
 **type:** *(number, number, number) -> number*
@@ -124,6 +153,8 @@ std.clamp(30, 0, 20)    -- 10
 std.clamp(-2, 0, 20)    -- 0
 std.clamp(10, 0, 20)    -- 10
 ```
+
+----
 
 ### std.count
 **type:** *(number, number?) -> shelf*
@@ -140,6 +171,8 @@ std.count(1, 3)   -- [1, 2, 3]
 std.count(3, 1)   -- [3, 2, 1]
 std.count(1, 1)   -- [1]
 ```
+
+----
 
 ### std.map
 **type:** *(shelf, (any) -> any) -> shelf*
@@ -159,6 +192,8 @@ Filters elements in the shelf by a predicate. Returns a new shelf.
 std.filter([1, 2, 3, 4], =^*x*^= (x) => x % 2 == 0) -- [2, 4]
 ```
 
+----
+
 ### std.fold
 **type:** *(shelf, any, (any, any) -> any) -> shelf*
 
@@ -175,6 +210,8 @@ A fold is a little hard to explain concisely, so I won't bother to explain it he
 std.fold([1, 2, 3], 0, =^*x*^= (acc, x) => acc + x) -- 6
 ```
 
+----
+
 ### std.zip
 **type:** *(shelf, shelf) -> shelf*
 
@@ -182,6 +219,8 @@ Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
 ```
 std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 2, second: 4 ]]
 ```
+
+----
 
 ### std.tuple
 ***type:** (any, any) -> box
@@ -208,6 +247,8 @@ mew table = std.table()   \
   .add("two"  , 2)        \
   .add("three", 3)
 ```
+
+----
 
 ### std.set
 **type:** *() -> box*

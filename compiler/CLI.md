@@ -1,4 +1,3 @@
-# Command-Line Interface
 Mewlix's compiler has a very developed command-line interface, with the following commands available:
 | Command   | Description                                                 |
 |-----------|-------------------------------------------------------------|
@@ -30,7 +29,7 @@ Available commands:
 
 ... And a detailed `--help` message for every command available, too:
 
-#### `new --help`
+### `new --help`
 ```
 Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-l|--library)]
 
@@ -43,7 +42,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-#### `build --help`
+### `build --help`
 ```
 Usage: mewlix build [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                     [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -66,7 +65,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-#### `run --help`
+### `run --help`
 ```
 Usage: mewlix run [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                   [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -90,7 +89,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-#### `package --help`
+### `package --help`
 ```
 Usage: mewlix package [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                       [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -113,7 +112,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-#### `clean --help`
+### `clean --help`
 ```
 Usage: mewlix clean [-s|--standalone]
 
@@ -124,16 +123,16 @@ Available options:
   -h,--help                Show this help text
 ```
 
-### Compilation Options
+## Compilation Options
 Mewlix's compiler accepts a number of options for the `build`, `run` and `package` commands:
 
-#### `-q` / `--quiet`
+### `-q` / `--quiet`
 Silence log messages. The compiler won't log anything to `stdout` when you use this flag.
 
 **Note:** Any error messages will still be logged to `stderr`!
 
 ----
-#### `--no-std`
+### `--no-std`
 Tells the compiler not to implicitly import the `std` module when compiling yarn balls.
 
 You can do this if you wish to manually import the `std` module with an alias to avoid possible name conflicts, as such:
@@ -142,7 +141,7 @@ takes std as _std
 ```
 
 ----
-#### `--no-readme`
+### `--no-readme`
 Tells the compiler not to generate a `README.md` file when building a project.
 
 #### `-s` / `--standalone`

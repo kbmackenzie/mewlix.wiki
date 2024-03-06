@@ -1,4 +1,3 @@
-## Yarn Ball
 In Mewlix, a module is called a **yarn ball**. 
 
 > [todo: image of a cat playing with a yarn ball]
@@ -31,7 +30,7 @@ takes std.graphic
 takes very_long_name
 ```
 
-### Imports Are Read-Only
+## Imports Are Read-Only
 When you import a yarn ball, all of its fields are **read-only**. This is by design.
 
 You cannot do something like this by default: 
@@ -41,15 +40,15 @@ tutorial.foo = ':3' -- MewlixError: [TypeMismatch] Yarn ball fields are read-onl
 ```
 You're still free to export setters for fields in a yarn ball. Those will work fine.
 
-### Exporting Values
+## Exporting Values
 A yarn ball always exports all of its top-level bindings. No explicit 'export'-like statement is required.
 
-### Implicit Imports
+## Implicit Imports
 The compiler implicit imports the `std` yarn ball on every module when it compiles them. There's a reason why: the `std` yarn ball contains functions that cover for Mewlix's limitations, such as string manipulation. [Read the documentation for the `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std) for more information.
 
 To keep this from happening, you can pass in the `--no-std` flag to the compiler. You can read the [documentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI) to learn more.
 
-### Circular Imports
+## Circular Imports
 Mewlix does not allow circular imports. Two yarn balls cannot recursively import each other: This will lead to a stack overflow error.
 
 As an example, given two yarn balls `foo.mews` and `bar.mews`:

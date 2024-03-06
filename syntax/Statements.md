@@ -1,14 +1,13 @@
-# Statements
 Mewlix has a collection of cat-themed statement blocks.
 
-### Variable Declaration
+## Variable Declaration
 A variable is declared with the `mew` keyword:
 ```mewlix
 mew foo = ":3"
 ```
 A variable is always local to the block it was declared in.
 
-### Functions
+## Functions
 A function is declared with the `=^.x.^=` statement:
 ```mewlix
 =^.x.^= sum(a, b)
@@ -17,10 +16,10 @@ meowmeow
 ```
 A function always returns a value in Mewlix. If no value is explicitly returned, the function returns `nothing`.
 
-#### Bring
+### Bring
 The `bring` statement is used to return values from functions. If no value is passed to `bring` , it returns `nothing`.
 
-### Clowders
+## Clowders
 A clowder—the cat-oriented equivalent of a class—can be created with the `clowder` statement:
 ```mewlix
 clowder Animal
@@ -35,7 +34,7 @@ meowmeow
 ```
 To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders).
 
-### Control Flow
+## Control Flow
 A simple *'if/else'* conditional can be written with a `peek/otherwise` statement:
 ```mewlix
 peek if x < 10
@@ -56,7 +55,7 @@ otherwise
 meowmeow
 ```
 
-### Loops
+## Loops
 A simple `while` loop can be written with the `stare while` statement:
 ```mewlix
 stare while x > 0
@@ -82,13 +81,13 @@ meowmeow
 In the example above, a new item from the shelf is bound to the identifier "kitty" in each iteration of the loop.
 The choice of "kitty" for that identifier is purely thematic; any identifier can be used.
 
-#### Catnap
+### Catnap
 The `escape` keyword can be used to exit a loop early. It's equivalent to the `break` keyword in C-family languages.
 
-#### Break
+### Break
 The `catnap` keyword can be used to end an iteration early. It's equivalent to the `continue` keyword in C-family languages.
 
-### Assert
+## Assert
 The `assert` statement can be used to, as the name implies, make assertions about code: 
 ```lua
 assert x == 2 

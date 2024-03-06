@@ -1,4 +1,3 @@
-# Shelves
 Mewlix doesn't have arrays nor lists. Instead, it has `shelves`—a stack-like, LIFO [persistent data structure](https://en.wikipedia.org/wiki/Persistent_data_structure) with O(1) appending and O(1) deletion operations.
 
 Due to its nature as a **persistent data structure**, a shelf behaves like a **'value type'**:
@@ -13,7 +12,7 @@ Thus, the time complexity of these three basic operations is O(1).
 
 The compiler ensures no in-place mutation is allowed in shelves, including property assignment. You cannot assign properties to a shelf.
 
-### Basic Operations
+## Basic Operations
 There are three basic operations you can perform on shelves:
 
 **push:** Inserts the left operand to the top of the shelf. The right operand is expected to be a shelf.
@@ -34,21 +33,21 @@ meow knock over ["apple", "banana", "guava"]
 -- prints: ["apple", "banana"]
 ```
 
-### Additional Operations
+## Additional Operations
 An explanation for additional operations one might want to perform on shelves, and their peculiarities:
 
-#### Length (`...?`):
+### Length (`...?`):
 The length operator (`...?`) can be used to get the length of a shelf. The operation is O(n), as the entire shelf must be traversed. The result is not cached, so you should cache it yourself!
 
 As getting the length of a shelf is an O(n) operation, you should not perform it inside of a loop.
 If you wish to iterate over a shelf, use the `it's raining/catch` statement. [Read the documentation for it here](https://github.com/KBMackenzie/mewlix/wiki/Statements#loops).
 
-#### Indexing / Lookup
+### Indexing / Lookup
 As shelves are a stack-like, LIFO data structure, indexing into a shelf requires traversing it, which makes it an O(n) operation. For this reason, you should almost never index into a shelf.
 
 If you **really** want to, however, the `std.poke` function from the base library will let you do it.
 
-#### Higher Order Functions: `map()`, `filter()`, `fold()`
+### Higher Order Functions: `map()`, `filter()`, `fold()`
 The base library includes a few higher order functions for working with shelves in a simple and concise way; namely [map](https://github.com/KBMackenzie/mewlix/wiki/std#stdmap), [filter](https://github.com/KBMackenzie/mewlix/wiki/std#stdfilter) and [fold](https://github.com/KBMackenzie/mewlix/wiki/std#stdfold).
 
 ~~Mewlix was written by a functional programming addict. This was inevitable.~~
