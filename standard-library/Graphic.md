@@ -1,3 +1,5 @@
+# Graphic (template)
+
 The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
 
 The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!

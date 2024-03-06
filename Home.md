@@ -6,7 +6,7 @@ A Mewlix file should be encoded in UTF8 and should have the `.mews` extension.
 
 To learn more about the language, read the language documentation in order:
 
-#### Syntax
+## Syntax
 - [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
 - [Shelves](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
 - [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
@@ -15,14 +15,14 @@ To learn more about the language, read the language documentation in order:
 - [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
 - [Yarn Balls](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
-#### Compilation
+## Compilation
 - [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
 - [Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
 
-#### Standard Library
+## Standard Library
 - [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
 - [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 - [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
-#### Miscellaneous
+## Miscellaneous
 - [Creating Language Extensions](#)
