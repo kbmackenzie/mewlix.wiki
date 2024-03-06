@@ -8,7 +8,7 @@ Mewlix's compiler has a very developed command-line interface, with the followin
 | `package` | Package a Mewlix project's build output into a `.zip` file. |
 | `clean`   | Clean the project directory.                                |
 
-Read the [documentation page for project files](./project.md) to know more about each of these compiler options.
+Read the [documentation page for project files](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
 
 ## Getting Help
 The Mewlix compiler includes a detailed `--help` message explaining its commands:

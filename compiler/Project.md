@@ -8,7 +8,7 @@ You can **create a new project** in your current directory with the `mewlix new`
 ```bash
 mewlix new example-project
 ```
-To know more, read the [dpcumentation page for the command-line interface](./cli.md).
+To know more, read the [dpcumentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
 When you create a new project, a `.mewlix` project file will be added to your current directory. The project file will have the same name as your project, and the `.mewlix` extension.
 
@@ -43,7 +43,7 @@ There are **three** available project modes:
 | graphic | The graphic frontend template will be used for your project. |
 | library | No frontend template will be used for your project.          |
 
-To learn more, read the documentation page for the [console](../standard-library/console.md) and [graphic](../standard-library/graphic.md) templates!
+To learn more, read the documentation page for the [console](https://github.com/KBMackenzie/mewlix/wiki/Console) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/Graphic) templates!
 
 #### Entrypoint
 The string key for your project's main yarn ball: the yarn ball that will be evaluated first at runtime. This field is optional, and its default key is `main`.
@@ -88,7 +88,7 @@ const math = Mewlix.wrap(globalThis.Math);
 
 *This can be unsafe*, so use it carefully. You can absolutely break your project with this.
 
-To learn more about special imports, read the [documentation on language extensions](todo)!
+To learn more about special imports, read the [documentation on language extensions](#)!
 
 #### Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
@@ -116,7 +116,7 @@ You can hit `Ctrl + C` on your terminal to stop the server when you're done.
 
 > "Why do I need a local HTTP server? Can't I just run the project using the `file:///` scheme?"
 
-No, you cannot. I explain why in the [FAQ](../faq.md). To simplify: Modern browsers heavily limit what code can be run when a page is using the `file:///` scheme.
+No, you cannot. I explain why in the [FAQ](https://github.com/KBMackenzie/mewlix/wiki/FAQ). To simplify: Modern browsers heavily limit what code can be run when a page is using the `file:///` scheme.
 
 ### Packaging a Project
 You can **package** your project into a neat `.zip` archive with the `mewlix package` command:

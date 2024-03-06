@@ -1,7 +1,7 @@
 # The `std` Yarn Ball
 Mewlix's standard library's core is the `std` yarn ball, containing functions for type conversion, string manipulation and mathematical operations.
 
-All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](../compiler/cli.md).
+All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
 ### std.purr
 **type:** *(any) -> string*
@@ -63,7 +63,7 @@ Converts any value to a boolean. Its rules are simple:
 
 In practice, all values in Mewlix are truthy except for `false` and `nothing`.
 
-Read the [documentation page for truthy values and type conversion](../syntax/types.md#truthy-values) to learn more.
+Read the [documentation page for truthy values and type conversion](https://github.com/KBMackenzie/mewlix/wiki/Types#truthy-values) to learn more.
 
 ### std.empty
 **type:** *((shelf | string)) -> boolean*

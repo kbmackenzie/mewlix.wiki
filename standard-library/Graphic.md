@@ -1,7 +1,7 @@
 # Graphic
 The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
 
-The best way to learn how to use the graphic project mode is to look at the [example project showcase](todo)!
+The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!
 
 ### `meow` and `listen`
 When using the `graphic` project mode, the `meow` and `listen` expressions gain special definitions:
@@ -114,14 +114,14 @@ It accepts the following arguments:
 1. A value of any type, which will be converted to a string and used for measuring.
 2. An optional box holding a number of text options.
 
-The optional box parameter follows the same rules as the one in [graphic.write](#graphic.write).
+The optional box parameter follows the same rules as the one in [graphic.write](#graphicwrite).
 
 ### graphic.meow_options
 **type:** *(box) -> nothing*
 
 Set text options to be used when writing text with the `meow` expression.
 
-The box parameter expected by this function follows the same rules as the one in [graphic.write](#graphic.write).
+The box parameter expected by this function follows the same rules as the one in [graphic.write](#graphicwrite).
 
 Additionally, the box parameter expected by this function can also contain any of following fields:
 - x: The x coordinate to use when drawing the text. Defaults to 0.
@@ -141,7 +141,7 @@ The [graphic.keys](#graphic.keys) box holds string constants for common keys wit
 
 Asks whether a key is being pressed. Triggers multiple times until the key is released.
 
-Its argument follows the same rules as the argument for [graphic.key_pressed](#graphic.key_pressed).
+Its argument follows the same rules as the argument for [graphic.key_pressed](#graphickey_pressed).
 
 ### graphic.keys
 **type:** *box*
@@ -250,12 +250,12 @@ It contains the following methods:
 ### graphics.grid_slot
 **type:** *(box) -> box*
 
-Converts a [Vector2](#graphics.Vector2) world point to a grid slot stored as a [GridSlot](#graphics.GridSlot) box.
+Converts a [Vector2](#graphicsVector2) world point to a grid slot stored as a [GridSlot](#graphicsGridSlot) box.
 
 ### graphics.slot_point
 **type:** *(box) -> box*
 
-Converts a [GridSlot](#graphics.GridSlot) grid slot to a world point stored as a [Vector2](#graphics.Vector2) box.
+Converts a [GridSlot](#graphicsGridSlot) grid slot to a world point stored as a [Vector2](#graphicsVector2) box.
 
 ### graphics.Color
 **clowder constructor:** *(number, number, number, number?) -> box*

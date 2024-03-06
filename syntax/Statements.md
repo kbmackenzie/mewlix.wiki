@@ -33,7 +33,7 @@ clowder Animal
   meowmeow
 meowmeow
 ```
-To learn more, read the [documentation page on clowders](./clowders.md).
+To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders).
 
 ### Control Flow
 A simple *'if/else'* conditional can be written with a `peek/otherwise` statement:

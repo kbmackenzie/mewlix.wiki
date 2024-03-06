@@ -43,4 +43,4 @@ meow charlie.introduction()
 ```
 
 #### Instantiation
-You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](./expressions.md).
+You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions).

@@ -7,22 +7,22 @@ A Mewlix file should be encoded in UTF8 and should have the `.mews` extension.
 To learn more about the language, read the language documentation in order:
 
 #### Syntax
-- [Types](/wiki/Types)
-- [Shelves](/wiki/Shelf)
-- [Operators](/wiki/Operators)
-- [Expressions](syntax/expressions.md)
-- [Statements](syntax/statements.md)
-- [Clowders](syntax/clowders.md)
-- [Yarn Balls](syntax/yarnball.md)
+- [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
+- [Shelves](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
+- [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
+- [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
+- [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
+- [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
+- [Yarn Balls](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 #### Compilation
-- [Command-Line Interface](compiler/cli.md)
-- [Projects](compiler/project.md)
+- [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
+- [Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
 
 #### Standard Library
-- [The `std` yarn ball](standard-library/std.md)
-- [Console template](standard-library/console.md)
-- [Graphic template](standard-library/graphic.md)
+- [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
+- [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
+- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
 #### Miscellaneous
-- [Creating Language Extensions](todo)
+- [Creating Language Extensions](#)
