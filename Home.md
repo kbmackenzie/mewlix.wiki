@@ -10,7 +10,7 @@ To learn more about the language, read the language documentation in order:
 
 ## Syntax
 1. [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
-2. [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
+2. [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelf)
 3. [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
 4. [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
 5. [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)

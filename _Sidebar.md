@@ -6,7 +6,7 @@
 # Syntax
 [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
 
-[Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelves)
+[Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelf)
 
 [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
 
