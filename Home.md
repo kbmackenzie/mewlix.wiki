@@ -4,6 +4,8 @@ A Mewlix source file should be an UTF-8 text file and should have the `.mews` ex
 
 As most esoteric programming languages, Mewlix was created to be fun and whimsical, and isn't meant for actual use in production. It's designed for fun, cat-oriented programming, either for little games or simple little applications.
 
+<img align="center" src="/imgs/cat-shelf.webp">
+
 To learn more about the language, read the language documentation in order:
 
 ## Syntax
