@@ -7,7 +7,7 @@ You can **create a new project** in your current directory with the `mewlix new`
 ```bash
 mewlix new example-project
 ```
-To know more, read the [dpcumentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
+To know more, read the [documentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
 When you create a new project, a `.mewlix` project file will be added to your current directory. The project file will have the same name as your project, and the `.mewlix` extension.
 
