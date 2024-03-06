@@ -1,4 +1,4 @@
-Mewlix's compiler has a very developed command-line interface, with the following commands available:
+Mewlix's compiler comes with a helpful command-line interface, with the following commands available:
 | Command   | Description                                                 |
 |-----------|-------------------------------------------------------------|
 | `new`     | Create a new Mewlix project in the current directory.       |
