@@ -50,7 +50,7 @@ Converts a string to all uppercase.
 ----
 
 ### std.poke
-**type:** ((shelf | string), number) -> (shelf | string)
+**type:** *((shelf | string), number) -> (shelf | string)*
 
 Looks up an index in a shelf or string. Indices start at 0.
 
@@ -225,7 +225,7 @@ std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 
 ----
 
 ### std.tuple
-***type:** (any, any) -> box
+***type:** *(any, any) -> box*
 
 Create a box holding two items, stored as `.first` and `.second` respectively.
 ```
