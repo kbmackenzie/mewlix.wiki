@@ -253,6 +253,8 @@ Create a box holding two items, stored as `.first` and `.second` respectively.
 std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
 ```
 
+----
+
 ### std.table
 **type:** *() -> box*
 
