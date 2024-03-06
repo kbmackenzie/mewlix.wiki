@@ -64,7 +64,7 @@ meowmeow
 ```
 This is all you need; any other loop can be created from this `while`-like loop.
 
-For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop. It works similarly to a `foreach` / `for/of` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item:
+For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop. It works similarly to a `foreach` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item:
 ```mewlix
 mew kitties = [1, 2, 3]
 
