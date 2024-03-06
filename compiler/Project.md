@@ -140,5 +140,3 @@ You can still pass in additional compiler flags to configure your project:
 ```bash
 mewlix build -s 'src/' --name example --console --entrypoint example
 ```
-
-![Looping animation of a cartoon cat falling through a portal.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-portal.webp)
