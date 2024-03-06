@@ -16,7 +16,7 @@
 
 [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
 
-[Yarn Balls](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
+[Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 # Compilation
 [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
