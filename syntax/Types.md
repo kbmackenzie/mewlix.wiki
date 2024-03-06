@@ -58,7 +58,7 @@ It's heavily inspired by Lua's `..` operator. You can read about Lua's `..` oper
 
 ## The 'unrecognized' type
 At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
-```lua
+```mewlix
 takes tutorial
 meow (paw at tutorial.invalid)
 -- prints: 'unrecognized'

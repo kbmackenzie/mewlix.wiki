@@ -89,7 +89,7 @@ The `catnap` keyword can be used to end an iteration early. It's equivalent to t
 
 ## Assert
 The `assert` statement can be used to, as the name implies, make assertions about code: 
-```lua
+```mewlix
 assert x == 2 
 ```
 When an assertion fails, an error is thrown. It functions very similarly to C's `assert()` macro.
