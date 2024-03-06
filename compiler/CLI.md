@@ -9,6 +9,11 @@ Mewlix's compiler has a very developed command-line interface, with the followin
 
 Read the [documentation page for project files](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
 
+## Text Encoding
+A Mewlix source file should be an **UTF-8** text file and should have the `.mews` extension.
+
+The compiler will reject any files that aren't encoded in UTF-8.
+
 ## Getting Help
 The Mewlix compiler includes a detailed `--help` message explaining its commands:
 ```
