@@ -1,12 +1,12 @@
 Mewlix doesn't have arrays nor lists. Instead, it has `shelves`—a stack-like, LIFO [persistent data structure](https://en.wikipedia.org/wiki/Persistent_data_structure) with O(1) appending and O(1) deletion operations.
 
-Due to its nature as a **persistent data structure**, a shelf behaves like a **'value type'**:
+Due to its nature as a **persistent data structure**, a shelf behaves like a *'value type'*:
 - Shelves are **immutable**.
 - Any operations on a shelf will create a new shelf, preserving its previous version.
 
 > "A new shelf is created every time? Wouldn't that make the operation O(n)?"
 
-No, thankfully! Mewlix's shelves are implemented as singly-linked lists with immutable nodes behind the scenes, and all of the basic shelf operations (`push`, `knock over` and `peek`) operate only on the 'top' of the list. 
+No, thankfully! Mewlix's shelves are implemented as singly-linked lists with immutable nodes behind the scenes, and all of the basic shelf operations (`push`, `knock over` and `peek`) operate only on the 'top' of the list. Shelves will share nodes, which is perfectly fine to do, as nodes are immutable.
 
 Thus, the time complexity of these three basic operations is O(1). 
 
@@ -15,20 +15,20 @@ The compiler ensures no in-place mutation is allowed in shelves, including prope
 ## Basic Operations
 There are three basic operations you can perform on shelves:
 
-**push:** Inserts the left operand to the top of the shelf. The right operand is expected to be a shelf.
-```lua
+**push:** Pushes the left operand to the top of a shelf. The right operand is expected to be a shelf.
+```mewlix
 meow "apple" push ["banana"]
 -- prints: ["banana", "apple"]
 ```
 
-**peek:** Peeks the value at the top of the shelf. Remember: Shelves are a LIFO (last in, first out) data structure.
-```lua
+**peek:** Peeks the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
+```mewlix
 meow peek ["apple", "banana", "guava"]
 -- prints: "guava"
 ```
 
 **knock over:** Knocks over the value at the top of the shelf. Remember: Shelves are immutable. This doesn't mutate the original shelf.
-```lua
+```mewlix
 meow knock over ["apple", "banana", "guava"]
 -- prints: ["apple", "banana"]
 ```
