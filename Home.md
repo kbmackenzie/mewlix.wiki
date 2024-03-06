@@ -1,6 +1,8 @@
-Mewlix is a cat-themed [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language). It's dynamically typed and compiles to vanilla Javascript. It comes with templates for making interactive console applications and little HTML5 games.
+Mewlix is a cat-themed [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language). It's dynamically typed and compiles to vanilla Javascript. It comes with templates for making little web applications and little HTML5 games.
 
 A Mewlix source file should be an UTF-8 text file and should have the `.mews` extension.
+
+As most esoteric programming languages, Mewlix was created to be fun and whimsical, and isn't meant for actual use in production. It's designed for fun, cat-oriented programming, either for little games or simple little applications.
 
 To learn more about the language, read the language documentation in order:
 
