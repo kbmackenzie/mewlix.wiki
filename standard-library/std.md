@@ -146,9 +146,9 @@ Rounds up a number.
 **type:** *(number, number, number) -> number*
 
 Clamps a number to a minimum and a maximum value. It expects the following arguments:
-- A number to clamp. *(required)*
-- A minimum value. *(required)*
-- A maximum value. *(required)*
+- A number to clamp.
+- A minimum value.
+- A maximum value.
 
 ```mewlix
 std.clamp(30, 0, 20)    -- 10
