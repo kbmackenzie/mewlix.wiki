@@ -204,6 +204,8 @@ Applies a function to each item in a shelf, returning a new shelf.
 std.map([1, 2, 3], =^*x*^= (x) => x * x) -- [1, 4, 9]
 ```
 
+----
+
 ### std.filter
 **type:** *(shelf, (any) -> boolean) -> shelf*
 
