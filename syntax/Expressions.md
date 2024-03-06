@@ -106,7 +106,7 @@ The string returned for each type can be found in the table below:
 ## Claw Expression
 The `claw at` expression retrieves the key-value pairs of a box and returns them as a shelf of tuple-like boxes:
 ```mewlix
-meow claw at =^-x-^= [ banana: "yellow", apple: "red" ]
+meow (claw at =^-x-^= [ banana: "yellow", apple: "red" ])
 -- prints: [ =^-x-^= [ key: "banana", value: "yellow" ], =^-x-^= [ key: "apple", value: "red" ] ]
 ```
 The operation is O(n), and can be a little costly for big objects due to how many boxes are created.

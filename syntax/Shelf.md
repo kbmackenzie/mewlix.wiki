@@ -18,22 +18,31 @@ There are three basic operations you can perform on shelves:
 ### push
 Pushes the left operand to the top of a shelf. The right operand is expected to be a shelf.
 ```mewlix
-meow "apple" push ["banana"]
--- prints: ["banana", "apple"]
+mew fruits = ["banana", "guava"]
+
+fruits = "apple" push fruits
+meow fruits
+-- prints: ["banana", "guava", "apple"]
 ```
 
 ### peek
 Peeks the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
 ```mewlix
-meow peek ["apple", "banana", "guava"]
--- prints: "guava"
+mew fruits = ["banana", "guava", "apple"]
+mew top = peek fruits
+
+meow top
+-- prints: "apple"
 ```
 
 ### knock over
 Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
 ```mewlix
-meow knock over ["apple", "banana", "guava"]
--- prints: ["apple", "banana"]
+mew fruits = ["banana", "guava", "apple"]
+fruits = knock over fruits
+
+meow fruits
+-- prints: ["banana", "guava"]
 ```
 
 ## Additional Operations
