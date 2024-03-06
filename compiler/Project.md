@@ -1,5 +1,7 @@
 A Mewlix project is a collection of yarn balls, resource files and compiler flags + options, all of which are specified in a `.mewlix` project file in the root of the project's directory.
 
+![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-shelf.webp)
+
 ## Project File
 A `.mewlix` project file is a [YAML](https://yaml.org/) file that holds information about your project.
 
