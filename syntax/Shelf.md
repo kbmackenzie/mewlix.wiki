@@ -15,19 +15,22 @@ The compiler ensures no in-place mutation is allowed in shelves, including prope
 ## Basic Operations
 There are three basic operations you can perform on shelves:
 
-**push:** Pushes the left operand to the top of a shelf. The right operand is expected to be a shelf.
+### push
+Pushes the left operand to the top of a shelf. The right operand is expected to be a shelf.
 ```mewlix
 meow "apple" push ["banana"]
 -- prints: ["banana", "apple"]
 ```
 
-**peek:** Peeks the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
+### peek
+Peeks the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
 ```mewlix
 meow peek ["apple", "banana", "guava"]
 -- prints: "guava"
 ```
 
-**knock over:** Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
+### knock over
+Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
 ```mewlix
 meow knock over ["apple", "banana", "guava"]
 -- prints: ["apple", "banana"]
@@ -40,7 +43,7 @@ An explanation for additional operations one might want to perform on shelves, a
 The length operator (`...?`) can be used to get the length of a shelf. The operation is O(n), as the entire shelf must be traversed. The result is not cached, so you should cache it yourself!
 
 As getting the length of a shelf is an O(n) operation, you should not perform it inside of a loop.
-If you wish to iterate over a shelf, use the `it's raining/catch` statement. [Read the documentation for it here](https://github.com/KBMackenzie/mewlix/wiki/Statements#loops).
+If you wish to iterate over a shelf, use the `it's raining/catch` statement. To learn more, read the [documentation for loop statements](https://github.com/KBMackenzie/mewlix/wiki/Statements#loops).
 
 ### Indexing / Lookup
 As shelves are a stack-like, LIFO data structure, indexing into a shelf requires traversing it, which makes it an O(n) operation. For this reason, you should almost never index into a shelf.
