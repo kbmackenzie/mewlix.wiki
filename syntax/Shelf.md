@@ -27,7 +27,7 @@ meow peek ["apple", "banana", "guava"]
 -- prints: "guava"
 ```
 
-**knock over:** Knocks over the value at the top of the shelf. Remember: Shelves are immutable. This doesn't mutate the original shelf.
+**knock over:** Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
 ```mewlix
 meow knock over ["apple", "banana", "guava"]
 -- prints: ["apple", "banana"]
