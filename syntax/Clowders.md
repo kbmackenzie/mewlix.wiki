@@ -1,4 +1,4 @@
-Mewlix has supported for select few features from object-oriented programming: namely, classes and inheritance.
+Mewlix has support for a select few features from object-oriented programming: namely, classes and inheritance.
 
 In Mewlix, classes are called **clowders**. If you're wondering: [a clowder is a group of cats](https://www.merriam-webster.com/dictionary/clowder)!
 
