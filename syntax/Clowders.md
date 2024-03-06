@@ -1,0 +1,46 @@
+# Clowders
+Mewlix has supported for select few features from object-oriented programming: namely, classes and inheritance.
+
+In Mewlix, classes are called **clowders**. If you're wondering: [a clowder is a group of cats](https://www.merriam-webster.com/dictionary/clowder)!
+
+We can define a new clowder with the `clowder` statement:
+```mewlix
+clowder Cat
+  =^.x.^= wake(name)
+    home.name = name
+  meowmeow
+
+  =^.x.^= introduction()
+    bring "meow, i'm " .. home.name
+  meowmeow
+meowmeow
+```
+
+The `wake()` method is our clowder's **constructor**. When you create a new instance of a clowder with a `new` expression, the constructor is called on that instance.
+
+The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. The `outside` keyword can be used to refer to a clowder instance's parent clowder. Those two keywords are **only valid inside methods.**
+
+A clowder instance's methods are always statically bound to the instance that owns them. This means assigning a clowder instance's method to another box will **not** change the value of `home`; the `home` keyword of a method will always refer to the clowder instance that owns it.
+
+#### Inheritance
+When defining a clowder, we can specify inheritance with the `is` keyword:
+```mewlix
+clowder Charlie is Cat
+  =^.x.^= wake()
+    outside("charlie")
+  meowmeow
+meowmeow
+```
+
+As you can see, you can call the parent clowder's constructor with `outside()`.
+You can also override methods defined in a parent clowder by simply re-defining them in the child clowder.
+
+In this example, if we instantiate `Charlie` and call the `introduction()` method, we receive the following input:
+```mewlix
+mew charlie = new Charlie()
+meow charlie.introduction()
+-- prints: "meow, i'm charlie"
+```
+
+#### Instantiation
+You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](./expressions.md).

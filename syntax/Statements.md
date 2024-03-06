@@ -1,0 +1,131 @@
+# Statements
+Mewlix has a collection of cat-themed statement blocks.
+
+### Variable Declaration
+A variable is declared with the `mew` keyword:
+```mewlix
+mew foo = ":3"
+```
+A variable is always local to the block it was declared in.
+
+### Functions
+A function is declared with the `=^.x.^=` statement:
+```mewlix
+=^.x.^= sum(a, b)
+  bring a + b
+meowmeow
+```
+A function always returns a value in Mewlix. If no value is explicitly returned, the function returns `nothing`.
+
+#### Bring
+The `bring` statement is used to return values from functions. If no value is passed to `bring` , it returns `nothing`.
+
+### Clowders
+A clowder—the cat-oriented equivalent of a class—can be created with the `clowder` statement:
+```mewlix
+clowder Animal
+  =^.x.^= wake(name)
+    home.name = name
+  meowmeow
+
+  =^.x.^= speak()
+    throw "Not implemented!"
+  meowmeow
+meowmeow
+```
+To learn more, read the [documentation page on clowders](./clowders.md).
+
+### Control Flow
+A simple *'if/else'* conditional can be written with a `peek/otherwise` statement:
+```mewlix
+peek if x < 10
+  meow "x is less than 10"
+otherwise
+  meow "x is greater or equal to 10"
+meowmeow
+```
+
+If you need more levels of nested conditionals, you can use `or if maybe`:
+```mewlix
+peek if x < 10
+  meow "x is less than 10"
+or if x == 10
+  meow "x is 10"
+otherwise
+  meow "x is greater than 10"
+meowmeow
+```
+
+### Loops
+A simple `while` loop can be written with the `stare while` statement:
+```mewlix
+stare while x > 0
+  x = x - 1
+meowmeow
+```
+This is all you need; any other loop can be created from this `while`-like loop.
+
+For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop.
+It works similarly to a `foreach`/`for/of/` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item:
+```mewlix
+mew kitties = [1, 2, 3]
+
+it's raining kitties! catch a kitty!
+  meow kitty
+meowmeow
+
+-- in order:
+-- prints: 3
+-- prints: 2
+-- prints: 1
+```
+In the example above, a new item from the shelf is bound to the identifier "kitty" in each iteration of the loop.
+The choice of "kitty" for that identifier is purely thematic; any identifier can be used.
+
+#### Catnap
+The `escape` keyword can be used to exit a loop early. It's equivalent to the `break` keyword in C-family languages.
+
+#### Break
+The `catnap` keyword can be used to end an iteration early. It's equivalent to the `continue` keyword in C-family languages.
+
+### Assert
+The `assert` statement can be used to, as the name implies, make assertions about code: 
+```lua
+assert x == 2 
+```
+When an assertion fails, an error is thrown. It functions very similarly to C's `assert()` macro.
+
+Additionally, the compiler remembers what `.mews` file and what line number an assertion was defined in, and this information is included in the error message.
+
+## Error Handling
+The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` statement:
+```mewlix
+watch attentively
+  dummy()
+pounce on error
+  meow "dummy() failed with: " .. error
+meowmeow
+```
+In the example above, the exception caught is bound to the identifier `error`.
+The choice of `error` for the identifier is arbitrary: Any valid identifier can be used.
+
+The error value received in the `pounce on` block is guaranteed to be a **box** with the following properties:
+- **name:** The string name for the error code.
+- **id:** An integer ID for the error code.
+
+There are 10 possible error codes you can receive, all explained in the table below:
+| Name          | Id | Description                                                       |
+|---------------|----|-------------------------------------------------------------------|
+| TypeMismatch  | 1  | Thrown when operations receive a value of an unexpteced type.     |
+| DivideByZero  | 2  | Thrown when attempting to divide by zero.                         |
+| BadConversion | 3  | Thrown when a type conversion operation fails.                    |
+| CatOnComputer | 4  | Any error thrown with a `throw` expression or `assert` statement. |
+| Console       | 5  | Any error thrown by the console frontend.                         |
+| Graphic       | 6  | Any error thrown by the graphic frontend.                         |
+| InvalidImport | 7  | Any error related to importing a yarn ball.                       |
+| CriticalError | 8  | An edge case that hasn't been accounted for. Extremely rare.      |
+| ExternalError | 9  | A non-Mewlix error; a normal Javascript error, for example.       |
+
+You're heavily discouraged from silencing any errors with the `ExternalError` ID. That's *usually* a very bad idea.
+
+If you ever encounter any errors with the `CriticalError` ID, please be sure to report them!

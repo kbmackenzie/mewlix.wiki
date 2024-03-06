@@ -1,0 +1,282 @@
+# Graphic
+The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
+
+The best way to learn how to use the graphic project mode is to look at the [example project showcase](todo)!
+
+### `meow` and `listen`
+When using the `graphic` project mode, the `meow` and `listen` expressions gain special definitions:
+
+- The `meow` expression writes text to the canvas. The text options for the `meow` statement—such as font, color and alignment—can be set with the `meow_options()` function from `std.graphic`.
+- The `listen` expression has no implementation in the `graphic` project mode, and will always throw an error.
+
+## Pixel Canvas
+The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 canvas used is much bigger for the sake of ensuring image quality, but you shouldn't worry about that.
+
+**This template was designed with pixel art in mind,** purely because the author has a soft spot for them.
+
+In addition to (x, y) coordinates, the pixel canvas can be divided into a *grid* of 16 x 16 pixel tiles, with 8 rows and 8 columns. The `std.graphic` yarn ball provides a way of converting from (x, y) coordinates to grid slots and vice versa.
+
+## The `std.graphic` Yarn Ball
+The `std.console` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
+
+It includes a number of functions for writing to the console and otherwise manipulating the console window:
+
+### graphic.init
+**type:** *(() -> nothing) -> nothing*
+
+Initialize the canvas, passing your game loop function as argument.
+
+### graphic.delta
+**type:** *() -> number*
+
+Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
+
+**Note:** This function should only ever be called inside of the game loop passed to `init()`.
+
+### graphic.load
+**type:** *(string, string, box?) -> nothing*
+
+Load a resource file and bind it to a string key. It accepts the following arguments:
+1. A string key.
+2. The path to the resource file you wish to load.
+3. An optional box parameter only required when cropping image resources.
+
+The resource type is determined by the file extension:
+- Image files (`.png`, `.jpg`, `.bmp`) will load a sprite.
+- Audio files (`.mp3`, `.wav`, `.ogg`) will load a sound.
+- Font files (`.ttf`, `.otf`, `.woff`) will load a new font.
+
+When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphic.Rectangle) box.
+
+```mewlix
+-- Load a background sprite.
+graphic.load("player", "res/player.png")
+
+-- Load a 16 x 16 square from a spritesheet.
+graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
+```
+
+**Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
+
+### graphic.thumbnail
+**type:** *(() -> nothing) -> nothing*
+
+Accepts a callback function for drawing a *'thumbnail'* for the game while it's waiting for permission to start.
+
+The thumbnail will be shown at the start, behind the *'click to start'* graphic.
+
+### graphic.spritesheet
+
+**type:** *(string, string, shelf) -> nothing*
+
+Load a spritesheet and create multiple sprites from it. This function accepts the following arguments:
+1. The path to a spritesheet image.
+3. A base string key from which the key for each sprite will be created.
+4. A shelf of [Rectangle](#graphic.Rectangle) boxes, telling Mewlix how to crop each sprite.
+
+This function will then load the spritesheet image, ***reverse*** the shelf and iterate through its items, creating a new sprite for each item in the shelf.
+
+Each sprite is bound to a string key defined as `base .. "-" .. n`, where `base` is the base string key passed to this function as a 2nd argument and `n` is the index of the item in the ***reversed** shelf.
+
+See [this example project](todo) for a simple and clear showcase of how to use this function.
+
+### graphic.draw
+**type:** *(string, number, number) -> nothing*
+
+Draw a sprite on the screen at a specified (x, y) position. This function expects the following arguments:
+1. A string key associated with an already-loaded sprite.
+2. The x coordinate to draw the sprite in.
+3. The y coordinate to draw the sprite in.
+
+### graphic.write
+**type:** *(any, number, number, box?) -> nothing
+
+Draw text on the screen at a specified (x, y) position. This function expects the following arguments:
+1. A value of any type, which will be converted to a string and then drawn on the canvas.
+2. The x coordinate to draw the text in.
+3. The y coordinate to draw the text in.
+4. An optional box holding a number of text options.
+
+The optional box parameter can contain any of these fields:
+- font: The string key for an already-loaded font to use.
+- size: A numeric value for the font size, in pixels.
+- color: A string defining the text color as a hex color code.
+- align: A string defining the text alignment. Choose from 'left', 'right' and 'center'.
+- base: A string defining the text baseline. Choose from 'top', 'middle' and 'bottom'.
+You can omit any of the options above from the box, and a default value will be used for the omitted field.
+
+### graphic.measure_text
+**type:** *(any, box?) -> number*
+
+Measure the width of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
+
+It accepts the following arguments:
+1. A value of any type, which will be converted to a string and used for measuring.
+2. An optional box holding a number of text options.
+
+The optional box parameter follows the same rules as the one in [graphic.write](#graphic.write).
+
+### graphic.meow_options
+**type:** *(box) -> nothing*
+
+Set text options to be used when writing text with the `meow` expression.
+
+The box parameter expected by this function follows the same rules as the one in [graphic.write](#graphic.write).
+
+Additionally, the box parameter expected by this function can also contain any of following fields:
+- x: The x coordinate to use when drawing the text. Defaults to 0.
+- y: The y coordinate to use when drawing the text. Defaults to 0.
+
+### graphic.key_pressed
+**type:** *(string) -> boolean*
+
+Asks whether a key has been pressed. Triggers only once for each key press.
+
+Its argument should be a string identifying the key to listen to. For most keys in the keyboard, this is the character associated with the key: for example, for the `a` key, the identifier string would be `"a"`.
+
+The [graphic.keys](#graphic.keys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
+
+### graphic.key_down
+**type:** *(string) -> boolean*
+
+Asks whether a key is being pressed. Triggers multiple times until the key is released.
+
+Its argument follows the same rules as the argument for [graphic.key_pressed](#graphic.key_pressed).
+
+### graphic.keys
+**type:** *box*
+
+A box holding string constants for common keys with unusual string identifiers.
+
+The included keys are:
+| Property     | Description          |
+|--------------|----------------------|
+| `keys.space` | The space bar.       |
+| `keys.enter` | The Enter key.       |
+| `keys.left`  | The left arrow key.  |
+| `keys.right` | The right arrow key. |
+| `keys.up`    | The up arrow key.    |
+| `keys.down`  | The down arrow key.  |
+
+### graphic.play_music
+**type:** *(string) -> nothing*
+
+Begin playing an already-loaded music track on loop.
+
+### graphic.play_sfx
+**type:** *(string) -> nothing*
+
+Play an already-loaded sound once.
+
+### graphic.volume
+**type:** *(number) -> nothing*
+
+Sets the master volume. It accepts a numeric value between 0 and 100.
+
+### graphic.music_volume
+**type:** *(number) -> nothing*
+
+Sets the music volume. It accepts a numeric value between 0 and 100.
+
+### graphic.sfx_volume
+**type:** *(number) -> nothing*
+
+Sets the SFX volume. It accepts a numeric value between 0 and 100.
+
+### graphic.stop_music
+**type:** *() -> nothing*
+
+Stops all music.
+
+### graphic.lerp
+**type:** *(number, number, number) -> number*
+
+A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) function. It expects the following arguments:
+1. A start value.
+2. An end value.
+3. An interpolation value between the two numbers.
+
+### graphic.Vector2
+**clowder constructor:** *(number, number) -> box*
+
+A 2-dimensional vector clowder. Its constructor expects the following arguments:
+1. A x coordinate.
+2. A y coordinate.
+
+***None*** of its methods mutate the clowder itself.
+
+It contains the following methods:
+| Method   | Type                            | Description                                                         |
+|----------|---------------------------------|---------------------------------------------------------------------|
+| add      | *(Vector2) -> Vector2*          | Vector addition.                                                    |
+| mul      | *(Vector2) -> Vector2*          | Vector multiplication.                                              |
+| dot      | *(Vector2) -> Vector2*          | [Dot product](https://en.wikipedia.org/wiki/Dot_product) operation. |
+| distance | *(Vector2) -> Vector2*          | Distance between two points.                                        |
+| clamp    | *(Vector2, Vector2) -> Vector2* | Clamp the Vector2's `x` and `y` coordinates.                        |
+
+### graphic.Rectangle
+**clowder constructor:** *(number, number, number, number) -> box*
+
+A 2-dimensional rectangle clowder. Its constructor expects the following arguments:
+1. A x coordinate.
+2. A y coordinate.
+3. A width value, in pixels.
+4. A height value, in pixels.
+
+***None*** of its methods mutate the clowder itself.
+
+It contains the following methods:
+| Method   | Type                     | Description                                         |
+|----------|--------------------------|-----------------------------------------------------|
+| contains | *(Vector2) -> boolean*   | Asks whether a point is inside a Rectangle.         |
+| collides | *(Rectangle) -> Vector2* | Asks whether a Rectangle is colliding with another. |
+
+### graphics.GridSlot
+**clowder constructor:** *(number, number) -> box*
+
+A grid slot clowder. Its constructor expects the following arguments:
+1. A row index. Indices start at 0.
+2. A column index. Indices start at 0.
+
+The pixel canvas can, [as mentioned above](#pixel-canvas), be divided into a grid made out of 16 x 16 pixel tiles, with 8 rows and 8 columns. This clowder represents a slot in said grid.
+
+***None*** of its methods mutate the clowder itself.
+
+It contains the following methods:
+| Method   | Type            | Description                             |
+|----------|-----------------|-----------------------------------------|
+| position | *() -> Vector2* | Get the world position for a grid slot. |
+
+### graphics.grid_slot
+**type:** *(box) -> box*
+
+Converts a [Vector2](#graphics.Vector2) world point to a grid slot stored as a [GridSlot](#graphics.GridSlot) box.
+
+### graphics.slot_point
+**type:** *(box) -> box*
+
+Converts a [GridSlot](#graphics.GridSlot) grid slot to a world point stored as a [Vector2](#graphics.Vector2) box.
+
+### graphics.Color
+**clowder constructor:** *(number, number, number, number?) -> box*
+
+A RGBA color clowder. Its constructor expects the following arguments:
+1. A 'red' color value, from 0 to 255.
+2. A 'green' color value, from 0 to 255.
+3. A 'blue' color value, from 0 to 255.
+4. An optional opacity percentage value, from 0 to 100. It defaults to 100.
+
+When converted to a string with `std.purr`, it's usable in most places where a string representation of a color is expected in `std.graphic` functions.
+
+***None*** of its methods mutate the clowder itself.
+
+It contains the following methods:
+| Method | Type           | Description                                            |
+|--------|----------------|--------------------------------------------------------|
+| alpha  | *() -> number* | Get the alpha byte value for the color, from 0 to 255. |
+| to_hex | *() -> string* | Get the stored color represented as a hex color code.  |
+
+### graphics.from_hex
+**type:** *(string) -> box*
+
+Convert a hex color code string to a Color box.

@@ -1,0 +1,71 @@
+# Types
+Mewlix has five primitive types and two reference types, along with the `nothing` type, which represents the absence of any value.
+
+| Type      | Behavior       | Description                          |
+|-----------|----------------|--------------------------------------|
+| number    | value type     | Integers and floating point numbers. |
+| string    | value type     | Self-explanatory.                    |
+| boolean   | value type     | Self-explanatory.                    |
+| shelf     | value type     | A stack-like LIFO data structure.    |
+| box       | reference type | A collection of key-value pairs.     |
+| function  | value type     | Self-explanatory.                    |
+| yarn ball | reference type | An imported yarn ball.               |
+| nothing   | value type     | The absence of value.                |
+
+Numbers, booleans, strings and functions operate very similarly to how they do in Javascript.
+Mewlix's clowders, the cat-oriented equivalent of classes, create boxes when instantiated. 
+
+```
+2 + 2       -- type: "number"
+"hello"     -- type: "string"
+true        -- type: "boolean"
+nothing     -- type: "nothing"
+```
+
+### Type Conversions
+Mewlix performs **no implicit type conversions** in operations, with *very few exceptions*. This is because the author believes implicit type conversions are the devil and should be avoided at all costs—even in a very silly cat-themed esolang.
+
+As an example, basic arithmetic operations like addition (`+`) and multiplication (`*`) will only accept __numbers__, throwing an exception on any other value.
+
+The only places where type conversion occurs in Mewlix are as follows:
+- Condition expressions, where values can be truthy or falsey. See [this section](#truthy-values) for more information.
+- The `..` operator. See [this section](#string-concatenation) for more information.
+- The `!` operator, which always converts its operand to a boolean value before negating it.
+- The `meow` expression, which must always convert its value to a string before displaying it.
+
+### Truthy Values
+In Mewlix, a *truthy* value is any value that's considered 'true' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `true`. 
+
+All values in Mewlix are truthy except `false` and `nothing`, which are *falsey* values. They're considered 'false' in a condition expression, and return `false` when converted to a boolean.
+
+### String Concatenation (`..`)
+As a side note, the `+` operator can't be used for concatenating strings like in other languages. This is __by design.__ You should instead use the `..` operator:
+```mewlix
+"hello" + "world"  -- Bad!
+
+"Hello" .. "world" -- Good!
+```
+The `..` operator **always** converts its operands to strings before concatenating them. This is because it assumes that if you're using `..` you **always want a string** as output. It's type-safe and avoids ambiguity: `..` will **always** generate a string regardless of its operands' types.
+
+A few examples of how it works:
+```mewlix
+"hello" .. 2         -- "hello2"
+2 .. 2               -- "22"
+true .. false        -- "truefalse"
+nothing .. []        -- "nothing[]"
+```
+
+It's heavily inspired by Lua's `..` operator. You can read about Lua's `..` operator [here](https://www.lua.org/pil/3.4.html)!
+
+### The 'unrecognized' type
+At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
+```lua
+takes tutorial
+meow (paw at tutorial.invalid)
+-- prints: 'unrecognized'
+```
+The *'unrecognized'* type isn't really a type of its own, however.
+
+When the `paw at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a Javascript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `paw at` operator.
+
+It'd thus be wrong to call *'unrecognized'* a Mewlix type: *'unrecognized'* represents any value that **isn't** a valid Mewlix type.
