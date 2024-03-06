@@ -146,15 +146,34 @@ Rounds up a number.
 **type:** *(number, number, number) -> number*
 
 Clamps a number to a minimum and a maximum value. It expects the following arguments:
-- A number to clamp.
-- A minimum value.
-- A maximum value.
+1. A number to clamp.
+2. A minimum value.
+3. A maximum value.
 
 ```mewlix
 std.clamp(30, 0, 20)    -- 10
 std.clamp(-2, 0, 20)    -- 0
 std.clamp(10, 0, 20)    -- 10
 ```
+
+----
+
+### std.random
+**type:** *() -> number*
+
+Generates a random number *x* between 0 and 1, where *0 <= x < 1*.
+
+----
+
+### std.random_int
+**type:** *(number, number) -> number*
+
+Generates a random integer number between two numbers. It expects the following arguments:
+1. A *'min'* value.
+2. A *'max'* value.
+This function will generate a random integer *x* such that *min <= x <= max*.
+
+Thus, *'min'* and *'max'* are both inclusive.
 
 ----
 
