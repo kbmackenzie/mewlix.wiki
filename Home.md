@@ -4,12 +4,12 @@ Like most esoteric programming languages, Mewlix was designed primarily for ente
 
 A Mewlix file should be encoded in UTF8 and should have the `.mews` extension.
 
-To learn more about the language, read these documentation pages in order:
+To learn more about the language, read the language documentation in order:
 
 #### Syntax
-- [Types](syntax/types.md)
-- [Shelves](syntax/shelf.md)
-- [Operators](syntax/operators.md)
+- [Types](/wiki/Types)
+- [Shelves](/wiki/Shelf)
+- [Operators](/wiki/Operators)
 - [Expressions](syntax/expressions.md)
 - [Statements](syntax/statements.md)
 - [Clowders](syntax/clowders.md)
