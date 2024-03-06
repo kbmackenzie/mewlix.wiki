@@ -90,7 +90,7 @@ Checks if a shelf or string is empty and returns `true` if it is.
 ----
 
 ### std.join
-**type:** *((shelf | string), (shelf | string)) -> (shelf | string)
+**type:** *((shelf | string), (shelf | string)) -> (shelf | string)*
 
 Concatenates two strings or two shelves together. Values must be of the same type.
 
