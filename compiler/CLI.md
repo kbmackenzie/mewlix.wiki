@@ -136,6 +136,8 @@ Silence log messages. The compiler won't log anything to `stdout` when you use t
 
 **Note:** Any error messages will still be logged to `stderr`!
 
+----
+
 ### `--no-std`
 Tells the compiler not to implicitly import the `std` module when compiling yarn balls.
 
@@ -143,8 +145,13 @@ You can do this if you wish to manually import the `std` module with an alias to
 ```mewlix
 takes std as _std
 ```
+
+----
+
 ### `--no-readme`
 Tells the compiler not to generate a `README.md` file when building a project.
+
+----
 
 ### `-s` / `--standalone`
 Ignore the existence of a project file in the current directory and use project defaults instead.
