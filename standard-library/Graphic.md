@@ -104,7 +104,7 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 ----
 
 ### graphic.write
-**type:** *(any, number, number, box?) -> nothing
+**type:** *(any, number, number, box?) -> nothing*
 
 Draw text on the screen at a specified (x, y) position. This function expects the following arguments:
 1. A value of any type, which will be converted to a string and then drawn on the canvas.
