@@ -227,7 +227,7 @@ It expects the following arguments:
 2. An initial value for the accumulator.
 3. A function accepting two arguments: the accumulator value and a shelf item, respectively.
 
-A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function)!
+A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
 
 ```mewlix
 std.fold([1, 2, 3], 0, =^*x*^= (acc, x) => acc + x) -- 6
