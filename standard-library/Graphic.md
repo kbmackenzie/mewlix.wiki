@@ -53,7 +53,7 @@ The resource type is determined by the file extension:
 - Audio files (`.mp3`, `.wav`, `.ogg`) will load a sound.
 - Font files (`.ttf`, `.otf`, `.woff`) will load a new font.
 
-When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphic.Rectangle) box.
+When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphic.Rectangle) box. It's **entirely optional**, and when omitted, the *entire image* is loaded.
 
 ```mewlix
 -- Load a background sprite.
