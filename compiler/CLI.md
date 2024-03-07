@@ -143,11 +143,10 @@ You can do this if you wish to manually import the `std` module with an alias to
 ```mewlix
 takes std as _std
 ```
-
 ### `--no-readme`
 Tells the compiler not to generate a `README.md` file when building a project.
 
-#### `-s` / `--standalone`
+### `-s` / `--standalone`
 Ignore the existence of a project file in the current directory and use project defaults instead.
 
 This option is useful if you wish to build a single `.mews` file once, without creating a whole new project:
