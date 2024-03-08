@@ -11,6 +11,8 @@ All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep 
 
 Converts any value to a string.
 
+When converting clowder instances, this function calls the built-in ['to_string'](https://github.com/KBMackenzie/mewlix/wiki/Clowders#string-representation) method. A clowder can override this method to define a custom string representation for itself.
+
 ----
 
 ### std.trim
