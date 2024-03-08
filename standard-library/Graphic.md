@@ -185,6 +185,35 @@ The included keys are:
 
 ----
 
+### graphic.mouse_click
+**type:** *() -> boolean*
+
+Asks whether the left mouse button has been pressed. Triggers only once for each click.
+
+This function will *only trigger* if the cursor is **inside the canvas**.
+
+----
+
+### graphic.mouse_down
+**type:** *() -> boolean*
+
+Asks whether the left mouse button is down. Triggers multiple times until the button is released.
+
+This function will *only trigger* if the cursor is **inside the canvas**.
+
+----
+
+### graphic.mouse_position
+**type:** *() -> box*
+
+Asks the mouse position relative to the canvas.
+
+Returns a [Vector2](#graphicVector2) clowder instance with the (x, y) coordinates for the cursor.
+
+**Note:** The position is only updated while the cursor is inside the canvas. If the cursor leaves the canvas, the stored position will stay the same until the cursor enters the canvas again.
+
+----
+
 ### graphic.play_music
 **type:** *(string) -> nothing*
 
@@ -276,7 +305,7 @@ It contains the following methods:
 
 ----
 
-### graphics.GridSlot
+### graphic.GridSlot
 **clowder constructor:** *(number, number) -> box*
 
 A grid slot clowder. Its constructor expects the following arguments:
@@ -294,21 +323,21 @@ It contains the following methods:
 
 ----
 
-### graphics.grid_slot
+### graphic.grid_slot
 **type:** *(box) -> box*
 
-Converts a [Vector2](#graphicsVector2) world point to a grid slot stored as a [GridSlot](#graphicsGridSlot) box.
+Converts a [Vector2](#graphicVector2) world point to a grid slot stored as a [GridSlot](#graphicGridSlot) box.
 
 ----
 
-### graphics.slot_point
+### graphic.slot_point
 **type:** *(box) -> box*
 
-Converts a [GridSlot](#graphicsGridSlot) grid slot to a world point stored as a [Vector2](#graphicsVector2) box.
+Converts a [GridSlot](#graphicGridSlot) grid slot to a world point stored as a [Vector2](#graphicVector2) box.
 
 ----
 
-### graphics.Color
+### graphic.Color
 **clowder constructor:** *(number, number, number, number?) -> box*
 
 A RGBA color clowder. Its constructor expects the following arguments:
@@ -329,7 +358,7 @@ It contains the following methods:
 
 ----
 
-### graphics.from_hex
+### graphic.from_hex
 **type:** *(string) -> box*
 
 Convert a hex color code string to a Color box.
