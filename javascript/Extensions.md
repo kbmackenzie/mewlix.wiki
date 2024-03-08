@@ -30,7 +30,7 @@ And it's now fully accessible from inside Mewlix. The original object is **not m
 To learn more about *why* objects need to be wrapped, continue reading.
 
 ### Wrapping
-A Javascript object needs to meet a few requirements to be considered a valid `Mewlix` object. The `Mewlix.wrap` function helps a normal Javascript object meet such requirements.
+A Javascript object needs to meet a few requirements to be considered a valid Mewlix object. The `Mewlix.wrap` function helps a normal Javascript object meet such requirements.
 
 There are two things you should keep in mind about `Mewlix.wrap`:
 - **The original object is not mutated.** 
