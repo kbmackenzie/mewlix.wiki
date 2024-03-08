@@ -53,7 +53,7 @@ The resource type is determined by the file extension:
 - Audio files (`.mp3`, `.wav`, `.ogg`) will load a sound.
 - Font files (`.ttf`, `.otf`, `.woff`) will load a new font.
 
-When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphic.Rectangle) box. It's **entirely optional**, and when omitted, the *entire image* is loaded.
+When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphicRectangle) box. It's **entirely optional**, and when omitted, the *entire image* is loaded.
 
 ```mewlix
 -- Load a background sprite.
@@ -83,7 +83,7 @@ The thumbnail will be shown at the start, behind the *'click to start'* graphic.
 Load a spritesheet and create multiple sprites from it. This function accepts the following arguments:
 1. The path to a spritesheet image.
 3. A base string key from which the key for each sprite will be created.
-4. A shelf of [Rectangle](#graphic.Rectangle) boxes, telling Mewlix how to crop each sprite.
+4. A shelf of [Rectangle](#graphicRectangle) boxes, telling Mewlix how to crop each sprite.
 
 This function will then load the spritesheet image, ***reverse*** the shelf and iterate through its items, creating a new sprite for each item in the shelf.
 
@@ -155,7 +155,7 @@ Asks whether a key has been pressed. Triggers only once for each key press.
 
 Its argument should be a string identifying the key to listen to. For most keys in the keyboard, this is the character associated with the key: for example, for the `a` key, the identifier string would be `"a"`.
 
-The [graphic.keys](#graphic.keys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
+The [graphic.keys](#graphickeys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
 
 ----
 
