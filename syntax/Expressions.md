@@ -87,7 +87,7 @@ It has an unique behavior depending on the type, as detailed in the table below:
 The `paw at` expression allows you to inspect the **type** of a value at runtime:
 ```mewlix
 meow paw at ":3"
--- prints: "string"
+-- prints: string
 ```
 It returns a string representation of the type, as you can see.
 

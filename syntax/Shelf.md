@@ -34,7 +34,7 @@ mew fruits = ["banana", "guava", "apple"]
 mew top = peek fruits
 
 meow top
--- prints: "apple"
+-- prints: apple
 ```
 
 ### knock over

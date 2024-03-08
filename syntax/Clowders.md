@@ -37,8 +37,9 @@ You can also override methods defined in a parent clowder by simply re-defining 
 In this example, if we instantiate `Charlie` and call the `introduction()` method, we receive the following input:
 ```mewlix
 mew charlie = new Charlie()
+
 meow charlie.introduction()
--- prints: "meow, i'm charlie"
+-- prints: meow, i'm charlie
 ```
 
 ## Instantiation
