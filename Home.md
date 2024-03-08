@@ -15,8 +15,8 @@ To learn more about the language, read the language documentation in order:
 4. [Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
 5. [Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
 6. [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
-8. [Whitespace](https://github.com/KBMackenzie/mewlix/wiki/Whitespace)
-7. [Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
+7. [Whitespace](https://github.com/KBMackenzie/mewlix/wiki/Whitespace)
+8. [Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 ## Compilation
 1. [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
