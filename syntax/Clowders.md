@@ -17,9 +17,9 @@ meowmeow
 
 The `wake()` method is our clowder's **constructor**. When you create a new instance of a clowder with a `new` expression, the constructor is called on that instance.
 
-The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. The `outside` keyword can be used to refer to a clowder instance's parent clowder. Those two keywords are **only valid inside methods.**
+The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. A method is always bound to the clowder instance that owns it upon instantiation. To learn more, read [this section](#method-ownership).
 
-A clowder instance's methods are always statically bound to the instance that owns them. This means assigning a clowder instance's method to another box will **not** change the value of `home`; the `home` keyword of a method will always refer to the clowder instance that owns it.
+The `outside` keyword can be used to refer to a clowder instance's parent clowder. Those two keywords are **only valid inside methods.**
 
 ## Inheritance
 When defining a clowder, we can specify inheritance with the `is` keyword:
@@ -44,6 +44,18 @@ meow charlie.introduction()
 
 ## Instantiation
 You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions).
+
+## Method Ownership
+A clowder's instance methods are always bound to the clowder instance that owns them. This means a method *always knows* what its owner is, and the `home` keyword in a method will **never** change meaning.
+
+Thus, it's completely safe to alias methods or pass them as arguments to functions.
+```mewlix
+mew charlie = new Charlie()     -- Instantiate clowder.
+mew hi = charlie.introduction   -- Create alias.
+
+meow hi()                       -- Call method alias
+-- prints: meow, i'm charlie
+```
 
 ## Method Overriding
 A clowder that inherits from another clowder can override its parent clowder's methods by simply re-defining them:
