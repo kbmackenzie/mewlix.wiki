@@ -61,7 +61,7 @@ At first glance, Mewlix may appear to have an additional type, the *'unrecognize
 ```mewlix
 takes tutorial
 meow (paw at tutorial.invalid)
--- prints: 'unrecognized'
+-- prints: unrecognized
 ```
 The *'unrecognized'* type isn't really a type of its own, however.
 
