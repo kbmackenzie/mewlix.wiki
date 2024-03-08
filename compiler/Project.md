@@ -65,31 +65,9 @@ A list of paths for your project's 'assets': any file or directory you wish to i
 **Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ### Special Imports
-The `specialImports` field is a little unique: It can be used to safely import Javascript objects into Mewlix.
+The `specialImports` field is a little unique: It can be used to safely import Javascript objects into Mewlix. It's used for creating language extensions and for interacting with Javascript libraries.
 
-In this field you can associate string keys with Javascript expressions in a YAML object:
-```yaml
-specialImports:
-  example: {}
-```
-When any such key is imported inside a Mewlix yarn ball with a `takes` statement, the import statement is compiled into a call to an API function, and the expression associated with the key is passed as argument to that function.
-
-If the expression associated with the key *doesn't* result in an object, an exception will be thrown. If it does result in an object, that object will be wrapped in an instance of `Mewlix.BoxWrapper`, making it usable from inside a Mewlix yarn ball.
-
-**Example:** Let's say I want to make Javascript's `Math` object available in Mewlix as a special import with the key `math`. All I would need to do is this:
-```yaml
-specialImports:
-  math: globalThis.Math
-```
-
-And now, when I import the `math` yarn ball in a Mewlix project, the import statement gets compiled into the following Javascript statement:
-```js
-const math = Mewlix.wrap(globalThis.Math);
-```
-
-*This can be unsafe*, so use it carefully. You can absolutely break your project with this.
-
-To learn more about special imports, read the [documentation on language extensions](#)!
+Read the [documentation page on language extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions) to learn more!
 
 ### Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
