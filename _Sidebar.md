@@ -30,5 +30,7 @@
 
 [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
-## Miscellaneous
-[Creating Language Extensions](#)
+# Javascript Interop
+[Creating Language Extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+
+[The Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API)

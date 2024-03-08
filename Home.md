@@ -26,5 +26,6 @@ To learn more about the language, read the language documentation in order:
 2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
-## Miscellaneous
-1. [Creating Language Extensions](#)
+## Javascript Interop
+1. [Creating Language Extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+2. [The Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API)
