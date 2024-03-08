@@ -16,6 +16,8 @@
 
 [Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
 
+[Whitespace](https://github.com/KBMackenzie/mewlix/wiki/Whitespace)
+
 [Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 # Compilation
