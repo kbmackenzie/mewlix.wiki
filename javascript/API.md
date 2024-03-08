@@ -50,7 +50,7 @@ console.log(shelf.toString());  // prints: [1, 2, 3]
 Creates a new box from the string-keyed enumerable properties of an object.
 ```js
 const box = Mewlix.API.createBox({ name: 'bob' });
-console.log(box.toString());    // prints: =^-x-^= [ name: bob ]
+console.log(box.toString());    // prints: =^-x-^= [ name: "bob" ]
 ```
 
 ### Mewlix.API.arrayToShelf(array)

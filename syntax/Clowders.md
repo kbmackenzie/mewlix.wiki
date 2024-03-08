@@ -66,7 +66,7 @@ All clowders have access to a built-in `.to_string()` method, which defines a st
 ```mewlix
 mew bob = new Bob()
 meow bob
--- prints: =^-x-^= [ wake: <function>, to_string: <function>, name: bob, introduction: <function> ]
+-- prints: =^-x-^= [ wake: <function>, to_string: <function>, name: "bob", introduction: <function> ]
 ```
 The `.to_string()` method is also called when stringifying clowders with [std.purr](https://github.com/KBMackenzie/mewlix/wiki/std#stdpurr).
 
