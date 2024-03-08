@@ -52,7 +52,7 @@ meowmeow
 A lot cleaner and more concise!
 
 ## Escaping Newlines
-You can escape a newline character—essentially making the parser ignore the line break altogether—by using a `\` character before the linebreak.
+You can escape a newline character—essentially making the parser ignore the line break altogether—by using a `\` character before the newline.
 
 ```mewlix
 chain()     \
