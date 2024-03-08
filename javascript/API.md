@@ -1,13 +1,13 @@
 # The Mewlix Namespace
 All of Mewlix's runtime dependencies—its base library, state, and *all* yarn balls—live in a single object inside of Javascript's global object: **the Mewlix namespace**.
 
-The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix dares not touch anything outside of it—except for the DOM in the console and graphic templates, of course.
+The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/KBMackenzie/mewlix/wiki/Console) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/Graphic) templates, of course.
 
 **You shouldn't tamper with it.** You can and *will* break the language if you tamper with the Mewlix namespace too much.
 
 If you wish to extend the language's functionality in some way, there are better ways to do it, such as **special imports**. Read the [documentation page on language extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions) to learn more!
 
-If that isn't enough, though, you're free to use a few of the API functions offered by the Mewlix namespace.
+If that isn't enough, though, you're free to use a few of [the API functions offered by the Mewlix namespace](#the-mewlix-api).
 
 ### Why a globally available object?
 A question I'm sure some might have—I certainly would—is *why* make the Mewlix namespace a globally-available object instead of, for example, an ES6 module. After all, Mewlix [offers a way to interact with ES6 modules](https://github.com/KBMackenzie/mewlix/wiki/Extensions#importing-a-javascript-module), so why not make the Mewlix object a module altogether?
