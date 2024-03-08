@@ -38,7 +38,7 @@ meowmeow
 *Indentation*, however, has **no special meaning**.
 
 ## Semicolons
-Wherever line breaks are required, you can instead use a **semicolon** to achieve the same effect. This is useful when too many linebreaks hurt readability.
+Wherever line breaks are required, you can instead use a **semicolon** to achieve the same effect. This is useful when too many line breaks hurt readability.
 
 As an example, let's rewrite `fib` with a few semicolons:
 ```
@@ -52,7 +52,7 @@ meowmeow
 A lot cleaner and more concise!
 
 ## Escaping Newlines
-You can escape a newline character—essentially making the parser ignore the line break altogether—by using a `\\` character before the linebreak.
+You can escape a newline character—essentially making the parser ignore the line break altogether—by using a `\` character before the linebreak.
 
 ```mewlix
 chain()     \
