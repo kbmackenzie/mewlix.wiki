@@ -36,6 +36,7 @@ mew top = peek fruits
 meow top
 -- prints: apple
 ```
+When the `peek` operator is used on an empty shelf, it returns `nothing`.
 
 ### knock over
 Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
@@ -46,6 +47,7 @@ fruits = knock over fruits
 meow fruits
 -- prints: ["banana", "guava"]
 ```
+When the `knock over` operator is used on an empty shelf, it returns an empty shelf.
 
 ## Additional Operations
 An explanation for additional operations one might want to perform on shelves, and their peculiarities:
