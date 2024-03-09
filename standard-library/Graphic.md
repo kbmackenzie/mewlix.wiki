@@ -113,11 +113,11 @@ Draw text on the screen at a specified (x, y) position. This function expects th
 4. An optional box holding a number of text options.
 
 The optional box parameter can contain any of these fields:
-- font: The string key for an already-loaded font to use.
-- size: A numeric value for the font size, in pixels.
-- color: A string defining the text color as a hex color code.
-- align: A string defining the text alignment. Choose from 'left', 'right' and 'center'.
-- base: A string defining the text baseline. Choose from 'top', 'middle' and 'bottom'.
+- **font**: The string key for an already-loaded font to use.
+- **size**: A numeric value for the font size, in pixels.
+- **color**: A [Color](#graphicColor) box or a string with a hex color code.
+- **align**: A string defining the text alignment. Choose from 'left', 'right' and 'center'.
+- **base**: A string defining the text baseline. Choose from 'top', 'middle' and 'bottom'.
 You can omit any of the options above from the box, and a default value will be used for the omitted field.
 
 ----
@@ -143,8 +143,8 @@ Set text options to be used when writing text with the `meow` expression.
 The box parameter expected by this function follows the same rules as the one in [graphic.write](#graphicwrite).
 
 Additionally, the box parameter expected by this function can also contain any of following fields:
-- x: The x coordinate to use when drawing the text. Defaults to 0.
-- y: The y coordinate to use when drawing the text. Defaults to 0.
+- **x**: The x coordinate to use when drawing the text. Defaults to 0.
+- **y**: The y coordinate to use when drawing the text. Defaults to 0.
 
 ----
 
@@ -361,4 +361,4 @@ It contains the following methods:
 ### graphic.from_hex
 **type:** *(string) -> box*
 
-Convert a hex color code string to a Color box.
+Convert a hex color code string to a [Color](#graphicColor) box.
