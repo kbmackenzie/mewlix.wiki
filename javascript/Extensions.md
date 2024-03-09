@@ -1,4 +1,4 @@
-Mewlix's compiler provides you with a way of extending the language's capabilities by importing Javascript modules and objects, and Mewlix's Javascript API provides you with a way of making Javascript objects accessible inside Mewlix.
+Mewlix's compiler provides you with a way of extending the language's capabilities by [importing Javascript modules and objects into Mewlix](#importing-a-javascript-module), and [Mewlix's Javascript API](https://github.com/KBMackenzie/mewlix/wiki/API) provides you with a way of making any Javascript object accessible inside Mewlix.
 
 The simplest way to extend Mewlix is with **special imports**. Be sure to read the [project documentation](https://github.com/KBMackenzie/mewlix/wiki/Project) if you haven't already before continuing, as it explains the basics of project files.
 
