@@ -109,8 +109,8 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 Draw a rectangle on the screen, with its position and dimensions specified by a [Rectangle](#graphicRectangle).
 
 This function expects the following arguments:
-1. A [Rectangle](#graphicRectangle) instance.
-2. A [Color](#graphicColor) box or a hex color code string, specifying the rectangle's color.
+1. A [Rectangle](#graphicRectangle) box, defining the rectangle's position and dimensions.
+2. A [Color](#graphicColor) box or a hex color code string, defining the rectangle's color. If none is specified, the rectangle color defaults to black.
 
 ----
 
