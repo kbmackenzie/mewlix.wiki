@@ -103,6 +103,17 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 
 ----
 
+### graphic.rect
+**type:** *(string, (string | box)) -> nothing*
+
+Draw a rectangle on the screen, with its position and dimensions specified by a [Rectangle](#graphicRectangle).
+
+This function expects the following arguments:
+1. A [Rectangle](#graphicRectangle) instance.
+2. A [Color](#graphicColor) box or a hex color code string, specifying the rectangle's color.
+
+----
+
 ### graphic.write
 **type:** *(any, number, number, box?) -> nothing*
 
