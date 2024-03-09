@@ -4,7 +4,7 @@ The simplest way to extend Mewlix is with **special imports**. Be sure to read t
 
 If you're in a hurry and wish to skip to the explanation for **importing Javascript modules**, [click here](#importing-a-javascript-module).
 
-Afterward, if you still wish to have greater control and extend the language in a more complex way, you can read the [documentation for Mewlix's Javascript API](https://github.com/KBMackenzie/mewlix/wiki/API).
+After reading this, if you still wish to have greater control and extend the language in a more complex way, you can read the [documentation for Mewlix's Javascript API](https://github.com/KBMackenzie/mewlix/wiki/API).
 
 ## Special Imports
 The `specialImports` field in a project file can be used to associate yarn ball keys with Javascript expressions, as key-value pairs in a YAML object:
