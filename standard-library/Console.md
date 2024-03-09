@@ -61,7 +61,7 @@ The **highlight** option makes the input box change color when focused on. This 
 
 Set the color of the virtual console's prompt message.
 
-This function expends a valid hex code as argument.
+This function expects a valid hex code as argument.
 
 ----
 
@@ -71,3 +71,17 @@ This function expends a valid hex code as argument.
 Sets whether or not to show the virtual console's prompt message.
 
 This function's effects only apply to lines added *after* it was called.
+
+----
+
+### console.accepted_files
+**type:** *(shelf) -> nothing*
+
+Defines what file extensions should be accepted by the console's paperclip button.
+
+This function expects a shelf of strings as argument. Each string should be a file extension.
+
+```mewlix
+-- Accept only *.txt and *.md files:
+console.accepted_files([".txt", ".md"])
+```
