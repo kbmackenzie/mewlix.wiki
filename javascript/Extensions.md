@@ -46,7 +46,7 @@ You can import Javascript modules into Mewlix in a simple way with the `specialI
 specialImports:
   example: await import('/example.js')
 ```
-The *'await'* operator is necessary because the `import()` expression returns a *Promise*.
+The *'await'* operator is necessary because the `import()` expression imports modules *asynchronously*, returning a *Promise*. We should wait until that Promise is fulfilled.
 
 After that, it can be imported inside Mewlix with a `takes` statement:
 ```mewlix
