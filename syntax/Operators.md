@@ -17,9 +17,27 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | %            | infix   | Modulo operator.                                                               |
 | +            | infix   | Addition operator.                                                             |
 | -            | infix   | Subtraction operator.                                                          |
-| <=, >=, <, > | infix   | Comparison operators. Only work on numbers.                                    |
+| <=, >=, <, > | infix   | Comparison operators. See [this section](#comparison) to learn more.           |
 | ==           | infix   | Equality operator. Always performs strict comparisons.                         |
 | !=           | infix   | Inverse equality operator.                                                     |
 | and          | infix   | Boolean 'and' operator. Short-circuits.                                        |
 | or           | infix   | Boolean 'or' operator. Short-circuits.                                         |
 | ?/:          | ternary | Ternary operator. Equivalent to the one in C-family languages.                 |
+
+## Comparison
+In Mewlix, the comparison operators `<`, `>`, `<=` and `>=` **only work** on **strings, numbers and booleans**. You cannot compare values of any other type with these operators.
+
+Additionally, comparison can only happen between two values of **the same type**!
+
+Any attempt to compare two values of different types and/or values of non-comparable types (`shelf` values) will lead to an exception being thrown.
+
+```mewlix
+2 > 1           -- true
+8 < 4           -- false
+
+"ab" > "aa"     -- true
+"cd" < "ab"     -- false
+
+true  > false   -- true
+false > true    -- false
+```
