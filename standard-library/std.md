@@ -421,3 +421,6 @@ The functions in this section aren't meant to be used for anything other than de
 ----
 
 ### std.log
+**type:** *(any) -> nothing*
+
+Logs a value to the debugging console, if any exists.
