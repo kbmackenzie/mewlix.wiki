@@ -217,6 +217,34 @@ std.remove([1, 2, 3, 4], -2)    -- [1, 3, 4]
 ```
 ----
 
+### std.sort
+**type:** *(shelf) -> shelf*
+
+Sorts a shelf, provided all of its values are of the same type and can be compared.
+
+The only types that can be compared are **strings**, **numbers** and **booleans**. The [comparison rules explained here](https://github.com/KBMackenzie/mewlix/wiki/Operators#Comparison) apply to this function. If any values in the shelf are of a type that can't be compared (e.g. boxes) and/or if the shelf has values of different types, an exception will be thrown.
+
+**Note:** The function's time complexity depends on the underlying Javascript engine's implementation of `Array.prototype.sort()`. [In most widely used Javascript engines, it should be `O(n log n)`](https://stackoverflow.com/a/57763259/19764270).
+
+```mewlix
+std.sort([3, 4, 1, 2, 6, 5])    -- [1, 2, 3, 4, 5, 6]
+std.sort(["c", "a', "t"])       -- ["a", "c", "t"]
+std.sort([true, false, true])   -- [false, true, true]
+```
+
+----
+
+### std.shuffle
+**type:** *(shelf) -> shelf*
+
+Shuffles the items in a shelf. This function's time complexity is **O(n)**.
+
+```mewlix
+std.shuffle([1, 2, 3, 4, 5, 6]) -- [6, 3, 1, 4, 2, 5]
+```
+
+----
+
 ### std.map
 **type:** *(shelf, (any) -> any) -> shelf*
 
