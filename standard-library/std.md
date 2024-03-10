@@ -86,7 +86,7 @@ std.poke("cat", 0)            -- "c"
 std.poke(["c", "a", "t"], 1)  -- "a"
 std.poke("cat", 1)            -- "a"
 
-std.poke(["a", "b", "c"], -1) -- "c"
+std.poke(["c", "a", "t"], -1) -- "c"
 std.poke("cat", -1)           -- "t"
 ```
 
