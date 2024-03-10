@@ -4,6 +4,17 @@ Mewlix's standard library's core is the `std` yarn ball, containing functions fo
 
 All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
+## Table of Contents
+- [Shelves and Strings](#shelves-and-strings)
+- [Collections](#collections)
+- [Numbers](#numbers)
+- [Debugging](#debugging)
+
+----
+
+## Shelves and Strings
+A collection of functions for manipulating shelves and strings—most work on both!
+
 ----
 
 ### std.purr
@@ -64,9 +75,19 @@ It accepts the following arguments:
 1. A shelf or string.
 2. A numeric index.
 
+Additionally, this function has special behavior based on the index:
+1. When index is greater than the string/shelf's length, this function returns `nothing`.
+2. When index is negative, lookup starts from the **end** of the string / the **bottom** of the shelf.
+
 ```mewlix
-std.poke(["a", "b", "c"], 2)  -- "a"
-std.poke("cat", 2)            -- "t"
+std.poke(["c", "a", "t"], 0)  -- "t"
+std.poke("cat", 0)            -- "c"
+
+std.poke(["c", "a", "t"], 1)  -- "a"
+std.poke("cat", 1)            -- "a"
+
+std.poke(["a", "b", "c"], -1) -- "c"
+std.poke("cat", -1)           -- "t"
 ```
 
 ----
@@ -105,10 +126,205 @@ std.join("foo", "foo")          -- "foofoo"
 
 ----
 
+### std.take
+**type:** *((shelf | string), number) -> (shelf | string)*
+
+Takes a number of items from the top of a shelf, or a number of characters from the start of a string.
+
+It expects the following arguments:
+1. A shelf or a string value.
+2. A number defining the amount of items to take.
+
+```mewlix
+std.take([1, 2, 3, 4], 2)   -- [4, 3]
+std.take('hello world', 5)  -- 'hello'
+```
+
+----
+
+### std.drop
+**type:** *((shelf | string), number) -> (shelf | string)*
+
+Drops a number of items from the top of a shelf, or a number of characters from the start of a string.
+
+It expects the following arguments:
+1. A shelf or a string value.
+2. A number defining the amount of items to drop.
+
+```mewlix
+std.drop([1, 2, 3, 4], 2)   -- [1, 2]
+std.take('hello world', 5)  -- ' world'
+```
+
+----
+
 ### std.reverse
 **type:** *((shelf | string)) -> (shelf | string)*
 
 Reverses a shelf or a string.
+
+----
+
+### std.insert
+**type:** *(shelf, any, number?) -> shelf*
+
+Inserts a value into a shelf at an index.
+
+**Note:** As shelves are a LIFO data structure, this function's time complexity is ***O(n)***. 
+
+It expects the following arguments:
+1. A shelf.
+2. A value of any type to be inserted.
+3. A numeric index specifying where the value should be inserted.
+
+Additionally, this function has special behavior based on the index:
+1. When index is greater than the shelf's length, the value is inserted at the bottom of the shelf.
+2. When index is negative, selection starts from the bottom of the shelf.
+3. When index is `nothing` / isn't specified, it defaults to `0`.
+
+```mewlix
+std.insert([1, 2, 3], 4, 0)     -- [1, 2, 3, 4]
+std.insert([1, 2, 3], 4, 1)     -- [1, 2, 4, 3]
+
+std.insert([1, 2, 3], 4, -1)    -- [4, 1, 2, 3]
+std.insert([1, 2, 3], 4, -2)    -- [1, 4, 2, 3]
+```
+
+----
+
+### std.remove
+**type:** *(shelf, number?) -> shelf*
+
+Remove an item from a shelf at an index.
+
+**Note:** As shelves are a LIFO data structure, this function's time complexity is ***O(n)***. 
+
+It expects the following arguments:
+1. A shelf.
+3. A numeric index specifying the index of the item to be removed.
+
+Additionally, this function has special behavior based on the index:
+1. When index is greater than the shelf's length, nothing happens.
+2. When index is negative, selection starts from the bottom of the shelf.
+3. When index is `nothing` / isn't specified, it defaults to `0`.
+
+```mewlix
+std.remove([1, 2, 3, 4], 0)     -- [1, 2, 3]
+std.remove([1, 2, 3, 4], 1)     -- [1, 2, 4]
+
+std.remove([1, 2, 3, 4], -1)    -- [2, 3, 4]
+std.remove([1, 2, 3, 4], -2)    -- [1, 3, 4]
+```
+----
+
+### std.map
+**type:** *(shelf, (any) -> any) -> shelf*
+
+Applies a function to each item in a shelf, returning a new shelf.
+
+```mewlix
+std.map([1, 2, 3], =^*x*^= (x) => x * x) -- [1, 4, 9]
+```
+
+----
+
+### std.filter
+**type:** *(shelf, (any) -> boolean) -> shelf*
+
+Filters elements in the shelf by a predicate. Returns a new shelf.
+
+```mewlix
+std.filter([1, 2, 3, 4], =^*x*^= (x) => x % 2 == 0) -- [2, 4]
+```
+
+----
+
+### std.fold
+**type:** *(shelf, any, (any, any) -> any) -> shelf*
+
+Folds over a shelf. Akin to Haskell's `foldl` and Javascript's `Array.prototype.reduce()`.
+
+It expects the following arguments:
+1. A shelf to fold over.
+2. An initial value for the accumulator.
+3. A function accepting two arguments: the accumulator value and a shelf item, respectively.
+
+A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
+
+```mewlix
+std.fold([1, 2, 3], 0, =^*x*^= (acc, x) => acc + x) -- 6
+```
+
+----
+
+### std.zip
+**type:** *(shelf, shelf) -> shelf*
+
+Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
+```
+std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 2, second: 4 ]]
+```
+
+----
+
+## Collections
+A collection of functions for creating... collections!
+
+Most functions in this category return a **box**.
+
+----
+
+### std.tuple
+***type:** *(any, any) -> box*
+
+Create a box holding two items, stored as `.first` and `.second` respectively.
+```
+std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
+```
+
+----
+
+### std.table
+**type:** *() -> box*
+
+Create a table to store key-value pairs in. It has the following methods:
+  - add(key, value): Adds a key-value pair to the table.
+  - has(key): Asks if the table has a given key in it.
+  - get(key): Get value associated with a key from the table. Returns `nothing` if key isn't found.
+  - remove(key): Remove a key-value pair from the table.
+  - clear(): Clear all key-value pairs from the table.
+
+The `.add` method can be chained to initialize a table: 
+```mewlix
+mew table = std.table()   \
+  .add("one"  , 1)        \
+  .add("two"  , 2)        \
+  .add("three", 3)
+```
+
+----
+
+### std.set
+**type:** *() -> box*
+
+Create a magic box for storing unique values in a set. It has the following methods:
+  - add(value): Adds a value into the set (if it isn't already there).
+  - has(value): Asks if a value is in the set.
+  - remove(value): Removes a value from the set (if it exists in the set).
+  - clear(): Clear all values in the set.
+
+The `.add()` method can be chained to initialize a set:
+```mewlix
+mew set = std.set()     \
+  .add("one")           \
+  .add("two")           \
+  .add("three")
+```
+
+----
+
+## Numbers
+A collection of functions for manipulating number values.
 
 ----
 
@@ -197,99 +413,11 @@ std.count(1, 1)   -- [1]
 
 ----
 
-### std.map
-**type:** *(shelf, (any) -> any) -> shelf*
+## Debugging
+A section for functions meant to make debugging a little easier.
 
-Applies a function to each item in a shelf, returning a new shelf.
-
-```mewlix
-std.map([1, 2, 3], =^*x*^= (x) => x * x) -- [1, 4, 9]
-```
+The functions in this section aren't meant to be used for anything other than debugging.
 
 ----
 
-### std.filter
-**type:** *(shelf, (any) -> boolean) -> shelf*
-
-Filters elements in the shelf by a predicate. Returns a new shelf.
-
-```mewlix
-std.filter([1, 2, 3, 4], =^*x*^= (x) => x % 2 == 0) -- [2, 4]
-```
-
-----
-
-### std.fold
-**type:** *(shelf, any, (any, any) -> any) -> shelf*
-
-Folds over a shelf. Akin to Haskell's `foldl` and Javascript's `Array.prototype.reduce()`.
-
-It expects the following arguments:
-1. A shelf to fold over.
-2. An initial value for the accumulator.
-3. A function accepting two arguments: the accumulator value and a shelf item, respectively.
-
-A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
-
-```mewlix
-std.fold([1, 2, 3], 0, =^*x*^= (acc, x) => acc + x) -- 6
-```
-
-----
-
-### std.zip
-**type:** *(shelf, shelf) -> shelf*
-
-Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
-```
-std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 2, second: 4 ]]
-```
-
-----
-
-### std.tuple
-***type:** *(any, any) -> box*
-
-Create a box holding two items, stored as `.first` and `.second` respectively.
-```
-std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
-```
-
-----
-
-### std.table
-**type:** *() -> box*
-
-Create a table to store key-value pairs in. It has the following methods:
-  - add(key, value): Adds a key-value pair to the table.
-  - has(key): Asks if the table has a given key in it.
-  - get(key): Get value associated with a key from the table. Returns `nothing` if key isn't found.
-  - remove(key): Remove a key-value pair from the table.
-  - clear(): Clear all key-value pairs from the table.
-
-The `.add` method can be chained to initialize a table: 
-```mewlix
-mew table = std.table()   \
-  .add("one"  , 1)        \
-  .add("two"  , 2)        \
-  .add("three", 3)
-```
-
-----
-
-### std.set
-**type:** *() -> box*
-
-Create a magic box for storing unique values in a set. It has the following methods:
-  - add(value): Adds a value into the set (if it isn't already there).
-  - has(value): Asks if a value is in the set.
-  - remove(value): Removes a value from the set (if it exists in the set).
-  - clear(): Clear all values in the set.
-
-The `.add()` method can be chained to initialize a set:
-```mewlix
-mew set = std.set()     \
-  .add("one")           \
-  .add("two")           \
-  .add("three")
-```
+### std.log
