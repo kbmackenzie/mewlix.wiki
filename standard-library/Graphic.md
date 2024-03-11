@@ -60,7 +60,7 @@ When loading images, the third argument can be used to *'crop'* the image, loadi
 graphic.load("player", "res/player.png")
 
 -- Load a 16 x 16 square from a spritesheet.
-graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
+graphic.load("crop_example", "res/spritesheet.png", new graphic.Rectangle(0, 0, 16, 16))
 ```
 
 **Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
@@ -78,18 +78,23 @@ The thumbnail will be shown at the start, behind the *'click to start'* graphic.
 
 ### graphic.spritesheet
 
-**type:** *(string, string, shelf) -> nothing*
+**type:** *(string, shelf) -> nothing*
 
 Load a spritesheet and create multiple sprites from it. This function accepts the following arguments:
 1. The path to a spritesheet image.
-3. A base string key from which the key for each sprite will be created.
-4. A shelf of [Rectangle](#graphicRectangle) boxes, telling Mewlix how to crop each sprite.
+2. A shelf of boxes, where each box should have the following fields:
+    - **key**:  A string defining a key for the sprite.
+    - **rect**: A [Rectangle](#graphicRectangle) box defining the region of the spritesheet to crop.
 
-This function will then load the spritesheet image, ***reverse*** the shelf and iterate through its items, creating a new sprite for each item in the shelf.
+This function loads the spritesheet image into memory and iterates through the shelf, creating a new sprite for each box in the shelf.
 
-Each sprite is bound to a string key defined as `base .. "-" .. n`, where `base` is the base string key passed to this function as a 2nd argument and `n` is the index of the item in the ***reversed** shelf.
-
-See [this example project](todo) for a simple and clear showcase of how to use this function.
+```mewlix
+mew cat_walk = [
+  =^-x-^= [ key: "cat-walk-1", rect: new graphic.Rectangle(0,  0, 16, 16) ],
+  =^-x-^= [ key: "cat-walk-2", rect: new graphic.Rectangle(16, 0, 16, 16) ],
+]
+graphic.spritesheet("res/spritesheet.png", cat_walk)
+```
 
 ----
 
