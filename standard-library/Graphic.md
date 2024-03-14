@@ -119,6 +119,14 @@ This function expects the following arguments:
 
 ----
 
+### graphic.fill
+**type:** *((string | box)) -> nothing*
+
+Fill the canvas with a solid color. This function expects the following arguments:
+1. A [Color](#graphicColor) box or a hex color code string, defining the color to fill the canvas with.
+
+----
+
 ### graphic.write
 **type:** *(any, number, number, box?) -> nothing*
 
@@ -269,6 +277,13 @@ Sets the SFX volume. It accepts a numeric value between 0 and 100.
 **type:** *() -> nothing*
 
 Stops all music.
+
+----
+
+### graphic.stop_sfx
+**type:** *() -> nothing*
+
+Stops all SFX.
 
 ----
 
