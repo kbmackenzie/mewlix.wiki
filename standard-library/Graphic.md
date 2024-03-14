@@ -56,11 +56,13 @@ The resource type is determined by the file extension:
 When loading images, the third argument can be used to *'crop'* the image, loading only a portion of it specified by a [Rectangle](#graphicRectangle) box. It's **entirely optional**, and when omitted, the *entire image* is loaded.
 
 ```mewlix
+from std.graphic takes Rectangle
+
 -- Load a background sprite.
 graphic.load("player", "res/player.png")
 
 -- Load a 16 x 16 square from a spritesheet.
-graphic.load("crop_example", "res/spritesheet.png", new graphic.Rectangle(0, 0, 16, 16))
+graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
 ```
 
 **Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
@@ -89,9 +91,11 @@ Load a spritesheet and create multiple sprites from it. This function accepts th
 This function loads the spritesheet image into memory and iterates through the shelf, creating a new sprite for each box in the shelf.
 
 ```mewlix
+from std.graphic takes Rectangle
+
 mew cat_walk = [
-  =^-x-^= [ key: "cat-walk-1", rect: new graphic.Rectangle(0,  0, 16, 16) ],
-  =^-x-^= [ key: "cat-walk-2", rect: new graphic.Rectangle(16, 0, 16, 16) ],
+  =^-x-^= [ key: "cat-walk-1", rect: new Rectangle(0,  0, 16, 16) ],
+  =^-x-^= [ key: "cat-walk-2", rect: new Rectangle(16, 0, 16, 16) ],
 ]
 graphic.spritesheet("res/spritesheet.png", cat_walk)
 ```
