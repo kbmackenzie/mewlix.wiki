@@ -12,11 +12,12 @@ A few things you should understand about yarnballs are:
 1. A yarn ball is evaluated once when first imported, and is then cached for future imports.
 2. Circular imports are **not allowed**. See [this section](#circular-imports) for more info.
 
+## Importing
 To import ('take') a yarn ball, you use the `takes` statement. You can give it an alias when you import this way:
 ```mewlix
 takes tutorial.yarn as tutorial
 ```
-The `takes` statement above creates a new binding in that scope called 'tutorial', holding the yarn ball it took.
+The `takes` statement in the example above creates a new binding in the current scope, named 'tutorial', holding the yarn ball it has taken.
 
 When you *don't* assign a yarn ball any alias, the compiler uses its default name; typically the last part of its string key after a dot:
 ```mewlix
@@ -30,7 +31,14 @@ takes std.graphic
 takes very_long_name
 ```
 
-## Imports Are Read-Only
+### Import Lists
+To import ('take') only a few fields from a yarn ball, you can use the `from/takes` statement:
+```mewlix
+from tutorial.yarn takes foo, bar, baz
+```
+When you do so, a new binding is created in the current scope for each field you've imported.
+
+### Note: Imports Are Read-Only
 When you import a yarn ball, all of its fields are **read-only**. This is by design.
 
 You cannot do something like this by default: 
