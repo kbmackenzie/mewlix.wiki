@@ -1,9 +1,9 @@
-A Mewlix project is a collection of yarn balls, resource files and compiler flags + options, all of which are specified in a `.mewlix` project file in the root of the project's directory.
+A Mewlix project is a collection of yarn balls, resource files and compiler flags + options, all of should be in a `mewlix.yaml` project file in the root of the project's directory.
 
 ![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-shelf.webp)
 
 ## Project File
-A `.mewlix` project file is a [YAML](https://yaml.org/) file that holds information about your project.
+A `mewlix.yaml` project file is, as the extension implies, a [YAML](https://yaml.org/) file. It's meant to hold core information about your project, such as where to look for source files, what project template to use when building, and so on.
 
 You can **create a new project** in your current directory with the `mewlix new` command, passing in the name for your new project:
 ```bash
@@ -11,9 +11,9 @@ mewlix new example-project
 ```
 To know more, read the [documentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
-When you create a new project, a `.mewlix` project file will be added to your current directory. The project file will have the same name as your project, and the `.mewlix` extension.
+When you create a new project with `mewlix new`, a `mewlix.yaml` project file is added to your current directory, with the 'name' field already set to the chosen name.
 
-The default structure of a `.mewlix` project file looks like this:
+The default structure of a `mewlix.yaml` project file looks like this:
 ```yaml
 name: your-name-here
 description: ''
@@ -82,7 +82,7 @@ You can build your project with the `mewlix build` command:
 ```bash
 mewlix build
 ```
-When you run this command, the compiler will look for a `.mewlix` project file in the current directory. This search is not recursive: the compiler will **not** look at sub-directories. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `output` folder.
+When you run this command, the compiler will look for a `mewlix.yaml` project file in the current directory. This search is not recursive: the compiler will **not** look at sub-directories. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `output` folder.
 
 ## Running a Project
 You can run your project in a local server with the `mewlix run` command:
@@ -111,7 +111,7 @@ You can clean the build output in your project's directory with the `mewlix clea
 ```bash
 mewlix clean
 ```
-This command is rather simple: It looks for a `.mewlix` project file to ensure there's a Mewlix project in the current directory, and it removes the `output` folder from the current directory, if any is found.
+This command is rather simple: It looks for a `mewlix.yaml` project file to ensure there's a Mewlix project in the current directory, and it removes the `output` folder from the current directory, if any is found.
 
 ## Building Without a Project File
 To make the compiler ignore the existence of a project file when building, you can pass in the `-s` or `--standalone` flag. The compiler will use the built-in defaults for a project when you do so.
