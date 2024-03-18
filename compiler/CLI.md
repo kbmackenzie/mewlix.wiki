@@ -26,10 +26,10 @@ Available options:
 
 Available commands:
   build                    Build project
-  run                      Run project in a local server
-  package                  Package a project into a .zip archive
+  run                      Run project in a local HTTP server
+  package                  Package project's build output into a .zip archive
   new                      Create a new project in the current directory
-  clean                    Clean project
+  clean                    Clean project directory, removing 'output' folder
 ```
 
 ... And a detailed `--help` message for every command available, too:
@@ -41,9 +41,9 @@ Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-l|--library)]
   Create a new project in the current directory
 
 Available options:
-  -c,--console             Console frontend
-  -g,--graphic             Graphic frontend
-  -l,--library             No frontend
+  -c,--console             Console template
+  -g,--graphic             Graphic template
+  -l,--library             No template
   -h,--help                Show this help text
 ```
 
@@ -57,13 +57,13 @@ Usage: mewlix build [FILES] [-n|--name STRING] [-e|--entrypoint KEY]
   Build project
 
 Available options:
-  -n,--name STRING         Name of project
+  -n,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
-  -c,--console             Console frontend
-  -g,--graphic             Graphic frontend
-  -l,--library             No frontend
+  -c,--console             Console template
+  -g,--graphic             Graphic template
+  -l,--library             No template
   -a,--asset PATH          Project asset
-  -q,--quiet               Silence console messages
+  -q,--quiet               Silence compiler messages
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
@@ -77,16 +77,16 @@ Usage: mewlix run [FILES] [-n|--name STRING] [-e|--entrypoint KEY]
                   [-a|--asset PATH] [-q|--quiet] [--no-std] [--no-readme] 
                   [-s|--standalone] [-p|--port INT]
 
-  Run project in a local server
+  Run project in a local HTTP server
 
 Available options:
-  -n,--name STRING         Name of project
+  -n,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
-  -c,--console             Console frontend
-  -g,--graphic             Graphic frontend
-  -l,--library             No frontend
+  -c,--console             Console template
+  -g,--graphic             Graphic template
+  -l,--library             No template
   -a,--asset PATH          Project asset
-  -q,--quiet               Silence console messages
+  -q,--quiet               Silence compiler messages
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
@@ -101,16 +101,16 @@ Usage: mewlix package [FILES] [-n|--name STRING] [-e|--entrypoint KEY]
                       [-a|--asset PATH] [-q|--quiet] [--no-std] [--no-readme] 
                       [-s|--standalone]
 
-  Package a project into a .zip archive
+  Package project's build output into a .zip archive
 
 Available options:
-  -n,--name STRING         Name of project
+  -n,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
-  -c,--console             Console frontend
-  -g,--graphic             Graphic frontend
-  -l,--library             No frontend
+  -c,--console             Console template
+  -g,--graphic             Graphic template
+  -l,--library             No template
   -a,--asset PATH          Project asset
-  -q,--quiet               Silence console messages
+  -q,--quiet               Silence compiler messages
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
@@ -121,7 +121,7 @@ Available options:
 ```
 Usage: mewlix clean [-s|--standalone]
 
-  Clean project
+  Clean project directory, removing 'output' folder
 
 Available options:
   -s,--standalone          Ignore project file, use project defaults
