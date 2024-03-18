@@ -9,6 +9,8 @@ As most esoteric programming languages, Mewlix was created to be fun and whimsic
 To learn more about the language, read the language documentation in order:
 
 ## Syntax
+The language's types, operators, expressions, statements and module system:
+
 1. [Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
 2. [Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelf)
 3. [Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
@@ -19,10 +21,14 @@ To learn more about the language, read the language documentation in order:
 8. [Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
 
 ## Compilation
+All about the compiler's command-line interface and the `mewlix.yaml` configuration file:
+
 1. [Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
 2. [Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
 
 ## Standard Library
+The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`:
+
 1. [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
 2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
