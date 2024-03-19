@@ -65,7 +65,7 @@ A list of paths for your project's 'assets': any file or directory you wish to i
 **Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ### Special Imports
-The `specialImports` field is a little unique: It can be used to safely import Javascript objects into Mewlix. It's used for creating language extensions and for interacting with Javascript libraries.
+The `specialImports` field is a little unique: It can be used to safely import JavaScript objects into Mewlix. It's used for creating language extensions and for interacting with JavaScript libraries.
 
 Read the [documentation page on language extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions) to learn more!
 

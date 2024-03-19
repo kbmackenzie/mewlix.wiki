@@ -66,7 +66,7 @@ The `is` expression tells you whether the left operand is a clowder instance of 
 meow ":3" is Cat
 -- print: false
 ```
-It returns a boolean value. It's Mewlix's equivalent of the `instanceof` operator in Javascript.
+It returns a boolean value. It's Mewlix's equivalent of the `instanceof` operator in JavaScript.
 
 ## Length Expression (`...?`)
 The postfix operator `...?` is used to ask the 'length' of a value. It's useful for shelves, boxes and strings:

@@ -1,5 +1,5 @@
 # The Mewlix Namespace
-All of Mewlix's runtime dependencies—its base library, state, and *all* yarn balls—live in a single object inside of Javascript's global object: **the Mewlix namespace**.
+All of Mewlix's runtime dependencies—its base library, state, and *all* yarn balls—live in a single object inside of JavaScript's global object: **the Mewlix namespace**.
 
 The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/KBMackenzie/mewlix/wiki/Console) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/Graphic) templates, of course.
 
@@ -23,7 +23,7 @@ Injects an object into Mewlix's internal yarnball import map directly, associati
 
 It expects the following arguments:
 1. A non-empty string key.
-2. A Javascript object, which *will* be wrapped behind the scenes.
+2. A JavaScript object, which *will* be wrapped behind the scenes.
 
 After injecting an object into the import list, it can be imported as normal inside Mewlix.
 

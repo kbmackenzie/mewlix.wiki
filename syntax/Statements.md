@@ -125,7 +125,7 @@ There are 10 possible error codes you can receive, all explained in the table be
 | Graphic       | 6  | Any error thrown by the graphic frontend.                         |
 | InvalidImport | 7  | Any error related to importing a yarn ball.                       |
 | CriticalError | 8  | An edge case that hasn't been accounted for. Extremely rare.      |
-| ExternalError | 9  | A non-Mewlix error; a normal Javascript error, for example.       |
+| ExternalError | 9  | A non-Mewlix error; a normal JavaScript error, for example.       |
 
 You're heavily discouraged from silencing any errors with the `ExternalError` ID. That's *usually* a very bad idea.
 

@@ -11,7 +11,7 @@ Mewlix has five primitive types and two reference types, along with the `nothing
 | yarn ball | reference type | An imported yarn ball.               |
 | nothing   | value type     | The absence of value.                |
 
-Numbers, booleans, strings and functions operate very similarly to how they do in Javascript.
+Numbers, booleans, strings and functions operate very similarly to how they do in JavaScript.
 Mewlix's clowders, the cat-oriented equivalent of classes, create boxes when instantiated. 
 
 ```
@@ -65,6 +65,6 @@ meow (paw at tutorial.invalid)
 ```
 The *'unrecognized'* type isn't really a type of its own, however.
 
-When the `paw at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a Javascript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `paw at` operator.
+When the `paw at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a JavaScript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `paw at` operator.
 
 It'd thus be wrong to call *'unrecognized'* a Mewlix type: *'unrecognized'* represents any value that **isn't** a valid Mewlix type.

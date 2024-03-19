@@ -224,7 +224,7 @@ Sorts a shelf, provided all of its values are of the same type and can be compar
 
 The only types that can be compared are **strings**, **numbers** and **booleans**. The [comparison rules explained here](https://github.com/KBMackenzie/mewlix/wiki/Operators#Comparison) apply to this function. If any values in the shelf are of a type that can't be compared (e.g. boxes) and/or if the shelf has values of different types, an exception will be thrown.
 
-**Note:** The function's time complexity depends on the underlying Javascript engine's implementation of `Array.prototype.sort()`. [In most widely used Javascript engines, it should be `O(n log n)`](https://stackoverflow.com/a/57763259/19764270).
+**Note:** The function's time complexity depends on the underlying JavaScript engine's implementation of `Array.prototype.sort()`. [In most widely used JavaScript engines, it should be `O(n log n)`](https://stackoverflow.com/a/57763259/19764270).
 
 ```mewlix
 std.sort([3, 4, 1, 2, 6, 5])    -- [1, 2, 3, 4, 5, 6]
@@ -270,7 +270,7 @@ std.filter([1, 2, 3, 4], =^*x*^= (x) => x % 2 == 0) -- [2, 4]
 ### std.fold
 **type:** *(shelf, any, (any, any) -> any) -> shelf*
 
-Folds over a shelf. Akin to Haskell's `foldl` and Javascript's `Array.prototype.reduce()`.
+Folds over a shelf. Akin to Haskell's `foldl` and JavaScript's `Array.prototype.reduce()`.
 
 It expects the following arguments:
 1. A shelf to fold over.
