@@ -93,13 +93,12 @@ Load a spritesheet and create multiple sprites from it. This function accepts th
 This function loads the spritesheet image into memory and iterates through the shelf, creating a new sprite for each box in the shelf.
 
 ```mewlix
-from std.graphic takes Rectangle
+from std.graphic takes spritesheet, Rectangle
 
-mew cat_walk = [
-  =^-x-^= [ key: "cat-walk-1", rect: new Rectangle(0,  0, 16, 16) ],
-  =^-x-^= [ key: "cat-walk-2", rect: new Rectangle(16, 0, 16, 16) ],
-]
-graphic.spritesheet("res/spritesheet.png", cat_walk)
+spritesheet("res/spritesheet.png", [
+  =^-x-^= [ key: "example-frame-0", rect: new Rectangle(0,  0, 16, 16) ],
+  =^-x-^= [ key: "example-frame-1", rect: new Rectangle(16, 0, 16, 16) ],
+])
 ```
 
 ----
