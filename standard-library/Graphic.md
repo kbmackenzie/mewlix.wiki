@@ -36,7 +36,9 @@ Initialize the canvas, passing your game loop function as argument.
 
 Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
 
-**Note:** This function should only ever be called inside of the game loop passed to `init()`.
+This function should only ever be called inside of the game loop function passed to `init()`.
+
+**Note:** This function *will return 0* when called in the first frame, as there's no *'previous'* frame. Be sure to guard against that and avoid division by zero errors.
 
 ----
 
