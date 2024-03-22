@@ -235,7 +235,7 @@ std.remove([1, 2, 3, 4], -2)    -- [1, 3, 4]
 
 ### std.sort
 
-**type:** `([🐱])-> [🐱] where: 🐱 ∈ { string, number, boolean }`
+**type:** `([🐱])-> [🐱] | where 🐱 ∈ { string, number, boolean }`
 
 Sorts a shelf, provided all of its values are of the same type and can be compared.
 
