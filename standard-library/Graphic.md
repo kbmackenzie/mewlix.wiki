@@ -393,7 +393,7 @@ Converts a [GridSlot](#graphicGridSlot) grid slot to a world point stored as a [
 ### graphic.Color
 **clowder constructor:** *(number, number, number, number?) -> box*
 
-A RGBA color clowder. Its constructor expects the following arguments:
+A clowder representing a RGBA color value. Its constructor expects the following arguments:
 1. A 'red' color value, from 0 to 255.
 2. A 'green' color value, from 0 to 255.
 3. A 'blue' color value, from 0 to 255.
@@ -415,3 +415,19 @@ It contains the following methods:
 **type:** *(string) -> box*
 
 Convert a hex color code string to a [Color](#graphicColor) box.
+
+----
+### graphic.PixelCanvas
+**clowder constructor:** *(number, number) -> box*
+
+A clowder for creating new sprites by drawing pixels on a canvas. Its constructor expects the following arguments:
+1. The canvas width, in pixels.
+2. The canvas height, in pixels.
+
+It contains the following methods:
+| Method    | Type                                 | Description                                           |
+|-----------|--------------------------------------|-------------------------------------------------------|
+| fill      | *(Color) -> nothing*                 | Fill the canvas with a given color.                   |
+| set_pixel | *(number, number, Color) -> nothing* | Set color of pixel at position (x, y).                |
+| get_pixel | *(number, number) -> Color*          | Get color of pixel at position (x, y) as a Color box. |
+| to_sprite | *(string) -> nothing*                | Create a new sprite associated with a string key.     |
