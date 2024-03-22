@@ -1,4 +1,4 @@
-Mewlix's standard library's core is the `std` yarn ball, containing functions for type conversion, string manipulation and mathematical operations.
+Mewlix's standard library's core is the `std` yarn ball. It contains functions for string and shelf manipulation, type conversion and basic mathematical operations.
 
 All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
 
