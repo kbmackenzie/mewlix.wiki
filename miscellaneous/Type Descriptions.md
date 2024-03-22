@@ -8,7 +8,7 @@ They're extremely simple:
 
 3. Shelf type descriptions are written as `[<type-of-items>]`. For example, a shelf of numbers would have the type description `[number]`.
 
-4. Function type descriptions are written as `(<parameters>) -> <return value>`. For example, a function that takes a number as argument and returns another number would have the type description `(number) -> number`.
+4. Function type descriptions are written as `(<parameters>) -> <return value>`. For example, a function that takes a number as argument and returns a number would have the type description `(number) -> number`.
 
 5. When a variable's type is **irrelevant**, it can be described as '`any`'.
 
