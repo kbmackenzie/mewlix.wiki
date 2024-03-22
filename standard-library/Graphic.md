@@ -145,22 +145,24 @@ The optional box parameter can contain any of these fields:
 - **font**: The string key for an already-loaded font to use.
 - **size**: A numeric value for the font size, in pixels.
 - **color**: A [Color](#graphicColor) box or a string with a hex color code.
-- **align**: A string defining the text alignment. Choose from 'left', 'right' and 'center'.
-- **base**: A string defining the text baseline. Choose from 'top', 'middle' and 'bottom'.
 You can omit any of the options above from the box, and a default value will be used for the omitted field.
 
 ----
 
 ### graphic.measure_text
-**type:** *(any, box?) -> number*
+**type:** *(any, box?) -> box*
 
-Measure the width of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
+Measure the width and height of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
 
 It accepts the following arguments:
 1. A value of any type, which will be converted to a string and used for measuring.
 2. An optional box holding a number of text options.
 
 The optional box parameter follows the same rules as the one in [graphic.write](#graphicwrite).
+
+This function returns a box with the following properties:
+1. **width**: The text width, in pixels.
+2. **height**: The text height, in pixels.
 
 ----
 
