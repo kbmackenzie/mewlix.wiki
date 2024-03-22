@@ -239,7 +239,7 @@ std.remove([1, 2, 3, 4], -2)    -- [1, 3, 4]
 
 Sorts a shelf, provided all of its values are of the same type and can be compared.
 
-A shelf can only be compared if all of its items are of type `T`, where `T` is either a `string`, a `number`, a `boolean` or a shelf of `T` values. The [comparison rules explained here](https://github.com/KBMackenzie/mewlix/wiki/Operators#Comparison).
+A shelf can only be compared if all of its items are of the same type and are of a type that can be compared. [The comparison rules for each type are explained here](https://github.com/KBMackenzie/mewlix/wiki/Operators#Comparison).
 
 **Note:** The function's time complexity depends on the underlying JavaScript engine's implementation of `Array.prototype.sort()`. [In most widely used JavaScript engines, it should be `O(n log n)`](https://stackoverflow.com/a/57763259/19764270).
 
