@@ -113,6 +113,20 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 
 ----
 
+### graphic.measure
+**type:** *(string) -> box*
+
+Asks the dimensions of a sprite.
+
+THis function expects the following arguments:
+1. A string key associated with an already-loaded sprite.
+
+It returns a box with the following properties:
+1. **width**:  The sprite's width.
+2. **height**: The sprite's height.
+
+----
+
 ### graphic.rect
 **type:** *(string, (string | box)) -> nothing*
 
@@ -154,7 +168,7 @@ You can omit any of the options above from the box, and a default value will be 
 
 Measure the width and height of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
 
-It accepts the following arguments:
+This function expects the following arguments:
 1. A value of any type, which will be converted to a string and used for measuring.
 2. An optional box holding a number of text options.
 
@@ -184,7 +198,8 @@ Additionally, the box parameter expected by this function can also contain any o
 
 Asks whether a key has been pressed. Triggers only once for each key press.
 
-Its argument should be a string identifying the key to listen to. For most keys in the keyboard, this is the character associated with the key: for example, for the `a` key, the identifier string would be `"a"`.
+This function expects the following arguments:
+1. A string identifying the key to listen to. For most keys in the keyboard, this is the character associated with the key: for example, for the `a` key, the identifier string would be `"a"`.
 
 The [graphic.keys](#graphickeys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
 
@@ -195,7 +210,7 @@ The [graphic.keys](#graphickeys) box holds string constants for common keys with
 
 Asks whether a key is being pressed. Triggers multiple times until the key is released.
 
-Its argument follows the same rules as the argument for [graphic.key_pressed](#graphickey_pressed).
+It expects the same kind of argument as [graphic.key_pressed](#graphickey_pressed).
 
 ----
 
