@@ -1,5 +1,3 @@
-# Console (template)
-
 The **console** project mode is the default project mode for Mewlix. It creates an interactive virtual console where a user can send input either by writing in the input box or uploading an UTF-8-encoded text file:
 
 ## `meow` and `listen`
