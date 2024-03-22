@@ -18,9 +18,9 @@ The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 ca
 In addition to (x, y) coordinates, the pixel canvas can be divided into a *grid* of 16 x 16 pixel tiles, with 8 rows and 8 columns. The `std.graphic` yarn ball provides a way of converting from (x, y) coordinates to grid slots and vice versa.
 
 # The `std.graphic` Yarn Ball
-The `std.console` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
+The `std.graphic` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
-It includes a number of functions for writing to the console and otherwise manipulating the console window:
+It includes a number of functions for drawing on the canvas, playing audio, listening to keyboard and mosue input, and more. The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
 ----
 
