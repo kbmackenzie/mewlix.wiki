@@ -1,4 +1,4 @@
-Type descriptions are used throughout the standard library documentation to make it easier to read. Type descriptions aren't part of the language syntax, and exist only in the documentation.
+Type descriptions are used throughout the standard library documentation for clarity. Type descriptions aren't part of the language syntax, and exist only in the documentation.
 
 They're extremely simple:
 
