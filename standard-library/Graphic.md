@@ -25,14 +25,14 @@ It includes a number of functions for writing to the console and otherwise manip
 ----
 
 ### graphic.init
-**type:** *(() -> nothing) -> nothing*
+**type:** `(() -> nothing) -> nothing`
 
 Initialize the canvas, passing your game loop function as argument.
 
 ----
 
 ### graphic.delta
-**type:** *() -> number*
+**type:** `() -> number`
 
 Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
 
@@ -43,7 +43,7 @@ This function should only ever be called inside of the game loop function passed
 ----
 
 ### graphic.load
-**type:** *(string, string, box?) -> nothing*
+**type:** `(string, string, box?) -> nothing`
 
 Load a resource file and bind it to a string key. It accepts the following arguments:
 1. A string key.
@@ -72,7 +72,7 @@ graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
 ----
 
 ### graphic.thumbnail
-**type:** *(() -> nothing) -> nothing*
+**type:** `(() -> nothing) -> nothing`
 
 Accepts a callback function for drawing a *'thumbnail'* for the game while it's waiting for permission to start.
 
@@ -82,7 +82,7 @@ The thumbnail will be shown at the start, behind the *'click to start'* graphic.
 
 ### graphic.spritesheet
 
-**type:** *(string, shelf) -> nothing*
+**type:** `(string, [box]) -> nothing`
 
 Load a spritesheet and create multiple sprites from it. This function accepts the following arguments:
 1. The path to a spritesheet image.
@@ -104,7 +104,7 @@ spritesheet("res/spritesheet.png", [
 ----
 
 ### graphic.draw
-**type:** *(string, number, number) -> nothing*
+**type:** `(string, number, number) -> nothing`
 
 Draw a sprite on the screen at a specified (x, y) position. This function expects the following arguments:
 1. A string key associated with an already-loaded sprite.
@@ -114,7 +114,7 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 ----
 
 ### graphic.measure
-**type:** *(string) -> box*
+**type:** `(string) -> box`
 
 Asks the dimensions of a sprite.
 
@@ -128,7 +128,7 @@ It returns a box with the following properties:
 ----
 
 ### graphic.rect
-**type:** *(string, (string | box)) -> nothing*
+**type:** `(string, 🐱) -> nothing | where 🐱 ∈ { string, Color }`
 
 Draw a rectangle on the screen, with its position and dimensions specified by a [Rectangle](#graphicRectangle).
 
@@ -139,7 +139,7 @@ This function expects the following arguments:
 ----
 
 ### graphic.fill
-**type:** *((string | box)) -> nothing*
+**type:** `(🐱) -> nothing | where 🐱 ∈ { string, Color }`
 
 Fill the canvas with a solid color. This function expects the following arguments:
 1. A [Color](#graphicColor) box or a hex color code string, defining the color to fill the canvas with.
@@ -147,7 +147,7 @@ Fill the canvas with a solid color. This function expects the following argument
 ----
 
 ### graphic.write
-**type:** *(any, number, number, box?) -> nothing*
+**type:** `(any, number, number, box?) -> nothing`
 
 Draw text on the screen at a specified (x, y) position. This function expects the following arguments:
 1. A value of any type, which will be converted to a string and then drawn on the canvas.
@@ -164,7 +164,7 @@ You can omit any of the options above from the box, and a default value will be 
 ----
 
 ### graphic.measure_text
-**type:** *(any, box?) -> box*
+**type:** `(any, box?) -> box`
 
 Measure the width and height of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
 
@@ -181,7 +181,7 @@ This function returns a box with the following properties:
 ----
 
 ### graphic.meow_options
-**type:** *(box) -> nothing*
+**type:** `(box) -> nothing`
 
 Set text options to be used when writing text with the `meow` expression.
 
@@ -194,7 +194,7 @@ Additionally, the box parameter expected by this function can also contain any o
 ----
 
 ### graphic.key_pressed
-**type:** *(string) -> boolean*
+**type:** `(string) -> boolean`
 
 Asks whether a key has been pressed. Triggers only once for each key press.
 
@@ -206,7 +206,7 @@ The [graphic.keys](#graphickeys) box holds string constants for common keys with
 ----
 
 ### graphic.key_down
-**type:** *(string) -> boolean*
+**type:** `(string) -> boolean`
 
 Asks whether a key is being pressed. Triggers multiple times until the key is released.
 
@@ -215,7 +215,7 @@ It expects the same kind of argument as [graphic.key_pressed](#graphickey_presse
 ----
 
 ### graphic.keys
-**type:** *box*
+**type:** `box`
 
 A box holding string constants for common keys with unusual string identifiers.
 
@@ -232,7 +232,7 @@ The included keys are:
 ----
 
 ### graphic.mouse_click
-**type:** *() -> boolean*
+**type:** `() -> boolean`
 
 Asks whether the left mouse button has been pressed. Triggers only once for each click.
 
@@ -241,7 +241,7 @@ This function will *only trigger* if the cursor is **inside the canvas**.
 ----
 
 ### graphic.mouse_down
-**type:** *() -> boolean*
+**type:** `() -> boolean`
 
 Asks whether the left mouse button is down. Triggers multiple times until the button is released.
 
@@ -250,7 +250,7 @@ This function will *only trigger* if the cursor is **inside the canvas**.
 ----
 
 ### graphic.mouse_position
-**type:** *() -> box*
+**type:** `() -> box`
 
 Asks the mouse position relative to the canvas.
 
@@ -261,56 +261,56 @@ Returns a [Vector2](#graphicVector2) clowder instance with the (x, y) coordinate
 ----
 
 ### graphic.play_music
-**type:** *(string) -> nothing*
+**type:** `(string) -> nothing`
 
 Begin playing an already-loaded music track on loop.
 
 ----
 
 ### graphic.play_sfx
-**type:** *(string) -> nothing*
+**type:** `(string) -> nothing`
 
 Play an already-loaded sound once.
 
 ----
 
 ### graphic.volume
-**type:** *(number) -> nothing*
+**type:** `(number) -> nothing`
 
 Sets the master volume. It accepts a numeric value between 0 and 100.
 
 ----
 
 ### graphic.music_volume
-**type:** *(number) -> nothing*
+**type:** `(number) -> nothing`
 
 Sets the music volume. It accepts a numeric value between 0 and 100.
 
 ----
 
 ### graphic.sfx_volume
-**type:** *(number) -> nothing*
+**type:** `(number) -> nothing`
 
 Sets the SFX volume. It accepts a numeric value between 0 and 100.
 
 ----
 
 ### graphic.stop_music
-**type:** *() -> nothing*
+**type:** `() -> nothing`
 
 Stops all music.
 
 ----
 
 ### graphic.stop_sfx
-**type:** *() -> nothing*
+**type:** `() -> nothing`
 
 Stops all SFX.
 
 ----
 
 ### graphic.lerp
-**type:** *(number, number, number) -> number*
+**type:** `(number, number, number) -> number`
 
 A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) function. It expects the following arguments:
 1. A start value.
@@ -320,7 +320,7 @@ A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) fun
 ----
 
 ### graphic.Vector2
-**clowder constructor:** *(number, number) -> box*
+**clowder constructor:** `(number, number) -> Vector2`
 
 A 2-dimensional vector clowder. Its constructor expects the following arguments:
 1. A x coordinate.
@@ -340,7 +340,7 @@ It contains the following methods:
 ----
 
 ### graphic.Rectangle
-**clowder constructor:** *(number, number, number, number) -> box*
+**clowder constructor:** `(number, number, number, number) -> Rectangle`
 
 A 2-dimensional rectangle clowder. Its constructor expects the following arguments:
 1. A x coordinate.
@@ -359,7 +359,7 @@ It contains the following methods:
 ----
 
 ### graphic.GridSlot
-**clowder constructor:** *(number, number) -> box*
+**clowder constructor:** `(number, number) -> GridSlot`
 
 A grid slot clowder. Its constructor expects the following arguments:
 1. A row index. Indices start at 0.
@@ -377,21 +377,21 @@ It contains the following methods:
 ----
 
 ### graphic.grid_slot
-**type:** *(box) -> box*
+**type:** `(Vector2) -> GridSlot`
 
 Converts a [Vector2](#graphicVector2) world point to a grid slot stored as a [GridSlot](#graphicGridSlot) box.
 
 ----
 
 ### graphic.slot_point
-**type:** *(box) -> box*
+**type:** `(GridSlot) -> Vector2`
 
 Converts a [GridSlot](#graphicGridSlot) grid slot to a world point stored as a [Vector2](#graphicVector2) box.
 
 ----
 
 ### graphic.Color
-**clowder constructor:** *(number, number, number, number?) -> box*
+**clowder constructor:** `(number, number, number, number?) -> box`
 
 A clowder representing a RGBA color value. Its constructor expects the following arguments:
 1. A 'red' color value, from 0 to 255.
@@ -412,13 +412,13 @@ It contains the following methods:
 ----
 
 ### graphic.from_hex
-**type:** *(string) -> box*
+**type:** `(string) -> Color`
 
 Convert a hex color code string to a [Color](#graphicColor) box.
 
 ----
 ### graphic.PixelCanvas
-**clowder constructor:** *(number, number) -> box*
+**clowder constructor:** `(number, number) -> PixelCanvas`
 
 A clowder for creating new sprites by drawing pixels on a canvas. Its constructor expects the following arguments:
 1. The canvas width, in pixels.
