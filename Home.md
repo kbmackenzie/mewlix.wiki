@@ -29,6 +29,8 @@ All about the compiler's command-line interface and the `mewlix.yaml` configurat
 ## Standard Library
 The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`:
 
+The documentation pages below use [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity.
+
 1. [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
 2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
