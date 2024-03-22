@@ -16,21 +16,21 @@ It includes a number of functions for writing to the console and otherwise manip
 ----
 
 ### console.clear
-**type:** *() -> nothing*
+**type:** `() -> nothing`
 
 Clear the console.
 
 ----
 
 ### console.name
-**type:** *(string) -> nothing*
+**type:** `(string) -> nothing`
 
 Change the name displayed at the top of the console.
 
 ----
 
 ### console.background
-**type:** *(string) -> nothing*
+**type:** `(string) -> nothing`
 
 Change the background image behind the virtual console.
 
@@ -39,7 +39,7 @@ This function expects a valid relative path to an image file __inside the projec
 ----
 
 ### console.opacity
-**type:** *(number) -> nothing*
+**type:** `(number) -> nothing`
 
 Set the opacity of the virtual console window.
 
@@ -48,7 +48,7 @@ This function expects a percentage value between 0 and 100.
 ----
 
 ### console.highlight
-**type:** *(boolean) -> nothing*
+**type:** `(boolean) -> nothing`
 
 Toggle the **highlight** option in the virtual console on and off.
 
@@ -57,7 +57,7 @@ The **highlight** option makes the input box change color when focused on. This 
 ----
 
 ### console.prompt_color
-**type:** *(string) -> nothing*
+**type:** `(string) -> nothing`
 
 Set the color of the virtual console's prompt message.
 
@@ -66,7 +66,7 @@ This function expects a valid hex code as argument.
 ----
 
 ### console.see_prompt
-**type:** *(boolean) -> nothing*
+**type:** `(boolean) -> nothing`
 
 Sets whether or not to show the virtual console's prompt message.
 
@@ -75,7 +75,7 @@ This function's effects only apply to lines added *after* it was called.
 ----
 
 ### console.accepted_files
-**type:** *(shelf) -> nothing*
+**type:** `([string]) -> nothing`
 
 Defines what file extensions should be accepted by the console's paperclip button.
 
