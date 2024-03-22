@@ -11,7 +11,7 @@ When using the `console` project mode, the `meow` and `listen` expressions gain 
 # The `std.console` Yarn Ball
 The `std.console` yarn ball is an extension of the standard library that's included when you build your project with the `console` project mode. When imported without an alias, its default name is `console`.
 
-It includes a number of functions for writing to the console and otherwise manipulating the console window:
+It includes a number of functions for writing to the console and otherwise manipulating the console window. The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
 ----
 
