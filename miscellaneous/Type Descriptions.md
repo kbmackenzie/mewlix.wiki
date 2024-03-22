@@ -10,8 +10,6 @@ They're extremely simple:
 
 4. Function type descriptions are written as `(<parameters>) -> <return value>`. For example, a function that takes a number as argument and returns another number would have the type description `(number) -> number`.
 
-5. When a variable can have any type, its type description should be `any`.
+5. Type variables, written as either lower case letters or a cat emoji (🐱), can be used to represent [parametric polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)#Parametric_polymorphism). Type constraints can be specified in set-like notation. As a practical example, a function that accepts a value of type `a` and returns a value of type `a`, where `a` can be either a `number` or a `string`, should have the type description `(🐱) -> 🐱 | where 🐱 ∈ { number, string }`.
 
-6. Type variables, written as either lower case letters or a cat emoji (🐱), can be used to represent [parametric polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)#Parametric_polymorphism). Type constraints can be specified in set-like notation. As a practical example, a function that accepts a value of type `a` and returns a value of type `a`, where `a` can be either a `number` or a `string`, should have the type description `(🐱) -> 🐱 | where 🐱 ∈ { number, string }`.
-
-7. Alternatively, functions that have *completely different return types* depending on the type of their input can simply have more than one type annotation.
+6. Alternatively, functions that have *completely different return types* depending on the type of their input can simply have more than one type annotation.
