@@ -15,8 +15,6 @@ The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 ca
 
 **This template was designed with pixel art in mind,** purely because the author has a soft spot for them.
 
-In addition to (x, y) coordinates, the pixel canvas can be divided into a *grid* of 16 x 16 pixel tiles, with 8 rows and 8 columns. The `std.graphic` yarn ball provides a way of converting from (x, y) coordinates to grid slots and vice versa.
-
 # The `std.graphic` Yarn Ball
 The `std.graphic` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
@@ -365,7 +363,7 @@ A grid slot clowder. Its constructor expects the following arguments:
 1. A row index. Indices start at 0.
 2. A column index. Indices start at 0.
 
-The pixel canvas can, [as mentioned above](#pixel-canvas), be divided into a grid made out of 16 x 16 pixel tiles, with 8 rows and 8 columns. This clowder represents a slot in said grid.
+The pixel canvas can be divided into a grid of **16 x 16 pixel tiles**, with **8 rows** and **8 columns**. This clowder represents a slot in said grid. Thinking about the canvas as a grid can make positioning sprites a lot easier!
 
 ***None*** of its methods mutate the clowder itself.
 
