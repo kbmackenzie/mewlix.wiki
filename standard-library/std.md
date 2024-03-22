@@ -193,9 +193,9 @@ It expects the following arguments:
 3. A numeric index specifying where the value should be inserted.
 
 Additionally, this function has special behavior based on the index:
-1. When index is greater than the shelf's length, the value is inserted at the bottom of the shelf.
-2. When index is negative, selection starts from the bottom of the shelf.
-3. When index is `nothing` / isn't specified, it defaults to `0`.
+1. When the index isn't specified, it defaults to `0`.
+1. When the index is greater than the shelf's length, the value is inserted at the bottom of the shelf.
+2. When the index is negative, selection starts from the bottom of the shelf.
 
 ```mewlix
 std.insert([1, 2, 3], 4, 0)     -- [1, 2, 3, 4]
@@ -220,9 +220,9 @@ It expects the following arguments:
 3. A numeric index specifying the index of the item to be removed.
 
 Additionally, this function has special behavior based on the index:
-1. When index is greater than the shelf's length, nothing happens.
-2. When index is negative, selection starts from the bottom of the shelf.
-3. When index is `nothing` / isn't specified, it defaults to `0`.
+1. When the index isn't specified, it defaults to `0`.
+1. When the index is greater than the shelf's length, nothing happens.
+2. When the index is negative, selection starts from the bottom of the shelf.
 
 ```mewlix
 std.remove([1, 2, 3, 4], 0)     -- [1, 2, 3]
