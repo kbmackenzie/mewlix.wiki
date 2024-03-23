@@ -261,33 +261,55 @@ Returns a [Vector2](#graphicVector2) clowder instance with the (x, y) coordinate
 
 Begin playing an already-loaded music track on loop.
 
+This function expects the following arguments:
+1. The string key for an already-loaded music track.
+
 ----
 
 ### graphic.play_sfx
-**type:** `(string) -> nothing`
+**type:** `(string, number?) -> nothing`
 
-Play an already-loaded sound once.
+Play an already-loaded sound once in a sound channel.
+
+This function expects the following arguments:
+1. The string key for an already-loaded sound.
+2. An optional numeric index for the sound channel to play it on, from **0** to **7**.
+
+When the sound channel index isn't specified, it defaults to **0**.
+
+A sound channel can only play one sound at a time. You can use this to make sure sounds won't overlap with each other and cause audio clipping.
+
+As a practical example: When playing the sound of coins being collected in a simple platformer game, if two coins are picked up at the same time, you'd want to avoid the sound playing twice simultaneously and overlapping with itself, as that would definitely cause clipping. To avoid that, you can choose to always play that sound on the same sound channel.
 
 ----
 
 ### graphic.volume
 **type:** `(number) -> nothing`
 
-Sets the master volume. It accepts a numeric value between 0 and 100.
+Sets the master volume.
+
+This function expects the following arguments:
+1. A numeric value between 0 and 100.
 
 ----
 
 ### graphic.music_volume
 **type:** `(number) -> nothing`
 
-Sets the music volume. It accepts a numeric value between 0 and 100.
+Sets the music volume.
+
+This function expects the following arguments:
+1. A numeric value between 0 and 100.
 
 ----
 
 ### graphic.sfx_volume
 **type:** `(number) -> nothing`
 
-Sets the SFX volume. It accepts a numeric value between 0 and 100.
+Sets the SFX volume.
+
+This function expects the following arguments:
+1. A numeric value between 0 and 100.
 
 ----
 
@@ -299,6 +321,16 @@ Stops all music.
 ----
 
 ### graphic.stop_sfx
+**type:** `(number) -> nothing`
+
+Stops a sound playing on a given channel. 
+
+This function expects the following arguments:
+1. The numeric index for the sound channel to target, from **0** to **7**.
+
+----
+
+### graphic.stop_all_sfx
 **type:** `() -> nothing`
 
 Stops all SFX.
