@@ -270,7 +270,7 @@ std.shuffle([1, 2, 3, 4, 5, 6]) -- [6, 3, 1, 4, 2, 5]
 Applies a function to each item in a shelf, returning a new shelf.
 
 ```mewlix
-std.map([1, 2, 3], =^*x*^= (x) => x * x) -- [1, 4, 9]
+std.map([1, 2, 3], =^oxo^= (x) => x * x) -- [1, 4, 9]
 ```
 
 ----
@@ -281,7 +281,7 @@ std.map([1, 2, 3], =^*x*^= (x) => x * x) -- [1, 4, 9]
 Filters elements in the shelf by a predicate. Returns a new shelf.
 
 ```mewlix
-std.filter([1, 2, 3, 4], =^*x*^= (x) => x % 2 == 0) -- [2, 4]
+std.filter([1, 2, 3, 4], =^oxo^= (x) => x % 2 == 0) -- [2, 4]
 ```
 
 ----
@@ -299,7 +299,7 @@ It expects the following arguments:
 A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
 
 ```mewlix
-std.fold([1, 2, 3], 0, =^*x*^= (acc, x) => acc + x) -- 6
+std.fold([1, 2, 3], 0, =^oxo^= (acc, x) => acc + x) -- 6
 ```
 
 ----

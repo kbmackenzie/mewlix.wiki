@@ -40,10 +40,10 @@ mew cat = =^-x-^= [
 ```
 A box is a collection of key-value pairs. Boxes are **reference types**. Mewlix also supports class-like boxes, called **clowders**. To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)!
 
-## Function Expressions (`=^*x*^=`)
-An anonymous function can be created with the `=^*x*^=` expression:
+## Function Expressions (`=^oxo^=`)
+An anonymous function can be created with the `=^oxo^=` expression:
 ```
-mew sum = =^*x*^= (a, b) => a + b
+mew sum = =^oxo^= (a, b) => a + b
 ```
 
 ## Clowder Instantiation
