@@ -1,5 +1,12 @@
 The **console** project mode is the default project mode for Mewlix. It creates an interactive virtual console where a user can send input either by writing in the input box or uploading an UTF-8-encoded text file:
 
+The text box at the bottom can be used to send input to the console when it requests it. The paperclip button at the bottom left corner can be used to upload a text file as input instead.
+
+The console includes a settings menu located in the upper right corner. The settings menu has options for changing:
+- The color of the console's prompt (`>>`) string.
+- The color of the console's error messages.
+- Whether or not the input box should be highlighted when focused, for [accessibility reasons](https://stackoverflow.com/a/9274994/19764270). You can set this to always be on by default through the `std.console` yarn ball's `highlight` function.
+
 ## `meow` and `listen`
 When using the `console` project mode, the `meow` and `listen` expressions gain special definitions:
 
@@ -23,25 +30,7 @@ Clear the console.
 ### console.name
 **type:** `(string) -> nothing`
 
-Change the name displayed at the top of the console.
-
-----
-
-### console.background
-**type:** `(string) -> nothing`
-
-Change the background image behind the virtual console.
-
-This function expects a valid relative path to an image file __inside the project folder__.
-
-----
-
-### console.opacity
-**type:** `(number) -> nothing`
-
-Set the opacity of the virtual console window.
-
-This function expects a percentage value between 0 and 100.
+Change the project name displayed at the top of the console.
 
 ----
 
@@ -52,23 +41,29 @@ Toggle the **highlight** option in the virtual console on and off.
 
 The **highlight** option makes the input box change color when focused on. This is an [accessibility feature](https://stackoverflow.com/a/9274994/19764270).
 
+**Note:** A user can always enable or disable this in the settings menu, located in the upper right corner.
+
 ----
 
-### console.prompt_color
+### console.set_color
 **type:** `(string) -> nothing`
 
-Set the color of the virtual console's prompt message.
+Set the color of the virtual console's prompt (`>>`) symbol.
 
 This function expects a valid hex code as argument.
 
+**Note:** A user can still change this color through the settings menu, located in the upper right corner.
+
 ----
 
-### console.see_prompt
-**type:** `(boolean) -> nothing`
+### console.set_error_color
+**type:** `(string) -> nothing`
 
-Sets whether or not to show the virtual console's prompt message.
+Set the color of the virtual console's error messages.
 
-This function's effects only apply to lines added *after* it was called.
+This function expects a valid hex code as argument.
+
+**Note:** A user can still change this color through the settings menu, located in the upper right corner.
 
 ----
 
