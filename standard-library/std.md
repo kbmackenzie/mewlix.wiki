@@ -33,7 +33,7 @@ Converts all values in a shelf into strings and concatenates them in reverse ord
 
 As shelves are a LIFO data structure, concatenating its values in reverse order means `std.cat([a, b]) == a .. b`.
 
-Because of those details, this function can be used to build strings, like an imperfect replacement for string interpolation:
+This function can be used to build strings:
 ```mewlix
 std.cat(["hello", "world"])             -- "helloworld"
 std.cat(["Cats have ", 9, " lives"])    -- "Cats have 9 lives"
