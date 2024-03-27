@@ -46,15 +46,19 @@ As a side note, the `+` operator can't be used for concatenating strings like in
 ```
 The `..` operator **always** converts its operands to strings before concatenating them. This is because it assumes that if you're using `..` you **always want a string** as output. It's type-safe and avoids ambiguity: `..` will **always** generate a string regardless of its operands' types.
 
-A few examples of how it works:
+... Not that this matters much in a cat-themed esoteric language, *but* it was fun to do!
+
+You should prefer to use [yarn-strings](https://github.com/KBMackenzie/mewlix/wiki/Expressions#yarn-strings) for building strings either way.
+
+The `..` operator is heavily inspired by Lua's `..` operator. You can read about Lua's `..` operator [here](https://www.lua.org/pil/3.4.html).
+
+A few additional examples of how the `..` operator works:
 ```mewlix
 "hello" .. 2         -- "hello2"
 2 .. 2               -- "22"
 true .. false        -- "truefalse"
 nothing .. []        -- "nothing[]"
 ```
-
-It's heavily inspired by Lua's `..` operator. You can read about Lua's `..` operator [here](https://www.lua.org/pil/3.4.html)!
 
 ## The 'unrecognized' type
 At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
