@@ -118,5 +118,5 @@ To make the compiler ignore the existence of a project file when building, you c
 
 You can still pass in additional compiler flags to configure your project:
 ```bash
-mewlix build -s 'src/' --name example --console --entrypoint example
+mewlix build -s 'src/' --name example --console
 ```

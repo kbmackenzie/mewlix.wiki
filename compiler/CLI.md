@@ -158,5 +158,5 @@ Ignore the existence of a project file in the current directory and use project 
 
 This option is useful if you wish to build a single `.mews` file once, without creating a whole new project:
 ```bash
-mewlix build -s 'src/' --name example --console --entrypoint example
+mewlix build -s 'src/' --name example --console
 ```
