@@ -401,6 +401,21 @@ std.clamp(-2, 0, 20)    -- 0
 std.clamp(10, 0, 20)    -- 10
 ```
 
+## std.abs
+**type:** `(number) -> number`
+
+Returns the absolute value of a number.
+
+## std.pi
+**type:** `number`
+
+A constant representing the mathematical constant [Pi](https://en.wikipedia.org/wiki/Pi).
+
+## std.e
+**type:** `number`
+
+A constant representing [Euler's number](https://en.wikipedia.org/wiki/E_(mathematical_constant)).
+
 ## std.sqrt
 **type:** `(number) -> number`
 
