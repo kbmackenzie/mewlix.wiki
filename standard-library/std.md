@@ -313,11 +313,11 @@ Create a magic box that behaves like an [associative array](https://en.wikipedia
 It has the following methods:
 | Name   | Type                  | Description                                                      |
 |--------|-----------------------|------------------------------------------------------------------|
-| add    | *(any, any) -> table* | Adds a key-value pair to the table.                              |
-| has    | *(any) -> boolean*    | Asks if the table has a given key in it.                         |
-| get    | *(any) -> any*        | Looks up a key on the table. Returns `nothing` if none is found. |
-| remove | *(any) -> table*      | Remove a key-value pair from the table.                          |
-| clear  | *() -> table*         | Clears the table, removing all key-value pairs.                  |
+| add    | `(any, any) -> table` | Adds a key-value pair to the table.                              |
+| has    | `(any) -> boolean`    | Asks if the table has a given key in it.                         |
+| get    | `(any) -> any`        | Looks up a key on the table. Returns `nothing` if none is found. |
+| remove | `(any) -> table`      | Remove a key-value pair from the table.                          |
+| clear  | `() -> table`         | Clears the table, removing all key-value pairs.                  |
 
 The `.add` method can be chained to initialize a table: 
 ```mewlix
@@ -335,10 +335,10 @@ Create a magic box that behaves like a [set](https://en.wikipedia.org/wiki/Set_(
 It has the following methods:
 | Name   | Type               | Description                                    |
 |--------|--------------------|------------------------------------------------|
-| add    | *(any) -> set*     | Adds a value to the set.                       |
-| has    | *(any) -> boolean* | Asks if the set contains a value.              |
-| remove | *(any) -> set*     | Removes a value from the set *(if it exists)*. |
-| clear  | *() -> set*        | Clears the set, removing all values.           |
+| add    | `(any) -> set`     | Adds a value to the set.                       |
+| has    | `(any) -> boolean` | Asks if the set contains a value.              |
+| remove | `(any) -> set`     | Removes a value from the set *(if it exists)*. |
+| clear  | `() -> set`        | Clears the set, removing all values.           |
 
 The `.add()` method can be chained to initialize a set:
 ```mewlix
