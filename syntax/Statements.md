@@ -114,19 +114,19 @@ The error value received in the `pounce on` block is guaranteed to be a **box** 
 - **name:** The string name for the error code.
 - **id:** An integer ID for the error code.
 
-There are 10 possible error codes you can receive, all explained in the table below:
+There are 9 error codes, all explained in the table below:
 | Name              | Id | Description                                                       |
 |-------------------|----|-------------------------------------------------------------------|
 | TypeMismatch      | 0  | Thrown when operations receive a value of an unexpteced type.     |
 | InvalidOperation  | 1  | Thrown when attempting to perform an invalid operation.           |
 | InvalidConversion | 2  | Thrown when a type conversion operation cannot be performed.      |
 | CatOnComputer     | 3  | Any error thrown with a `throw` expression or `assert` statement. |
-| Console           | 4  | Any error thrown by the console frontend.                         |
-| Graphic           | 5  | Any error thrown by the graphic frontend.                         |
+| Console           | 4  | Any error thrown by the console template's core.                  |
+| Graphic           | 5  | Any error thrown by the graphic template's core.                  |
 | InvalidImport     | 6  | Any error related to importing a yarn ball.                       |
 | CriticalError     | 7  | An edge case that hasn't been accounted for. Extremely rare.      |
 | ExternalError     | 8  | A non-Mewlix error; a normal JavaScript error, for example.       |
 
-You're heavily discouraged from silencing any errors with the `ExternalError` ID. That's *usually* a very bad idea.
+You're heavily discouraged from silencing any errors with the `ExternalError` error code.
 
-If you ever encounter any errors with the `CriticalError` ID, please be sure to report them!
+If you ever encounter any errors with the `CriticalError` error code, please be sure to report them!
