@@ -31,6 +31,8 @@ Converts any value to a string.
 
 Converts all values in a shelf to strings and concatenates them in 'reverse' order: Each value is appended to the start of an accumulator string. As shelves are a LIFO data structure, that means `std.cat([a, b]) == a .. b`.
 
+It's named after the [standard Unix utility 'cat'](https://en.wikipedia.org/wiki/Cat_(Unix)).
+
 This function can be used to build strings:
 ```mewlix
 std.cat(["Cats have ", 10 - 1, " lives!"])  -- "Cats have 9 lives!"
