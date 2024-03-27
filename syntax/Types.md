@@ -22,20 +22,25 @@ nothing     -- type: "nothing"
 ```
 
 ## Type Conversions
-Mewlix performs **no implicit type conversions** in operations, with *very few exceptions*. This is because the author believes implicit type conversions are the devil and should be avoided at all costs—even in a very silly cat-themed esolang.
+Mewlix performs **no implicit type conversions** in operations, with *very few exceptions*. This is because the author believes implicit type conversions are evil and should be avoided at all costs.
 
-As an example, basic arithmetic operations like addition (`+`) and multiplication (`*`) will only accept __numbers__, throwing an exception on any other value.
+... Even in a very silly cat-themed esoteric language.
+
+As an example, basic mathematical operations like addition (`+`) and multiplication (`*`) will only accept __numbers__, throwing an exception on any other value.
 
 The only places where type conversion occurs in Mewlix are as follows:
 - Condition expressions, where values can be truthy or falsey. See [this section](#truthy-values) for more information.
+- String interpolation with [yarn-strings](https://github.com/KBMackenzie/mewlix/wiki/Expressions#yarn-strings).
 - The `..` operator. See [this section](#string-concatenation) for more information.
 - The `!` operator, which always converts its operand to a boolean value before negating it.
-- The `meow` expression, which must always convert its value to a string before displaying it.
+- The `meow` and `listen` expressions, which must always convert values to strings before displaying them.
 
 ## Truthy Values
 In Mewlix, a *truthy* value is any value that's considered 'true' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `true`. 
 
-All values in Mewlix are truthy except `false` and `nothing`, which are *falsey* values. They're considered 'false' in a condition expression, and return `false` when converted to a boolean.
+Similarly, a *falsey* vale is any value that's considered 'false' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `false`.
+
+**All** values in Mewlix are *truthy* **except** for `false` and `nothing`, which are *falsey* values.
 
 ## String Concatenation (`..`)
 As a side note, the `+` operator can't be used for concatenating strings like in other languages. This is __by design.__ You should instead use the `..` operator:
@@ -44,7 +49,7 @@ As a side note, the `+` operator can't be used for concatenating strings like in
 
 "Hello" .. "world" -- Good!
 ```
-The `..` operator **always** converts its operands to strings before concatenating them. This is because it assumes that if you're using `..` you **always want a string** as output. It's type-safe and avoids ambiguity: `..` will **always** generate a string regardless of its operands' types.
+The `..` operator **always** converts its operands to strings before concatenating them. It's assumed that if you're using the `..` operator you **always want a string** as a result. This avoids ambiguity: `..` will **always** generate a string regardless of its operands' types.
 
 ... Not that this matters much in a cat-themed esoteric language, *but* it was fun to do!
 
