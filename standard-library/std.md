@@ -29,14 +29,15 @@ Converts any value to a string.
 
 **type:** `([any]) -> string`
 
-Converts all values in a shelf into strings and concatenates them in reverse order, appending each value to the start of the string.
-
-As shelves are a LIFO data structure, concatenating its values in reverse order means `std.cat([a, b]) == a .. b`.
+Converts all values in a shelf to strings and concatenates them in 'reverse' order: Each value is appended to the start of an accumulator string. As shelves are a LIFO data structure, that means `std.cat([a, b]) == a .. b`.
 
 This function can be used to build strings:
 ```mewlix
-std.cat(["hello", "world"])             -- "helloworld"
-std.cat(["Cats have ", 9, " lives"])    -- "Cats have 9 lives"
+std.cat(["Cats have ", 10 - 1, " lives!"])  -- "Cats have 9 lives!"
+```
+Although you should prefer to use [yarn-strings](https://github.com/KBMackenzie/mewlix/wiki/Expressions#yarn-strings) instead:
+```mewlix
+:3"Cats have [10 - 1] lives!"               -- "Cats have 9 lives!"
 ```
 
 ----
