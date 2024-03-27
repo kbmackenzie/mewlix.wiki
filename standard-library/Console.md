@@ -1,6 +1,8 @@
 The **console** project mode is the default project mode for Mewlix. It creates an interactive virtual console where a user can send input either by writing in the input box or uploading an UTF-8-encoded text file:
 
-The text box at the bottom can be used to send input to the console when it requests it. The paperclip button at the bottom left corner can be used to upload a text file as input instead.
+The text box at the bottom is where input should be written when the virtual console requests it. You can press the `Enter` key to send your input to the console. To insert a linebreak, press `Shift + Enter`.
+
+The paperclip button at the bottom left corner can be used to upload a text file as input to the console instead.
 
 The console includes a settings menu located in the upper right corner. The settings menu has options for changing:
 - The color of the console's prompt (`>>`) string.
