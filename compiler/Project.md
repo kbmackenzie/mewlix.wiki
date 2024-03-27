@@ -35,16 +35,19 @@ The name of your project. This field is optional. The name is used in log messag
 A description for your project. This field is entirely optional; the description will only ever be used inside of the auto-generated `README.md` file in your project's `output` folder.
 
 ### Mode
-Your project's `mode` determines what frontend template the compiler will use when compiling it.
+Your project's `mode` determines what template the compiler will use when building it.
 
 There are **three** available project modes:
 | Mode    | Description                                                  |
 |---------|--------------------------------------------------------------|
-| console | The console frontend template will be used for your project. |
-| graphic | The graphic frontend template will be used for your project. |
-| library | No frontend template will be used for your project.          |
+| console | The console template will be used for your project.          |
+| graphic | The graphic template will be used for your project.          |
+| library | No template will be used for your project.                   |
 
-To learn more, read the documentation page for the [console](https://github.com/KBMackenzie/mewlix/wiki/Console) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/Graphic) templates!
+To learn more, read the documentation page for each project mode:
+- [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
+- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
+- [Library mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
 
 ### Entrypoint
 The string key for your project's main yarn ball: the yarn ball that will be evaluated first at runtime. This field is optional, and its default key is `main`.
@@ -65,9 +68,9 @@ A list of paths for your project's 'assets': any file or directory you wish to i
 **Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ### Special Imports
-The `specialImports` field is a little unique: It can be used to safely import JavaScript objects into Mewlix. It's used for creating language extensions and for interacting with JavaScript libraries.
+The `specialImports` field is a little unique: It can be used to safely import JavaScript objects and modules into Mewlix. It can be used to extend the language's capabilities and interact with JavaScript libraries.
 
-Read the [documentation page on language extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions) to learn more!
+Read the [documentation page on special imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports) to learn more!
 
 ### Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
