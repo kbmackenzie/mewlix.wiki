@@ -165,4 +165,6 @@ throw "My error!"
 The value passed to the `throw` expression is always converted to a string.
 The `throw` expression always returns `nothing`.
 
-When you throw an error with the `throw` expression, the `.mews` file the expression is used in and its line number are remembered by the compiler and included in the error message for convenience.
+When you throw an error with the `throw` expression, the name of the `.mews` file and line number are remembered by the compiler and included in the error message for convenience.
+
+A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](https://github.com/KBMackenzie/mewlix/wiki/Statements#error-handling)!
