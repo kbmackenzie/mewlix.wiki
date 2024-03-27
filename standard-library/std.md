@@ -306,14 +306,18 @@ std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
 ```
 
 ## std.table
-**type:** `() -> box`
+**type:** `() -> table`
 
-Create a table to store key-value pairs in. It has the following methods:
-  - add(key, value): Adds a key-value pair to the table.
-  - has(key): Asks if the table has a given key in it.
-  - get(key): Get value associated with a key from the table. Returns `nothing` if key isn't found.
-  - remove(key): Remove a key-value pair from the table.
-  - clear(): Clear all key-value pairs from the table.
+Create a magic box that behaves like an [associative array](https://en.wikipedia.org/wiki/Associative_array). It can be used to to store key-value pairs, and is affectionately nicknamed a *'table'*.
+
+It has the following methods:
+| Name   | Type                  | Description                                                      |
+|--------|-----------------------|------------------------------------------------------------------|
+| add    | *(any, any) -> table* | Adds a key-value pair to the table.                              |
+| has    | *(any) -> boolean*    | Asks if the table has a given key in it.                         |
+| get    | *(any) -> any*        | Looks up a key on the table. Returns `nothing` if none is found. |
+| remove | *(any) -> table*      | Remove a key-value pair from the table.                          |
+| clear  | *() -> table*         | Clears the table, removing all key-value pairs.                  |
 
 The `.add` method can be chained to initialize a table: 
 ```mewlix
@@ -324,13 +328,17 @@ mew table = std.table()   \
 ```
 
 ## std.set
-**type:** `() -> box`
+**type:** `() -> set`
 
-Create a magic box for storing unique values in a set. It has the following methods:
-  - add(value): Adds a value into the set (if it isn't already there).
-  - has(value): Asks if a value is in the set.
-  - remove(value): Removes a value from the set (if it exists in the set).
-  - clear(): Clear all values in the set.
+Create a magic box that behaves like a [set](https://en.wikipedia.org/wiki/Set_(abstract_data_type)). It can be used to store unique values.
+
+It has the following methods:
+| Name   | Type               | Description                                    |
+|--------|--------------------|------------------------------------------------|
+| add    | *(any) -> set*     | Adds a value to the set.                       |
+| has    | *(any) -> boolean* | Asks if the set contains a value.              |
+| remove | *(any) -> set*     | Removes a value from the set *(if it exists)*. |
+| clear  | *() -> set*        | Clears the set, removing all values.           |
 
 The `.add()` method can be chained to initialize a set:
 ```mewlix
