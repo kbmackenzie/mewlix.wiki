@@ -1,3 +1,5 @@
+# The `graphic` Project Mode
+
 The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
 
 The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!
@@ -13,21 +15,19 @@ The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 ca
 
 **This template was designed with pixel art in mind,** purely because the author has a soft spot for them.
 
+----
+
 # The `std.graphic` Yarn Ball
 The `std.graphic` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
 It includes a number of functions for drawing on the canvas, playing audio, listening to keyboard and mosue input, and more. The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
-----
-
-### graphic.init
+## graphic.init
 **type:** `(() -> nothing) -> nothing`
 
 Initialize the canvas, passing your game loop function as argument.
 
-----
-
-### graphic.delta
+## graphic.delta
 **type:** `() -> number`
 
 Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
@@ -36,9 +36,7 @@ This function should only ever be called inside of the game loop function passed
 
 **Note:** This function *will return 0* when called in the first frame, as there's no *'previous'* frame. Be sure to guard against that and avoid division by zero errors.
 
-----
-
-### graphic.load
+## graphic.load
 **type:** `(string, string, box?) -> nothing`
 
 Load a resource file and bind it to a string key. It accepts the following arguments:
@@ -65,18 +63,14 @@ graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
 
 **Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
 
-----
-
-### graphic.thumbnail
+## graphic.thumbnail
 **type:** `(() -> nothing) -> nothing`
 
 Accepts a callback function for drawing a *'thumbnail'* for the game while it's waiting for permission to start.
 
 The thumbnail will be shown at the start, behind the *'click to start'* graphic.
 
-----
-
-### graphic.spritesheet
+## graphic.spritesheet
 
 **type:** `(string, [box]) -> nothing`
 
@@ -97,9 +91,7 @@ spritesheet("res/spritesheet.png", [
 ])
 ```
 
-----
-
-### graphic.draw
+## graphic.draw
 **type:** `(string, number, number) -> nothing`
 
 Draw a sprite on the screen at a specified (x, y) position. This function expects the following arguments:
@@ -107,9 +99,7 @@ Draw a sprite on the screen at a specified (x, y) position. This function expect
 2. The x coordinate to draw the sprite in.
 3. The y coordinate to draw the sprite in.
 
-----
-
-### graphic.measure
+## graphic.measure
 **type:** `(string) -> box`
 
 Asks the dimensions of a sprite.
@@ -121,9 +111,7 @@ It returns a box with the following properties:
 1. **width**:  The sprite's width.
 2. **height**: The sprite's height.
 
-----
-
-### graphic.rect
+## graphic.rect
 **type:** `(string, 🐱) -> nothing | where 🐱 ∈ { string, Color }`
 
 Draw a rectangle on the screen, with its position and dimensions specified by a [Rectangle](#graphicRectangle).
@@ -132,17 +120,13 @@ This function expects the following arguments:
 1. A [Rectangle](#graphicRectangle) box, defining the rectangle's position and dimensions.
 2. A [Color](#graphicColor) box or a hex color code string, defining the rectangle's color.
 
-----
-
-### graphic.fill
+## graphic.fill
 **type:** `(🐱) -> nothing | where 🐱 ∈ { string, Color }`
 
 Fill the canvas with a solid color. This function expects the following arguments:
 1. A [Color](#graphicColor) box or a hex color code string, defining the color to fill the canvas with.
 
-----
-
-### graphic.write
+## graphic.write
 **type:** `(any, number, number, box?) -> nothing`
 
 Draw text on the screen at a specified (x, y) position. This function expects the following arguments:
@@ -157,9 +141,7 @@ The optional box parameter can contain any of these fields:
 - **color**: A [Color](#graphicColor) box or a string with a hex color code.
 You can omit any of the options above from the box, and a default value will be used for the omitted field.
 
-----
-
-### graphic.measure_text
+## graphic.measure_text
 **type:** `(any, box?) -> box`
 
 Measure the width and height of text in the canvas, in pixels. This function doesn't *draw* any text; it only measures how much space the text would take up if it *was* drawn.
@@ -174,9 +156,7 @@ This function returns a box with the following properties:
 1. **width**: The text width, in pixels.
 2. **height**: The text height, in pixels.
 
-----
-
-### graphic.meow_options
+## graphic.meow_options
 **type:** `(box) -> nothing`
 
 Set text options to be used when writing text with the `meow` expression.
@@ -187,9 +167,7 @@ Additionally, the box parameter expected by this function can also contain any o
 - **x**: The x coordinate to use when drawing the text. Defaults to 0.
 - **y**: The y coordinate to use when drawing the text. Defaults to 0.
 
-----
-
-### graphic.key_pressed
+## graphic.key_pressed
 **type:** `(string) -> boolean`
 
 Asks whether a key has been pressed. Triggers only once for each key press.
@@ -199,18 +177,14 @@ This function expects the following arguments:
 
 The [graphic.keys](#graphickeys) box holds string constants for common keys with unusual string identifiers, such as the arrow keys and the space bar.
 
-----
-
-### graphic.key_down
+## graphic.key_down
 **type:** `(string) -> boolean`
 
 Asks whether a key is being pressed. Triggers multiple times until the key is released.
 
 It expects the same kind of argument as [graphic.key_pressed](#graphickey_pressed).
 
-----
-
-### graphic.keys
+## graphic.keys
 **type:** `box`
 
 A box holding string constants for common keys with unusual string identifiers.
@@ -225,27 +199,21 @@ The included keys are:
 | `keys.up`    | The up arrow key.    |
 | `keys.down`  | The down arrow key.  |
 
-----
-
-### graphic.mouse_click
+## graphic.mouse_click
 **type:** `() -> boolean`
 
 Asks whether the left mouse button has been pressed. Triggers only once for each click.
 
 This function will *only trigger* if the cursor is **inside the canvas**.
 
-----
-
-### graphic.mouse_down
+## graphic.mouse_down
 **type:** `() -> boolean`
 
 Asks whether the left mouse button is down. Triggers multiple times until the button is released.
 
 This function will *only trigger* if the cursor is **inside the canvas**.
 
-----
-
-### graphic.mouse_position
+## graphic.mouse_position
 **type:** `() -> box`
 
 Asks the mouse position relative to the canvas.
@@ -254,9 +222,7 @@ Returns a [Vector2](#graphicVector2) clowder instance with the (x, y) coordinate
 
 **Note:** The position is only updated while the cursor is inside the canvas. If the cursor leaves the canvas, the stored position will stay the same until the cursor enters the canvas again.
 
-----
-
-### graphic.play_music
+## graphic.play_music
 **type:** `(string) -> nothing`
 
 Begin playing an already-loaded music track on loop.
@@ -264,9 +230,7 @@ Begin playing an already-loaded music track on loop.
 This function expects the following arguments:
 1. The string key for an already-loaded music track.
 
-----
-
-### graphic.play_sfx
+## graphic.play_sfx
 **type:** `(string, number?) -> nothing`
 
 Play an already-loaded sound once in a sound channel.
@@ -281,9 +245,7 @@ A sound channel can only play one sound at a time. You can use this to make sure
 
 As a practical example: When playing the sound of coins being collected in a simple platformer game, if two coins are picked up at the same time, you'd want to avoid the sound playing twice simultaneously and overlapping with itself, as that would definitely cause clipping. To avoid that, you can choose to always play that sound on the same sound channel.
 
-----
-
-### graphic.volume
+## graphic.volume
 **type:** `(number) -> nothing`
 
 Sets the master volume.
@@ -291,9 +253,7 @@ Sets the master volume.
 This function expects the following arguments:
 1. A numeric value between 0 and 100.
 
-----
-
-### graphic.music_volume
+## graphic.music_volume
 **type:** `(number) -> nothing`
 
 Sets the music volume.
@@ -301,9 +261,7 @@ Sets the music volume.
 This function expects the following arguments:
 1. A numeric value between 0 and 100.
 
-----
-
-### graphic.sfx_volume
+## graphic.sfx_volume
 **type:** `(number) -> nothing`
 
 Sets the SFX volume.
@@ -311,16 +269,12 @@ Sets the SFX volume.
 This function expects the following arguments:
 1. A numeric value between 0 and 100.
 
-----
-
-### graphic.stop_music
+## graphic.stop_music
 **type:** `() -> nothing`
 
 Stops all music.
 
-----
-
-### graphic.stop_sfx
+## graphic.stop_sfx
 **type:** `(number) -> nothing`
 
 Stops a sound playing on a given channel. 
@@ -328,16 +282,12 @@ Stops a sound playing on a given channel.
 This function expects the following arguments:
 1. The numeric index for the sound channel to target, from **0** to **7**.
 
-----
-
-### graphic.stop_all_sfx
+## graphic.stop_all_sfx
 **type:** `() -> nothing`
 
 Stops all SFX.
 
-----
-
-### graphic.lerp
+## graphic.lerp
 **type:** `(number, number, number) -> number`
 
 A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) function. It expects the following arguments:
@@ -345,9 +295,7 @@ A [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) fun
 2. An end value.
 3. An interpolation value between the two numbers.
 
-----
-
-### graphic.Vector2
+## graphic.Vector2
 **clowder constructor:** `(number, number) -> Vector2`
 
 A 2-dimensional vector clowder. Its constructor expects the following arguments:
@@ -365,9 +313,7 @@ It contains the following methods:
 | distance | *(Vector2) -> Vector2*          | Distance between two points.                                        |
 | clamp    | *(Vector2, Vector2) -> Vector2* | Clamp the Vector2's `x` and `y` coordinates.                        |
 
-----
-
-### graphic.Rectangle
+## graphic.Rectangle
 **clowder constructor:** `(number, number, number, number) -> Rectangle`
 
 A 2-dimensional rectangle clowder. Its constructor expects the following arguments:
@@ -384,9 +330,7 @@ It contains the following methods:
 | contains | *(Vector2) -> boolean*   | Asks whether a point is inside a Rectangle.         |
 | collides | *(Rectangle) -> Vector2* | Asks whether a Rectangle is colliding with another. |
 
-----
-
-### graphic.GridSlot
+## graphic.GridSlot
 **clowder constructor:** `(number, number) -> GridSlot`
 
 A grid slot clowder. Its constructor expects the following arguments:
@@ -402,23 +346,17 @@ It contains the following methods:
 |----------|-----------------|-----------------------------------------|
 | position | *() -> Vector2* | Get the world position for a grid slot. |
 
-----
-
-### graphic.grid_slot
+## graphic.grid_slot
 **type:** `(Vector2) -> GridSlot`
 
 Converts a [Vector2](#graphicVector2) world point to a grid slot stored as a [GridSlot](#graphicGridSlot) box.
 
-----
-
-### graphic.slot_point
+## graphic.slot_point
 **type:** `(GridSlot) -> Vector2`
 
 Converts a [GridSlot](#graphicGridSlot) grid slot to a world point stored as a [Vector2](#graphicVector2) box.
 
-----
-
-### graphic.Color
+## graphic.Color
 **clowder constructor:** `(number, number, number, number?) -> box`
 
 A clowder representing a RGBA color value. Its constructor expects the following arguments:
@@ -437,15 +375,12 @@ It contains the following methods:
 | alpha  | *() -> number* | Get the alpha byte value for the color, from 0 to 255. |
 | to_hex | *() -> string* | Get the stored color represented as a hex color code.  |
 
-----
-
-### graphic.from_hex
+## graphic.from_hex
 **type:** `(string) -> Color`
 
 Convert a hex color code string to a [Color](#graphicColor) box.
 
-----
-### graphic.PixelCanvas
+## graphic.PixelCanvas
 **clowder constructor:** `(number, number) -> PixelCanvas`
 
 A clowder for creating new sprites by drawing pixels on a canvas. Its constructor expects the following arguments:
