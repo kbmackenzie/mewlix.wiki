@@ -104,7 +104,7 @@ The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` sta
 watch attentively
   dummy()
 pounce on error
-  meow "dummy() failed with: " .. error
+  meow :3"dummy() failed with: [error]!"
 meowmeow
 ```
 In the example above, the exception caught is bound to the identifier `error`.
