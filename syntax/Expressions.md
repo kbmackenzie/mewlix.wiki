@@ -60,11 +60,19 @@ mew garden = new Garden("cattails", "petunias", "buttercups")
 
 To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
 
+## Yarn Strings
+A yarn string is a special string literal that can contain expressions within it. Expressions should be between square brackets:
+```mewlix
+meow :3"Cats have [10 - 1] lives!"
+-- prints: "Cats have 9 lives!"
+```
+The expressions between square brackets are evaluated at runtime, and their results become part of the string.
+
 ## Is Expression
 The `is` expression tells you whether the left operand is a clowder instance of the right operand:
 ```mewlix
 meow ":3" is Cat
--- print: false
+-- prints: false
 ```
 It returns a boolean value. It's Mewlix's equivalent of the `instanceof` operator in JavaScript.
 
