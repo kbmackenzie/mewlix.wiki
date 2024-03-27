@@ -117,15 +117,15 @@ The error value received in the `pounce on` block is guaranteed to be a **box** 
 There are 10 possible error codes you can receive, all explained in the table below:
 | Name              | Id | Description                                                       |
 |-------------------|----|-------------------------------------------------------------------|
-| TypeMismatch      | 1  | Thrown when operations receive a value of an unexpteced type.     |
-| InvalidOperation  | 2  | Thrown when attempting to perform an invalid operation.           |
-| InvalidConversion | 3  | Thrown when a type conversion operation cannot be performed.      |
-| CatOnComputer     | 4  | Any error thrown with a `throw` expression or `assert` statement. |
-| Console           | 5  | Any error thrown by the console frontend.                         |
-| Graphic           | 6  | Any error thrown by the graphic frontend.                         |
-| InvalidImport     | 7  | Any error related to importing a yarn ball.                       |
-| CriticalError     | 8  | An edge case that hasn't been accounted for. Extremely rare.      |
-| ExternalError     | 9  | A non-Mewlix error; a normal JavaScript error, for example.       |
+| TypeMismatch      | 0  | Thrown when operations receive a value of an unexpteced type.     |
+| InvalidOperation  | 1  | Thrown when attempting to perform an invalid operation.           |
+| InvalidConversion | 2  | Thrown when a type conversion operation cannot be performed.      |
+| CatOnComputer     | 3  | Any error thrown with a `throw` expression or `assert` statement. |
+| Console           | 4  | Any error thrown by the console frontend.                         |
+| Graphic           | 5  | Any error thrown by the graphic frontend.                         |
+| InvalidImport     | 6  | Any error related to importing a yarn ball.                       |
+| CriticalError     | 7  | An edge case that hasn't been accounted for. Extremely rare.      |
+| ExternalError     | 8  | A non-Mewlix error; a normal JavaScript error, for example.       |
 
 You're heavily discouraged from silencing any errors with the `ExternalError` ID. That's *usually* a very bad idea.
 
