@@ -377,6 +377,16 @@ Rounds down a number.
 
 Rounds up a number.
 
+## std.min
+**type:** `(number, number) -> number`
+
+Returns the smallest of two numbers.
+
+## std.max
+**type:** `(number, number) -> number`
+
+Returns the biggest of two numbers.
+
 ## std.clamp
 **type:** `(number, number, number) -> number`
 
@@ -390,6 +400,13 @@ std.clamp(30, 0, 20)    -- 10
 std.clamp(-2, 0, 20)    -- 0
 std.clamp(10, 0, 20)    -- 10
 ```
+
+## std.sqrt
+**type:** `(number) -> number`
+
+Calculates the square root of a given number. 
+
+This function expects a number greater or equal to zero.
 
 ## std.logn
 **type:** `(number, number?) -> number`
