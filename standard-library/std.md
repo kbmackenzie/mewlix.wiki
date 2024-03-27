@@ -447,6 +447,7 @@ Generates a random number *x* between 0 and 1, where *0 <= x < 1*.
 Generates a random integer number between two numbers. It expects the following arguments:
 1. A *'min'* value.
 2. A *'max'* value.
+
 This function will generate a random integer *x* such that *min <= x <= max*.
 
 Thus, *'min'* and *'max'* are both inclusive.
