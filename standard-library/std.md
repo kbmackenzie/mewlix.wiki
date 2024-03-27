@@ -12,20 +12,16 @@ The documentation below uses [type descriptions](https://github.com/KBMackenzie/
 
 ----
 
-## Shelves and Strings
+# Shelves and Strings
 A collection of functions for manipulating shelves and strings—most work on both!
 
-----
-
-### std.purr
+## std.purr
 
 **type:** `(any) -> string`
 
 Converts any value to a string.
 
-----
-
-### std.cat
+## std.cat
 
 **type:** `([any]) -> string`
 
@@ -42,17 +38,13 @@ Although you should prefer to use [yarn-strings](https://github.com/KBMackenzie/
 :3"Cats have [10 - 1] lives!"               -- "Cats have 9 lives!"
 ```
 
-----
-
-### std.trim
+## std.trim
 
 **type:** `(string) -> string`
 
 Trims any whitespace at the start and end of a string.
 
-----
-
-### std.tear
+## std.tear
 
 **type:** `(string, number, number) -> string`
 
@@ -66,25 +58,19 @@ std.tear("cat", 1, 2)       -- "a"
 std.tear("esoteric", 0, 3)  -- "eso"
 ```
 
-----
-
-### std.push_down
+## std.push_down
 
 **type:** `(string) -> string`
 
 Converts a string to all lowercase.
 
-----
-
-### std.push_up
+## std.push_up
 
 **type:** `(string) -> string`
 
 Converts a string to all uppercase.
 
-----
-
-### std.poke
+## std.poke
 
 **type:** `([any], number) -> any`
 
@@ -115,9 +101,7 @@ std.poke(["c", "a", "t"], -1) -- "c"
 std.poke("cat", -1)           -- "t"
 ```
 
-----
-
-### std.nuzzle
+## std.nuzzle
 
 **type:** `(any) -> boolean`
 
@@ -129,17 +113,13 @@ In practice, all values in Mewlix are truthy except for `false` and `nothing`.
 
 Read the [documentation page for truthy values and type conversion](https://github.com/KBMackenzie/mewlix/wiki/Types#truthy-values) to learn more.
 
-----
-
-### std.empty
+## std.empty
 
 **type:** `(🐱) -> boolean | where 🐱 ∈ { [any], string }`
 
 Checks if a shelf or string is empty and returns `true` if it is.
 
-----
-
-### std.join
+## std.join
 
 **type:** `(🐱, 🐱) -> 🐱 | where 🐱 ∈ { [any], string }`
 
@@ -152,9 +132,7 @@ std.join([1, 2, 3], [4, 5, 6])  -- [1, 2, 3, 4, 5, 6]
 std.join("foo", "foo")          -- "foofoo"
 ```
 
-----
-
-### std.take
+## std.take
 
 **type:** `(🐱, number) -> 🐱 | where 🐱 ∈ { [any], string }`
 
@@ -169,9 +147,7 @@ std.take([1, 2, 3, 4], 2)   -- [4, 3]
 std.take('hello world', 5)  -- 'hello'
 ```
 
-----
-
-### std.drop
+## std.drop
 
 **type:** `(🐱, number) -> 🐱 | where 🐱 ∈ { [any], string }`
 
@@ -186,17 +162,13 @@ std.drop([1, 2, 3, 4], 2)   -- [1, 2]
 std.take('hello world', 5)  -- ' world'
 ```
 
-----
-
-### std.reverse
+## std.reverse
 
 **type:** `(🐱) -> 🐱 | where 🐱 ∈ { [any], string }`
 
 Reverses a shelf or a string.
 
-----
-
-### std.insert
+## std.insert
 
 **type:** `([any], any, number?) -> [any]`
 
@@ -222,9 +194,7 @@ std.insert([1, 2, 3], 4, -1)    -- [4, 1, 2, 3]
 std.insert([1, 2, 3], 4, -2)    -- [1, 4, 2, 3]
 ```
 
-----
-
-### std.remove
+## std.remove
 
 **type:** `([any], number?) -> [any]`
 
@@ -248,9 +218,8 @@ std.remove([1, 2, 3, 4], 1)     -- [1, 2, 4]
 std.remove([1, 2, 3, 4], -1)    -- [2, 3, 4]
 std.remove([1, 2, 3, 4], -2)    -- [1, 3, 4]
 ```
-----
 
-### std.sort
+## std.sort
 
 **type:** `([🐱])-> [🐱] | where 🐱 ∈ { string, number, boolean }`
 
@@ -266,9 +235,7 @@ std.sort(["c", "a', "t"])       -- ["a", "c", "t"]
 std.sort([true, false, true])   -- [false, true, true]
 ```
 
-----
-
-### std.shuffle
+## std.shuffle
 
 **type:** `([any]) -> [any]`
 
@@ -278,9 +245,7 @@ Shuffles the items in a shelf. This function's time complexity is **O(n)**.
 std.shuffle([1, 2, 3, 4, 5, 6]) -- [6, 3, 1, 4, 2, 5]
 ```
 
-----
-
-### std.map
+## std.map
 
 **type:** `([🐱], (🐱) -> a) -> [a]`
 
@@ -290,9 +255,7 @@ Applies a function to each item in a shelf, returning a new shelf.
 std.map([1, 2, 3], =^oxo^= (x) => x * x) -- [1, 4, 9]
 ```
 
-----
-
-### std.filter
+## std.filter
 **type:** `([🐱], (🐱) -> boolean) -> [🐱]`
 
 Filters elements in the shelf by a predicate. Returns a new shelf.
@@ -301,9 +264,7 @@ Filters elements in the shelf by a predicate. Returns a new shelf.
 std.filter([1, 2, 3, 4], =^oxo^= (x) => x % 2 == 0) -- [2, 4]
 ```
 
-----
-
-### std.fold
+## std.fold
 **type:** `([🐱], a, (a, 🐱) -> a) -> [a]`
 
 Folds over a shelf. Akin to Haskell's `foldl` and JavaScript's `Array.prototype.reduce()`.
@@ -319,9 +280,7 @@ A fold is a little hard to explain concisely, so I won't bother to explain it he
 std.fold([1, 2, 3], 0, =^oxo^= (acc, x) => acc + x) -- 6
 ```
 
-----
-
-### std.zip
+## std.zip
 **type:** `([any], [any]) -> [box]`
 
 Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
@@ -331,14 +290,12 @@ std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 
 
 ----
 
-## Collections
+# Collections
 A collection of functions for creating... collections!
 
 Most functions in this category return a **box**.
 
-----
-
-### std.tuple
+## std.tuple
 **type:** `(any, any) -> box`
 
 Create a box holding two items, stored as `.first` and `.second` respectively.
@@ -346,9 +303,7 @@ Create a box holding two items, stored as `.first` and `.second` respectively.
 std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
 ```
 
-----
-
-### std.table
+## std.table
 **type:** `() -> box`
 
 Create a table to store key-value pairs in. It has the following methods:
@@ -366,9 +321,7 @@ mew table = std.table()   \
   .add("three", 3)
 ```
 
-----
-
-### std.set
+## std.set
 **type:** `() -> box`
 
 Create a magic box for storing unique values in a set. It has the following methods:
@@ -387,12 +340,10 @@ mew set = std.set()     \
 
 ----
 
-## Numbers
+# Numbers
 A collection of functions for manipulating number values.
 
-----
-
-### std.slap
+## std.slap
 **type:** `(🐱) -> number | where 🐱 ∈ { number, string, boolean }`
 
 Converts a value to a number. It has a special behavior for each type:
@@ -401,30 +352,22 @@ Converts a value to a number. It has a special behavior for each type:
 3. Strings are parsed. If a string can be parsed as a number, that number is returned. An exception is thrown otherwise.
 4. Any other value results in an exception being thrown.
 
-----
-
-### std.round
+## std.round
 **type:** `(number) -> number`
 
 Rounds a number to its nearest integer.
 
-----
-
-### std.floor
+## std.floor
 **type:** `(number) -> number`
 
 Rounds down a number.
 
-----
-
-### std.ceiling
+## std.ceiling
 **type:** `(number) -> number`
 
 Rounds up a number.
 
-----
-
-### std.clamp
+## std.clamp
 **type:** `(number, number, number) -> number`
 
 Clamps a number to a minimum and a maximum value. It expects the following arguments:
@@ -438,16 +381,25 @@ std.clamp(-2, 0, 20)    -- 0
 std.clamp(10, 0, 20)    -- 10
 ```
 
-----
+## std.logn
+**type:** `(number, number?) -> number`
 
-### std.random
+Calculates the logarithm of a number to a given base.
+
+This function expects the following arguments:
+1. A number greater than 0.
+2. An optional numeric argument defining the base for the logarithm.
+
+If the second argument is omitted, base [e](#stde) is used.
+
+Not to be confused with [std.log](#stdlog)!
+
+## std.random
 **type:** `() -> number`
 
 Generates a random number *x* between 0 and 1, where *0 <= x < 1*.
 
-----
-
-### std.random_int
+## std.random_int
 **type:** `(number, number) -> number`
 
 Generates a random integer number between two numbers. It expects the following arguments:
@@ -457,9 +409,7 @@ This function will generate a random integer *x* such that *min <= x <= max*.
 
 Thus, *'min'* and *'max'* are both inclusive.
 
-----
-
-### std.count
+## std.count
 **type:** `(number, number?) -> [number]`
 
 Generates a shelf holding a sequence of numbers. Akin to Python's `range()` function.
@@ -477,14 +427,14 @@ std.count(1, 1)   -- [1]
 
 ----
 
-## Debugging
+# Debugging
 A section for functions meant to make debugging a little easier.
 
 The functions in this section aren't meant to be used for anything other than debugging.
 
-----
-
-### std.log
+## std.log
 **type:** `(any) -> nothing`
 
 Logs a value to the debugging console, if any exists.
+
+Not to be confused with [std.logn](#stdlogn).
