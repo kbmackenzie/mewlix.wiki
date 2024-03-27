@@ -33,7 +33,7 @@
 [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
 # Extending the Language
-[Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+[Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports)
 
 [Library Mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
 
