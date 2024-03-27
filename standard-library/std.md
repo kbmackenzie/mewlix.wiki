@@ -394,7 +394,7 @@ This function expects the following arguments:
 
 If the second argument is omitted, base [e](#stde) is used.
 
-Not to be confused with [std.log](#stdlog)!
+**Note:** Not to be confused with [std.log](#stdlog)!
 
 ## std.random
 **type:** `() -> number`
@@ -439,4 +439,4 @@ The functions in this section aren't meant to be used for anything other than de
 
 Logs a value to the debugging console, if any exists.
 
-Not to be confused with [std.logn](#stdlogn).
+**Note:** Not to be confused with [std.logn](#stdlogn)!
