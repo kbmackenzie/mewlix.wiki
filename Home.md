@@ -35,6 +35,7 @@ The documentation pages below use [type descriptions](https://github.com/KBMacke
 2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
-## JavaScript Interop
-1. [Creating Language Extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+## Extending the Language
+1. [Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+2. [Library Mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
 2. [The Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API)

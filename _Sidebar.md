@@ -32,7 +32,10 @@
 
 [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
-# JavaScript Interop
-[Creating Language Extensions](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+# Extending the Language
+[Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Extensions)
+
+[Library Mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
 
 [The Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API)
+
