@@ -1,3 +1,5 @@
+# The `console` Project Mode
+
 The **console** project mode is the default project mode for Mewlix. It creates an interactive virtual console where a user can send input either by writing in the input box or uploading an UTF-8-encoded text file:
 
 The text box at the bottom is where input should be written when the virtual console requests it. You can press the `Enter` key to send your input to the console. To insert a linebreak, press `Shift + Enter`.
@@ -20,23 +22,17 @@ The `std.console` yarn ball is an extension of the standard library that's inclu
 
 It includes a number of functions for writing to the console and otherwise manipulating the console window. The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
-----
-
-### console.clear
+## console.clear
 **type:** `() -> nothing`
 
 Clear the console.
 
-----
-
-### console.name
+## console.name
 **type:** `(string) -> nothing`
 
 Change the project name displayed at the top of the console.
 
-----
-
-### console.highlight
+## console.highlight
 **type:** `(boolean) -> nothing`
 
 Toggle the **highlight** option in the virtual console on and off.
@@ -45,9 +41,7 @@ The **highlight** option makes the input box change color when focused on. This 
 
 **Note:** A user can always enable or disable this in the settings menu, located in the upper right corner.
 
-----
-
-### console.set_color
+## console.set_color
 **type:** `(string) -> nothing`
 
 Set the color of the virtual console's prompt (`>>`) symbol.
@@ -56,9 +50,7 @@ This function expects a valid hex code as argument.
 
 **Note:** A user can still change this color through the settings menu, located in the upper right corner.
 
-----
-
-### console.set_error_color
+## console.set_error_color
 **type:** `(string) -> nothing`
 
 Set the color of the virtual console's error messages.
@@ -67,9 +59,7 @@ This function expects a valid hex code as argument.
 
 **Note:** A user can still change this color through the settings menu, located in the upper right corner.
 
-----
-
-### console.accepted_files
+## console.accepted_files
 **type:** `([string]) -> nothing`
 
 Defines what file extensions should be accepted by the console's paperclip button.
