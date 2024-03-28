@@ -1,4 +1,4 @@
-Mewlix doesn't have arrays nor lists. Instead, it has `shelves`—a stack-like, LIFO [persistent data structure](https://en.wikipedia.org/wiki/Persistent_data_structure) with O(1) appending and O(1) deletion operations.
+Mewlix doesn't have arrays nor lists. Instead, it has a stack-like, LIFO [persistent data structure](https://en.wikipedia.org/wiki/Persistent_data_structure)—affectionately nicknamed a *'shelf'*—with O(1) appending and O(1) deletion operations.
 
 Due to its nature as a **persistent data structure**, a shelf behaves like a *'value type'*:
 - Shelves are **immutable**.
