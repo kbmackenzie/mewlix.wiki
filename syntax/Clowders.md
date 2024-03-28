@@ -17,11 +17,9 @@ meowmeow
 
 The `wake()` method is our clowder's **constructor**. When you create a new instance of a clowder with a `new` expression, the constructor is called on that instance.
 
-The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. A method is always bound to the clowder instance that owns it upon instantiation. To learn more, read [this section](#method-ownership).
+The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. A method is always bound to the clowder instance that owns it upon instantiation. This keyword is **only valid inside methods**. To learn more, read [this section](#method-ownership).
 
-The `outside()` keyword can be used to invoke a parent clowder's constructor.
-
-Those two keywords are **only valid inside methods.**
+The `look outside()` expression can be used to invoke a parent clowder's constructor.
 
 ## Inheritance
 When defining a clowder, we can specify inheritance with the `is` keyword:
