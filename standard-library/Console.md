@@ -68,5 +68,5 @@ This function expects a shelf of strings as argument. Each string should be a fi
 
 ```mewlix
 -- Accept only *.txt and *.md files:
-console.accepted_files([".txt", ".md"])
+[".txt", ".md"] |> console.accepted_files
 ```

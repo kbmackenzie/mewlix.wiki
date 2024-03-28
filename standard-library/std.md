@@ -33,11 +33,19 @@ It's named after the [standard Unix utility 'cat'](https://en.wikipedia.org/wiki
 
 This function can be used to build strings:
 ```mewlix
-std.cat(["Cats have ", 10 - 1, " lives!"])  -- "Cats have 9 lives!"
+["Cats have ", 10 - 1, " lives!"] |> std.cat  -- "Cats have 9 lives!"
 ```
 Although you should prefer to use [yarn-strings](https://github.com/KBMackenzie/mewlix/wiki/Expressions#yarn-strings) instead:
 ```mewlix
-:3"Cats have [10 - 1] lives!"               -- "Cats have 9 lives!"
+:3"Cats have [10 - 1] lives!"                 -- "Cats have 9 lives!"
+```
+And the two really shine best together:
+```mewlix
+std.cat([
+  :3"I like [x]!\n",
+  :3"I like [y]!\n",
+  :3"I also like [z]!\n",
+])
 ```
 
 ## std.trim
