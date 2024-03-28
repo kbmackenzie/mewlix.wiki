@@ -12,7 +12,7 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | ^            | infix   | Power operator.                                                                |
 | -            | prefix  | Unary negation operator.                                                       |
 | not          | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
-| *            | infix   | Multiplication operator.                                                       |
+| \*           | infix   | Multiplication operator.                                                       |
 | /            | infix   | Division operator.                                                             |
 | %            | infix   | Modulo operator.                                                               |
 | +            | infix   | Addition operator.                                                             |
@@ -22,7 +22,23 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | !=           | infix   | Inverse equality operator.                                                     |
 | and          | infix   | Boolean 'and' operator. Short-circuits.                                        |
 | or           | infix   | Boolean 'or' operator. Short-circuits.                                         |
+| nand         | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
+| nor          | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
 | ?/:          | ternary | Ternary operator. Equivalent to the one in C-family languages.                 |
+| \|>          | infix   | Function pipe operator. See [this section](#function-pipes) to learn more.     |
+
+## Function Pipes
+The function pipe (`|>`) operator can be used to compose functions from left to right, creating a new function.
+
+This expression:
+```
+f |> g
+```
+... yields the same result as:
+```
+=^oxo^= (x) => g(f(x))
+```
+Function composition with the `|>` operator always happens from left to right.
 
 ## Comparison
 In Mewlix, the comparison operators `<`, `>`, `<=` and `>=` **only work** on **strings, numbers and booleans**. You cannot compare values of any other type with these operators.
@@ -40,4 +56,18 @@ Any attempt to compare two values of different types and/or values of non-compar
 
 true  > false   -- true
 false > true    -- false
+```
+
+## `nand` and `nor`
+In addition to the usual `and` and `or` boolean operators, Mewlix includes a `nand` and a `nor` operator. They have lower precedence than the `and` and `or` operators.
+
+As the [NAND](https://en.wikipedia.org/wiki/Sheffer_stroke) and [NOR](https://en.wikipedia.org/wiki/Logical_NOR) operators have the property of [functional completeness](https://en.wikipedia.org/wiki/Functional_completeness), any boolean expression can be rewritten with only `NAND` / only `NOR` operations.
+
+... You *shouldn't.*
+
+... But you *can*:
+
+```mewlix
+meow (x and y) == ((x nand y) nand (x nand y))
+-- prints: true
 ```
