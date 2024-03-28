@@ -25,7 +25,8 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | nand         | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
 | nor          | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
 | ?/:          | ternary | Ternary operator. Equivalent to the one in C-family languages.                 |
-| :>           | infix   | Function compositionoperator. See [this section](#function-composition).       |
+| \|>          | infix   | Function pipe operator. See [this section](#function-pipes).                   |
+| :>           | infix   | Function composition operator. See [this section](#function-composition).      |
 
 ## Function Composition
 The function composition (`:>`) operator can be used to compose functions from left to right, creating a new function.
@@ -39,6 +40,19 @@ f :> g
 =^oxo^= (x) => g(f(x))
 ```
 Function composition with the `:>` operator always happens from left to right.
+
+## Function Pipes
+The function pipe (`|>`) operator can be used to pipe a value into a function.
+
+This expression:
+```
+x |> f |> g
+```
+... yield the same result as:
+```
+g(f(x))
+```
+Function application with the `|>` operator always happens from left to right.
 
 ## Comparison
 In Mewlix, the comparison operators `<`, `>`, `<=` and `>=` **only work** on **strings, numbers and booleans**. You cannot compare values of any other type with these operators.
