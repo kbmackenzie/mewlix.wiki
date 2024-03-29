@@ -257,37 +257,45 @@ std.shuffle([1, 2, 3, 4, 5, 6]) -- [6, 3, 1, 4, 2, 5]
 
 ## std.map
 
-**type:** `([🐱], (🐱) -> a) -> [a]`
+**type:** `((🐱) -> a, [🐱]) -> [a]`
 
 Applies a function to each item in a shelf, returning a new shelf.
 
+It expects the following arguments:
+1. A function to apply to each item in a shelf.
+2. A shelf.
+
 ```mewlix
-std.map([1, 2, 3], =^oxo^= (x) => x * x) -- [1, 4, 9]
+std.map(=^oxo^= (x) => x * x, [1, 2, 3]) -- [1, 4, 9]
 ```
 
 ## std.filter
-**type:** `([🐱], (🐱) -> boolean) -> [🐱]`
+**type:** `((🐱) -> boolean, [🐱]) -> [🐱]`
 
 Filters elements in the shelf by a predicate. Returns a new shelf.
 
+It expects the following arguments:
+1. A predicate function.
+2. A shelf.
+
 ```mewlix
-std.filter([1, 2, 3, 4], =^oxo^= (x) => x % 2 == 0) -- [2, 4]
+std.filter(=^oxo^= (x) => x % 2 == 0, [1, 2, 3, 4]) -- [2, 4]
 ```
 
 ## std.fold
-**type:** `([🐱], a, (a, 🐱) -> a) -> [a]`
+**type:** `((a, 🐱) -> a, a, [🐱]) -> [a]`
 
 Folds over a shelf. Akin to Haskell's `foldl` and JavaScript's `Array.prototype.reduce()`.
 
 It expects the following arguments:
-1. A shelf to fold over.
+1. A function accepting two arguments: the accumulator value and a shelf item, respectively.
 2. An initial value for the accumulator.
-3. A function accepting two arguments: the accumulator value and a shelf item, respectively.
+3. A shelf to fold over.
 
 A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
 
 ```mewlix
-std.fold([1, 2, 3], 0, =^oxo^= (acc, x) => acc + x) -- 6
+std.fold(=^oxo^= (acc, x) => acc + x, 0, [1, 2, 3]) -- 6
 ```
 
 ## std.zip
