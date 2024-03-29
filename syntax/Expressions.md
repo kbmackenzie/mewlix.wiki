@@ -45,6 +45,7 @@ An anonymous function can be created with the `=^oxo^=` expression:
 ```
 mew sum = =^oxo^= (a, b) => a + b
 ```
+**Note:** The `=^oxo^=` expression is very useful for [kitty trains](https://github.com/KBMackenzie/mewlix/wiki/Kitty-Train)!
 
 ## Clowder Instantiation
 You can create instances of a clowder with the `new` expression:
