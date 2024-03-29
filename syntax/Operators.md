@@ -37,7 +37,7 @@ The expression `f :> g` is equivalent to `=^oxo^= (x) => g(f(x))`.
 
 It's similar to Haskell's [>>>](https://hackage.haskell.org/package/base-4.19.1.0/docs/Control-Arrow.html#v:-62--62--62-) function.
 
-## Function Pipes
+## Function Pipes (`|>`)
 The left-associative function application operator (`|>`), also known as the *piping* operator, applies a function to a value. It's best explained by example:
 ```mewlix
 x |> f
