@@ -1,4 +1,4 @@
-Mewlix operators, listed in order of precedence, from highest to lowest:
+All of Mewlix's operators are explained in this simple table:
 
 | Operator     | Type    | Description                                                                    |
 |--------------|---------|--------------------------------------------------------------------------------|
@@ -28,31 +28,25 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | \|>          | infix   | Function pipe operator. See [this section](#function-pipes).                   |
 | :>           | infix   | Function composition operator. See [this section](#function-composition).      |
 
-## Function Composition
-The function composition (`:>`) operator can be used to compose functions from left to right, creating a new function.
+And operator precedence is as follows:
 
-This expression:
-```
-f :> g
-```
-... yields the same result as:
-```
-=^oxo^= (x) => g(f(x))
-```
-Function composition with the `:>` operator always happens from left to right.
+## Function Composition (`:>`)
+The left-associative function composition operator (`:>`) creates a new function by composing two functions.
+
+The expression `f :> g` is equivalent to `=^oxo^= (x) => g(f(x))`.
+
+It's similar to Haskell's [>>>](https://hackage.haskell.org/package/base-4.19.1.0/docs/Control-Arrow.html#v:-62--62--62-) function.
 
 ## Function Pipes
-The function pipe (`|>`) operator can be used to pipe a value into a function.
+The left-associative function application operator (`|>`), also known as the *piping* operator, applies a function to a value. It's best explained by example:
+```mewlix
+x |> f
+```
+In this example, the function `f` is applied to the value `x`. It's equivalent to `f(x)`.
 
-This expression:
-```
-x |> f |> g
-```
-... yield the same result as:
-```
-g(f(x))
-```
-Function application with the `|>` operator always happens from left to right.
+That example is too simple, however. Function pipes really shine on longer chains of function calls: The confusing expression `h(g(f(x)))` is better represented with pipes: `x |> f |> g |> h`. Both expressions are equivalent.
+
+It's simular to Haskell's [&](https://hackage.haskell.org/package/base-4.19.1.0/docs/Data-Function.html#v:-38-) function and F#'s [|>](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/symbol-and-operator-reference/#function-symbols-and-operators) operator.
 
 ## Comparison
 In Mewlix, the comparison operators `<`, `>`, `<=` and `>=` **only work** on **strings, numbers and booleans**. You cannot compare values of any other type with these operators.
