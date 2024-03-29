@@ -24,7 +24,7 @@ Mewlix operators, listed in order of precedence, from highest to lowest:
 | or           | infix   | Boolean 'or' operator. Short-circuits.                                         |
 | nand         | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
 | nor          | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
-| ?/:          | ternary | Ternary operator. Equivalent to the one in C-family languages.                 |
+| if/else      | ternary | Ternary operator. See [this section](#ternary-operator).                       |
 | \|>          | infix   | Function pipe operator. See [this section](#function-pipes).                   |
 | :>           | infix   | Function composition operator. See [this section](#function-composition).      |
 
@@ -71,6 +71,17 @@ Any attempt to compare two values of different types and/or values of non-compar
 true  > false   -- true
 false > true    -- false
 ```
+
+## Ternary Operator
+The conditional operator, also known as the *ternary operator*, is better understood by example:
+```mewlix
+x if condition else y
+```
+In that example, `condition` is evaluated first, and if its value is *truthy*, `x` is evaluated and returned; otherwise, `y` is evaluated and returned.
+
+The conditional operator **short-circuits**: In the example given, when `condition` is truthy, `y` is never evaluated, and when `condition` is *falsey*, `x` is never evaluated.
+
+It works similarly to the ternary operator `?/:` in C-family languages.
 
 ## `nand` and `nor`
 In addition to the usual `and` and `or` boolean operators, Mewlix includes a `nand` and a `nor` operator. They have lower precedence than the `and` and `or` operators.
