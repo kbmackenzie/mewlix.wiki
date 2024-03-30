@@ -145,11 +145,13 @@ This function expects the following arguments:
 1. A [Rectangle](#graphicRectangle) box, defining the rectangle's position and dimensions.
 2. A [Color](#graphicColor) box or a hex color code string, defining the rectangle's color.
 
-## graphic.fill
+## graphic.paint
 **type:** `(🐱) -> nothing | where 🐱 ∈ { string, Color }`
 
 Fill the canvas with a solid color. This function expects the following arguments:
 1. A [Color](#graphicColor) box or a hex color code string, defining the color to fill the canvas with.
+
+**Note:** While you can use this function to manually clear the canvas, you don't *need* to*, as the canvas is already cleared every frame. This function is still useful for setting a background color, however!
 
 # Writing Text
 A set of functions for writing text to the canvas.
