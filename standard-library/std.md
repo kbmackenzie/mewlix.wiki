@@ -10,6 +10,8 @@ The documentation below uses [type descriptions](https://github.com/KBMackenzie/
 - [Shelves and Strings](#shelves-and-strings)
 - [Collections](#collections)
 - [Numbers](#numbers)
+- [Storage](#storage)
+- [Files](#files)
 - [Debugging](#debugging)
 
 ----
@@ -483,6 +485,35 @@ std.count(1, 3)   -- [1, 2, 3]
 std.count(3, 1)   -- [3, 2, 1]
 std.count(1, 1)   -- [1]
 ```
+
+----
+
+# Storage
+A set of functions for reading from and writing to local storage.
+
+## std.read
+**type:** `(string) -> string?`
+
+Read a value from local storage associated with a given string key.
+
+If the key isn't found in local storage, this function returns `nothing`.
+
+## std.save
+**type:** `(string, string) -> string`
+
+Saves a key in local storage with a value associated with it.
+
+If the key already exists, its value is overwritten.
+
+----
+
+# Files
+A set of functions for reading and interacting with files.
+
+## std.read_file
+**type:** `(string) -> string`
+
+Reads text from a given file in the server or an external source.
 
 ----
 
