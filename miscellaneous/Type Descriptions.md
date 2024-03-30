@@ -16,4 +16,4 @@ They're extremely simple:
 
 7. Alternatively, functions that have *completely different return types* depending on the type of their input can simply have more than one type description.
 
-8. An optional function parameter should have a `?` as a postfix.
+8. An optional function parameter should have a `?` as a postfix. Additionally, when a function's return value may be `nothing` under given circumstances, it should have the `?` postfix appended to it.
