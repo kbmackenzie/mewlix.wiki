@@ -11,7 +11,8 @@ The documentation below uses [type descriptions](https://github.com/KBMackenzie/
 - [Collections](#collections)
 - [Numbers](#numbers)
 - [Storage](#storage)
-- [Files](#files)
+- [IO](#files)
+- [JSON](#json)
 - [Debugging](#debugging)
 
 ----
@@ -507,13 +508,38 @@ If the key already exists, its value is overwritten.
 
 ----
 
-# Files
-A set of functions for reading and interacting with files.
+# IO
+A set of functions for interacting with the outside world.
+
+## std.date
+**type:** `() -> box`
+
+Returns the current date and time as a box.
+
+The returned box will always have the following fields:
+- **day**: The current weekday represented as a number from 1 to 7, where 1 is Sunday and 7 is Saturday.
+- **month**: The current month represented as a number from 1 to 12, where 1 is January and 12 is December.
+- **year**: The current year, as a number.
+- **hours**: The hours elapsed in the day, as a number, from 0 to 23. At 6 PM, this field's value would be 18, for example.
+- **minutes**: The minutes elapsed in the current hour, as a number. At 6:30 PM, this field's value would be 30, for example.
+- **seconds**: The seconds elapsed in the current minute, as a number. At 6:30:12 PM, this field's value would be 12, for example.
+
+## std.time
+**type:** `() -> number`
+
+Returns the time elapsed since the [epoch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#the_epoch_timestamps_and_invalid_date), in milliseconds.
+
+All it does is call JavaScript's [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) function.
 
 ## std.read_file
 **type:** `(string) -> string`
 
-Reads text from a given file in the server or an external source.
+Reads text from a given file in the server or from an external source.
+
+----
+
+# JSON
+A set of functions for JSON serialization and deserialization.
 
 ## std.to_json
 **type:** `(any) -> string`
