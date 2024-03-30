@@ -347,11 +347,11 @@ A 2-dimensional vector clowder. Its constructor expects the following arguments:
 It contains the following methods:
 | Method   | Type                            | Description                                                         |
 |----------|---------------------------------|---------------------------------------------------------------------|
-| add      | *(Vector2) -> Vector2*          | Vector addition.                                                    |
-| mul      | *(Vector2) -> Vector2*          | Vector multiplication.                                              |
-| dot      | *(Vector2) -> Vector2*          | [Dot product](https://en.wikipedia.org/wiki/Dot_product) operation. |
-| distance | *(Vector2) -> Vector2*          | Distance between two points.                                        |
-| clamp    | *(Vector2, Vector2) -> Vector2* | Clamp the Vector2's `x` and `y` coordinates.                        |
+| add      | `(Vector2) -> Vector2`          | Vector addition.                                                    |
+| mul      | `(Vector2) -> Vector2`          | Vector multiplication.                                              |
+| dot      | `(Vector2) -> Vector2`          | [Dot product](https://en.wikipedia.org/wiki/Dot_product) operation. |
+| distance | `(Vector2) -> Vector2`          | Distance between two points.                                        |
+| clamp    | `(Vector2, Vector2) -> Vector2` | Clamp the Vector2's `x` and `y` coordinates.                        |
 
 ## graphic.Rectangle
 **clowder constructor:** `(number, number, number, number) -> Rectangle`
@@ -367,8 +367,8 @@ A 2-dimensional rectangle clowder. Its constructor expects the following argumen
 It contains the following methods:
 | Method   | Type                     | Description                                         |
 |----------|--------------------------|-----------------------------------------------------|
-| contains | *(Vector2) -> boolean*   | Asks whether a point is inside a Rectangle.         |
-| collides | *(Rectangle) -> Vector2* | Asks whether a Rectangle is colliding with another. |
+| contains | `(Vector2) -> boolean`   | Asks whether a point is inside a Rectangle.         |
+| collides | `(Rectangle) -> Vector2` | Asks whether a Rectangle is colliding with another. |
 
 ## graphic.GridSlot
 **clowder constructor:** `(number, number) -> GridSlot`
@@ -384,7 +384,7 @@ The pixel canvas can be divided into a grid of **16 x 16 pixel tiles**, with **8
 It contains the following methods:
 | Method   | Type            | Description                             |
 |----------|-----------------|-----------------------------------------|
-| position | *() -> Vector2* | Get the world position for a grid slot. |
+| position | `() -> Vector2` | Get the world position for a grid slot. |
 
 ## graphic.grid_slot
 **type:** `(Vector2) -> GridSlot`
@@ -412,8 +412,8 @@ When converted to a string with `std.purr`, it's usable in most places where a s
 It contains the following methods:
 | Method | Type           | Description                                            |
 |--------|----------------|--------------------------------------------------------|
-| alpha  | *() -> number* | Get the alpha byte value for the color, from 0 to 255. |
-| to_hex | *() -> string* | Get the stored color represented as a hex color code.  |
+| alpha  | `() -> number` | Get the alpha byte value for the color, from 0 to 255. |
+| to_hex | `() -> string` | Get the stored color represented as a hex color code.  |
 
 ## graphic.from_hex
 **type:** `(string) -> Color`
@@ -430,7 +430,7 @@ A clowder for creating new sprites by drawing pixels on a canvas. Its constructo
 It contains the following methods:
 | Method    | Type                                 | Description                                           |
 |-----------|--------------------------------------|-------------------------------------------------------|
-| fill      | *(Color) -> nothing*                 | Fill the canvas with a given color.                   |
-| set_pixel | *(number, number, Color) -> nothing* | Set color of pixel at position (x, y).                |
-| get_pixel | *(number, number) -> Color*          | Get color of pixel at position (x, y) as a Color box. |
-| to_sprite | *(string) -> nothing*                | Create a new sprite associated with a string key.     |
+| fill      | `(Color) -> nothing`                 | Fill the canvas with a given color.                   |
+| set_pixel | `(number, number, Color) -> nothing` | Set color of pixel at position (x, y).                |
+| get_pixel | `(number, number) -> Color`          | Get color of pixel at position (x, y) as a Color box. |
+| to_sprite | `(string) -> nothing`                | Create a new sprite associated with a string key.     |
