@@ -1,6 +1,13 @@
 # The `graphic` Project Mode
 
-The **graphic** project mode lets you create little HTML5 canvas games. It provides you with a small pixel canvas and a number of functions to load and draw images, play sounds, write text and listen to user input.
+The **graphic** project template is designed for creating **small pixel games**. It includes:
+1. A **128 x 128** pixel canvas.
+2. A set of functions for listening to mouse and keyboard input.
+3. A set of functions for drawing sprites, writing text and playing audio.
+
+It lets you create little HTML5 canvas games:
+
+> todo: add preview
 
 The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!
 
@@ -8,24 +15,39 @@ The best way to learn how to use the graphic project mode is to look at the [exa
 When using the `graphic` project mode, the `meow` and `listen` expressions gain special definitions:
 
 - The `meow` expression writes text to the canvas. The text options for the `meow` statement—such as font, color and alignment—can be set with the `meow_options()` function from `std.graphic`.
-- The `listen` expression has no implementation in the `graphic` project mode, and will always throw an error.
+
+- The `listen` expression has **no implementation** in the `graphic` project mode, and will always throw an error.
 
 ## Pixel Canvas
 The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 canvas used is much bigger for the sake of ensuring image quality, but you shouldn't worry about that.
-
-**This template was designed with pixel art in mind,** purely because the author has a soft spot for them.
 
 ----
 
 # The `std.graphic` Yarn Ball
 The `std.graphic` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
-It includes a number of functions for drawing on the canvas, playing audio, listening to keyboard and mosue input, and more. The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
+The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
+
+## Table of Contents
+1. [Core](#core)
+2. [Drawing](#drawing)
+3. [Writing Text](#writing-text)
+4. [Keyboard Input](#keyboard-input)
+5. [Mouse Input](#mouse-input)
+6. [Playing Audio](#playing-audio)
+7. [Utility](#utility)
+
+# Core
+A set of core functions for loading resources and initializing the canvas game loop.
 
 ## graphic.init
 **type:** `(() -> nothing) -> nothing`
 
 Initialize the canvas, passing your game loop function as argument.
+
+The game loop function will be called every frame. The canvas is **always cleared** every frame before the game loop function is called.
+
+In the event of an exception inside of the game loop, an error screen will be shown.
 
 ## graphic.delta
 **type:** `() -> number`
@@ -91,6 +113,9 @@ spritesheet("res/spritesheet.png", [
 ])
 ```
 
+# Drawing
+A set of functions for drawing sprites and rectangles to the canvas.
+
 ## graphic.draw
 **type:** `(string, number, number) -> nothing`
 
@@ -125,6 +150,9 @@ This function expects the following arguments:
 
 Fill the canvas with a solid color. This function expects the following arguments:
 1. A [Color](#graphicColor) box or a hex color code string, defining the color to fill the canvas with.
+
+# Writing Text
+A set of functions for writing text to the canvas.
 
 ## graphic.write
 **type:** `(any, number, number, box?) -> nothing`
@@ -167,6 +195,9 @@ Additionally, the box parameter expected by this function can also contain any o
 - **x**: The x coordinate to use when drawing the text. Defaults to 0.
 - **y**: The y coordinate to use when drawing the text. Defaults to 0.
 
+# Keyboard Input
+A set of functions for listening to keyboard input.
+
 ## graphic.key_pressed
 **type:** `(string) -> boolean`
 
@@ -199,6 +230,9 @@ The included keys are:
 | `keys.up`    | The up arrow key.    |
 | `keys.down`  | The down arrow key.  |
 
+# Mouse Input
+A set of functions for listening to mouse input.
+
 ## graphic.mouse_click
 **type:** `() -> boolean`
 
@@ -221,6 +255,9 @@ Asks the mouse position relative to the canvas.
 Returns a [Vector2](#graphicVector2) clowder instance with the (x, y) coordinates for the cursor.
 
 **Note:** The position is only updated while the cursor is inside the canvas. If the cursor leaves the canvas, the stored position will stay the same until the cursor enters the canvas again.
+
+# Playing Audio
+A set of functions for playing music and SFX in the game loop.
 
 ## graphic.play_music
 **type:** `(string) -> nothing`
@@ -286,6 +323,9 @@ This function expects the following arguments:
 **type:** `() -> nothing`
 
 Stops all SFX.
+
+# Utility
+A set of utility functions and clowders.
 
 ## graphic.lerp
 **type:** `(number, number, number) -> number`
