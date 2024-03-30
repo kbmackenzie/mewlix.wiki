@@ -2,15 +2,15 @@ All of Mewlix's operators are explained in this simple table:
 
 | Operator     | Type    | Description                                                                    |
 |--------------|---------|--------------------------------------------------------------------------------|
-| paw at       | prefix  | Asks for the type of its operand. Learn more [here](#paw-at).                  |
-| is           | infix   | Asks if a box is an instance of a clowder. Learn more [here](#is).             |
-| claw at      | prefix  | Asks all key-value pairs in a box as a shelf. Learn more [here](#claw-at).     |
-| ...?         | postfix | Asks the length of a shelf, string or box. Learn more [here](#length-).        |
+| paw at       | prefix  | Asks for the type of its operand. See [this section](#paw-at).                 |
+| is           | infix   | Asks if a box is an instance of a clowder. See [this section](#is).            |
+| claw at      | prefix  | Asks all key-value pairs in a box as a shelf. See [this section](#claw-at).    |
+| ...?         | postfix | Asks the length of a shelf, string or box. See [this section](#length-).       |
 | peek         | prefix  | Looks at the item at the top of a shelf. **O(1)**.                             |
 | push         | infix   | Pushes an item to the top of a shelf. **O(1)**.                                |
 | pop          | prefix  | Removes an item from the top of a shelf. **O(1)**.                             |
 | ..           | infix   | Concatenate strings. Always converts its operands to strings. **O(n)**.        |
-| in           | infix   | Asks if a value is contained in another. Learn more [here](#in).               |
+| in           | infix   | Asks if a value is contained in another. See [this section](#in).              |
 | ^            | infix   | Power operator.                                                                |
 | -            | prefix  | Unary negation operator.                                                       |
 | not          | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
@@ -72,7 +72,7 @@ true  > false   -- true
 false > true    -- false
 ```
 
-## Length Expression (`...?`)
+## Length (`...?`)
 The postfix operator `...?` is used to ask the 'length' of a value. It always returns a number.
 
 ```mewlix
