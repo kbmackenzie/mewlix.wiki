@@ -2,13 +2,15 @@ All of Mewlix's operators are explained in this simple table:
 
 | Operator     | Type    | Description                                                                    |
 |--------------|---------|--------------------------------------------------------------------------------|
-| paw at       | prefix  | Asks for the type of its operand.                                              |
-| claw at      | prefix  | Asks for the pairs of keys and values in a box.                                |
-| ...?         | postfix | Asks the length of its operand. Works on shelves, strings and boxes. **O(n)**. |
+| paw at       | prefix  | Asks for the type of its operand. Learn more [here](#paw-at).                  |
+| is           | infix   | Asks if a box is an instance of a clowder. Learn more [here](#is).             |
+| claw at      | prefix  | Asks all key-value pairs in a box as a shelf. Learn more [here](#claw-at).     |
+| ...?         | postfix | Asks the length of a shelf, string or box. Learn more [here](#length-).        |
 | peek         | prefix  | Looks at the item at the top of a shelf. **O(1)**.                             |
 | push         | infix   | Pushes an item to the top of a shelf. **O(1)**.                                |
 | pop          | prefix  | Removes an item from the top of a shelf. **O(1)**.                             |
 | ..           | infix   | Concatenate strings. Always converts its operands to strings. **O(n)**.        |
+| in           | infix   | Asks if a value is contained in another. Learn more [here](#in).               |
 | ^            | infix   | Power operator.                                                                |
 | -            | prefix  | Unary negation operator.                                                       |
 | not          | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
@@ -25,10 +27,12 @@ All of Mewlix's operators are explained in this simple table:
 | nand         | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
 | nor          | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
 | if/else      | ternary | Ternary operator. See [this section](#ternary-operator).                       |
-| \|>          | infix   | Function pipe operator. See [this section](#function-pipes).                   |
-| :>           | infix   | Function composition operator. See [this section](#function-composition).      |
+| \|>          | infix   | Function pipe operator. See [this section](#function-pipes-).                  |
+| :>           | infix   | Function composition operator. See [this section](#function-composition-).     |
 
 And operator precedence is as follows:
+
+> todo: add precedence table
 
 ## Function Composition (`:>`)
 The left-associative function composition operator (`:>`) creates a new function by composing two functions.
@@ -68,6 +72,44 @@ true  > false   -- true
 false > true    -- false
 ```
 
+## Length Expression (`...?`)
+The postfix operator `...?` is used to ask the 'length' of a value. It always returns a number.
+
+```mewlix
+mew shelf = ["banana", "guava", "apple"]
+
+meow shelf...?
+-- prints: 3
+```
+
+It has unique behavior depending on the **type** of its operand, as detailed in the table below:
+
+| Type   | Behavior of `...?`                             |
+|--------|------------------------------------------------|
+| shelf  | Counts the number of items in the shelf. O(n). |
+| string | Gets the length of a string. O(1).             |
+| box    | Counts the number of keys in the box. O(n).    |
+| ...    | Throws an error for any other value.           |
+
+## `in`
+The `in` operator asks if its left operand is contained in its right operand. It always returns a boolean.
+
+It behaves differently based on the **type** of its right operand:
+| Type   | Behavior of `in`                                                                                       |
+|--------|--------------------------------------------------------------------------------------------------------|
+| shelf  | Asks whether the shelf contains the value in the left operand.                                         |
+| string | Given the left operand is a string, asks whether the left operand is a substring of the right operand. |
+| box    | Given the left operand is a string, asks whether the string in the left operand is a key in the box.   |
+| ...    | Throws an exception for any other type.                                                                |
+
+## `is`
+The `is` operator asks whether its left operand is an instance of the clowder in the right operand. It always returns a boolean.
+```mewlix
+meow (bird is Cat)
+-- prints: false
+```
+It always returns a boolean value.
+
 ## Ternary Operator
 The conditional operator, also known as the *ternary operator*, is better understood by example:
 ```mewlix
@@ -92,3 +134,35 @@ As the [NAND](https://en.wikipedia.org/wiki/Sheffer_stroke) and [NOR](https://en
 meow (x and y) == ((x nand y) nand (x nand y))
 -- prints: true
 ```
+
+## `paw at`
+The `paw at` operator allows you to inspect the **type** of a value at runtime:
+```mewlix
+meow (paw at ":3")
+-- prints: string
+```
+It returns a string representation of the type.
+
+The string returned for each type can be found in the table below:
+| Type     | String           |
+|----------|------------------|
+| number   | `"number"`       |
+| string   | `"string"`       |
+| boolean  | `"boolean"`      |
+| shelf    | `"shelf"`        |
+| box      | `"box"`          |
+| function | `"function"`     |
+| nothing  | `"nothing"`      |
+| ...      | `"unrecognized"` |
+
+## `claw at`
+The `claw at` expression retrieves the key-value pairs of a box and returns them as a shelf of tuple-like boxes:
+```mewlix
+mew fruits = =^-x-^= [ banana: "yellow", apple: "red" ]
+
+meow (claw at fruits)
+-- prints: [ =^-x-^= [ key: "banana", value: "yellow" ], =^-x-^= [ key: "apple", value: "red" ] ]
+```
+The operation is **O(n)**, and can be a little costly for big objects due to how many boxes are created.
+
+When `claw at` is used with any value that isn't a box, it throws an exception.

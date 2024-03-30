@@ -22,18 +22,20 @@ nothing     -- type: "nothing"
 ```
 
 ## Type Conversions
-Mewlix performs **no implicit type conversions** in operations, with *very few exceptions*. This is because the author believes implicit type conversions are evil and should be avoided at all costs.
+Mewlix avoids performing implicit type conversions as much as it can. The author believes implicit type conversions are pure evil.
 
-... Even in a very silly cat-themed esoteric language.
+*... Even in a very silly cat-themed esoteric language.*
 
-As an example, basic mathematical operations like addition (`+`) and multiplication (`*`) will only accept __numbers__, throwing an exception on any other value.
+As an example, most operators and expressions will throw exceptions if they receive values of unexpected types. Basic arithmetic operators like the addition (`+`) and multiplication (`*`) operators will only accept **numbers**, throwing an exception on any other value. You can't perform string concatenation with `+`; use the [`..` operator instead](#string-concatenation-).
 
 The only places where type conversion occurs in Mewlix are as follows:
 - Condition expressions, where values can be truthy or falsey. See [this section](#truthy-values) for more information.
 - String interpolation with [yarn-strings](https://github.com/KBMackenzie/mewlix/wiki/Expressions#yarn-strings).
-- The `..` operator. See [this section](#string-concatenation) for more information.
-- The `!` operator, which always converts its operand to a boolean value before negating it.
+- The `..` operator. See [this section](#string-concatenation-) for more information.
+- The `not` operator, which always converts its operand to a boolean value before negating it.
 - The `meow` and `listen` expressions, which must always convert values to strings before displaying them.
+- The `throw` expression, which converts its operand to a string to include it in the error message.
+- [Property lookup](https://github.com/KBMackenzie/mewlix/wiki/Expressions#property-lookup), as boxes can only have string keys.
 
 ## Truthy Values
 In Mewlix, a *truthy* value is any value that's considered 'true' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `true`. 

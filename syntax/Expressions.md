@@ -18,6 +18,24 @@ It can span multiple lines.
 <(^.x.^ )~
 ```
 
+## Property Lookup
+To look up a key in a box, use the dot (`.`) expression:
+```mewlix
+mew cat = =^-x-^= [
+  name: "charlie",
+  coat: "tabby",
+]
+
+meow cat.name
+-- prints: charlie
+```
+Alternatively, you can use square brackets (`[]`) for property lookup:
+```mewlix
+meow cat["coat"]
+-- prints: tabby
+```
+Any expression can go between the square brackets. If the expression results in a value of any type other than a string, the value is **converted to a string**.
+
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
 ```mewlix
@@ -68,60 +86,6 @@ meow :3"Cats have [10 - 1] lives!"
 -- prints: "Cats have 9 lives!"
 ```
 The expressions between square brackets are evaluated at runtime, and their results become part of the string.
-
-## Is Expression
-The `is` expression tells you whether the left operand is a clowder instance of the right operand:
-```mewlix
-meow ":3" is Cat
--- prints: false
-```
-It returns a boolean value. It's Mewlix's equivalent of the `instanceof` operator in JavaScript.
-
-## Length Expression (`...?`)
-The postfix operator `...?` is used to ask the 'length' of a value. It's useful for shelves, boxes and strings:
-```mewlix
-meow "meow meow!"...?
--- prints: 9
-```
-It has an unique behavior depending on the type, as detailed in the table below:
-
-| Type   | Behavior of `...?`                             |
-|--------|------------------------------------------------|
-| shelf  | Counts the number of items in the shelf. O(n). |
-| string | Gets the length of a string. O(1).             |
-| box    | Counts the number of keys in the box. O(n).    |
-| ...    | Throws an error for any other value.           |
-
-## Paw Expression
-The `paw at` expression allows you to inspect the **type** of a value at runtime:
-```mewlix
-meow paw at ":3"
--- prints: string
-```
-It returns a string representation of the type, as you can see.
-
-The string returned for each type can be found in the table below:
-| Type     | String           |
-|----------|------------------|
-| number   | `"number"`       |
-| string   | `"string"`       |
-| boolean  | `"boolean"`      |
-| shelf    | `"shelf"`        |
-| box      | `"box"`          |
-| function | `"function"`     |
-| nothing  | `"nothing"`      |
-| ...      | `"unrecognized"` |
-
-## Claw Expression
-The `claw at` expression retrieves the key-value pairs of a box and returns them as a shelf of tuple-like boxes:
-```mewlix
-mew pairs = claw at =^-x-^= [ banana: "yellow", apple: "red" ]
-meow pairs
--- prints: [ =^-x-^= [ key: "banana", value: "yellow" ], =^-x-^= [ key: "apple", value: "red" ] ]
-```
-The operation is O(n), and can be a little costly for big objects due to how many boxes are created.
-
-When `claw at` is used with any value that isn't a box, it throws an error.
 
 ## Meow Expression
 The `meow` expression is used to display text on the screen:
