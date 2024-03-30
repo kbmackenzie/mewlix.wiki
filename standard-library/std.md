@@ -515,6 +515,24 @@ A set of functions for reading and interacting with files.
 
 Reads text from a given file in the server or an external source.
 
+## std.to_json
+**type:** `(any) -> string`
+
+Serializes a Mewlix value to JSON.
+
+A few details to note:
+1. Shelves are serialized as JSON arrays.
+2. Boxes are serialized as JSON objects.
+
+## std.from_json
+**type:** `(string) -> any`
+
+Parses a JSON string to a valid Mewlix value.
+
+A few details to note:
+1. JSON arrays become shelves.
+2. JSON objects become boxes.
+
 ----
 
 # Debugging
