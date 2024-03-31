@@ -455,6 +455,64 @@ If the second argument is omitted, base [e](#stde) is used.
 
 **Note:** Not to be confused with [std.log](#stdlog)!
 
+## std.sin
+**type:** `(number) -> number`
+
+Returns the sine of an angle. It expects the following arguments:
+1. An angle, in radians.
+
+## std.cos
+**type:** `(number) -> number`
+
+Returns the cosine of an angle. It expects the following arguments:
+1. An angle, in radians.
+
+## std.tan
+**type:** `(number) -> number`
+
+Returns the tangent of an angle. It expects the following arguments:
+1. An angle, in radians.
+
+## std.asin
+**type:** `(number) -> number`
+
+Returns the arcsine (in radians) of a number.
+
+## std.acos
+**type:** `(number) -> number`
+
+Returns the arccosine (in radians) of a number.
+
+## std.atan
+**type:** `(number) -> number`
+
+Returns the arctangent (in radians) of a number.
+
+## std.atan2
+**type:** `(number, number) -> number`
+
+The [2-argument arctangent function](https://en.wikipedia.org/wiki/Atan2).
+
+It expects the following arguments:
+1. A `y` coordinate.
+2. A `x` coordinate.
+
+## std.truncate
+**type:** `(number, number?) -> number`
+
+Truncates a floating point number, returning its integer part.
+
+It expects the following arguments:
+1. A number.
+2. An optional numeric argument specifying the number of decimal places to preserve.
+
+The second argument, if present, should be greater or equal to 0. It defaults to 0.
+
+```mewlix
+std.truncate(3.14159)       -- 3
+std.truncate(3.14159, 2)    -- 3.14
+```
+
 ## std.random
 **type:** `() -> number`
 
