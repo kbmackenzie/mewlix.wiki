@@ -582,12 +582,14 @@ The returned box will always have the following fields:
 - **minutes**: The minutes elapsed in the current hour, as a number. At 6:30 PM, this field's value would be 30, for example.
 - **seconds**: The seconds elapsed in the current minute, as a number. At 6:30:12 PM, this field's value would be 12, for example.
 
+This function's implementation uses JavaScript's [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) constructor.
+
 ## std.time
 **type:** `() -> number`
 
 Returns the time elapsed since the [epoch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#the_epoch_timestamps_and_invalid_date), in milliseconds.
 
-All it does is call JavaScript's [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) function.
+All it does is call JavaScript's [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) static method.
 
 ## std.read_file
 **type:** `(string) -> string`
