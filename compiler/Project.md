@@ -29,7 +29,9 @@ flags: []
 You can freely tweak all of the fields in your project file to your taste. An explanation of what every field does (and what their default values are + whether or not they're optional) can be found below.
 
 ### Name
-The name of your project. This field is optional. The name is used in log messages and in the auto-generated `README.md` file in your project's `output` folder.
+The name of your project. The name is used in log messages and in the auto-generated `README.md` file in your project's `output` folder.
+
+Additionally, when using the **console** and **graphic** project templates, the page title is set to the project name. 
 
 ### Description
 A description for your project. This field is entirely optional; the description will only ever be used inside of the auto-generated `README.md` file in your project's `output` folder.
