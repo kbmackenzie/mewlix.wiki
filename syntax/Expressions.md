@@ -36,6 +36,15 @@ meow cat["coat"]
 ```
 Any expression can go between the square brackets. If the expression results in a value of any type other than a string, the value is **converted to a string**.
 
+When a key isn't found in a box, `nothing` is returned:
+```mewlix
+mew empty = =^-x-^= []
+
+meow empty.something
+-- prints: nothing
+```
+To check for the existence of a key in a box, use the [`in` operator](https://github.com/KBMackenzie/mewlix/wiki/Operators#in).
+
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
 ```mewlix
