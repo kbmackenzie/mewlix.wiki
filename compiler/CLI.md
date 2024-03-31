@@ -9,12 +9,12 @@ Mewlix's compiler comes with a helpful command-line interface, with the followin
 
 Read the [documentation page for project files](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
 
-## Text Encoding
+# Text Encoding
 A Mewlix source file should be an **UTF-8** text file and should have the `.mews` extension.
 
 The compiler will reject any files that aren't encoded in UTF-8.
 
-## Getting Help
+# Getting Help
 The Mewlix compiler includes a detailed `--help` message explaining its commands:
 ```
 mewlix - a compiler for a cat-oriented programming language
@@ -34,7 +34,7 @@ Available commands:
 
 ... And a detailed `--help` message for every command available, too:
 
-### `new --help`
+## `new --help`
 ```
 Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-l|--library)]
 
@@ -47,7 +47,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-### `build --help`
+## `build --help`
 ```
 Usage: mewlix build [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                     [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -70,7 +70,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-### `run --help`
+## `run --help`
 ```
 Usage: mewlix run [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                   [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -94,7 +94,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-### `package --help`
+## `package --help`
 ```
 Usage: mewlix package [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                       [(-c|--console) | (-g|--graphic) | (-l|--library)] 
@@ -117,7 +117,7 @@ Available options:
   -h,--help                Show this help text
 ```
 
-### `clean --help`
+## `clean --help`
 ```
 Usage: mewlix clean [-s|--standalone]
 
@@ -128,17 +128,15 @@ Available options:
   -h,--help                Show this help text
 ```
 
-## Compilation Options
+# Compiler Options
 Mewlix's compiler accepts a number of options for the `build`, `run` and `package` commands:
 
-### `-q` / `--quiet`
+## `-q` / `--quiet`
 Silence log messages. The compiler won't log anything to `stdout` when you use this flag.
 
 **Note:** Any error messages will still be logged to `stderr`!
 
-----
-
-### `--no-std`
+## `--no-std`
 Tells the compiler not to implicitly import the `std` module when compiling yarn balls.
 
 You can do this if you wish to manually import the `std` module with an alias to avoid possible name conflicts, as such:
@@ -146,14 +144,10 @@ You can do this if you wish to manually import the `std` module with an alias to
 takes std as _std
 ```
 
-----
-
-### `--no-readme`
+## `--no-readme`
 Tells the compiler not to generate a `README.md` file when building a project.
 
-----
-
-### `-s` / `--standalone`
+## `-s` / `--standalone`
 Ignore the existence of a project file in the current directory and use project defaults instead.
 
 This option is useful if you wish to build a single `.mews` file once, without creating a whole new project:
