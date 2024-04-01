@@ -1,7 +1,7 @@
 # The Mewlix Namespace
 All of Mewlix's runtime dependencies—its base library, state, and *all* yarn balls—live in a single object inside of JavaScript's global object: **the Mewlix namespace**.
 
-The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/KBMackenzie/mewlix/wiki/Console) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/Graphic) templates, of course.
+The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/KBMackenzie/mewlix/wiki/console-template) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/graphic-template) templates, of course.
 
 > "Why a globally available object?"
 

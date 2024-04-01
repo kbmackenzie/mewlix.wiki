@@ -47,8 +47,8 @@ There are **three** available project modes:
 | library | No template will be used for your project.                   |
 
 To learn more, read the documentation page for each project mode:
-- [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
-- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
+- [Console template](https://github.com/KBMackenzie/mewlix/wiki/console-template)
+- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/graphic-template)
 - [Library mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
 
 ## Entrypoint

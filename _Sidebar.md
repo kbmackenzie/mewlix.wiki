@@ -28,11 +28,11 @@
 # Standard Library
 [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
 
-[Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
+[Console template](https://github.com/KBMackenzie/mewlix/wiki/console-template)
 
-[Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
+[Graphic template](https://github.com/KBMackenzie/mewlix/wiki/graphic-template)
 
-[Curried variants](https://github.com/KBMackenzie/mewlix/wiki/Curried)
+[Curried variants](https://github.com/KBMackenzie/mewlix/wiki/curried-variants)
 
 # Extending the Language
 [Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports)
