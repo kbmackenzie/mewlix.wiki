@@ -29,11 +29,14 @@ All about the compiler's command-line interface and the `mewlix.yaml` configurat
 ## Standard Library
 The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`:
 
+All standard yarn balls have [curried](https://en.wikipedia.org/wiki/Currying) variants, as explained [here](https://github.com/KBMackenzie/mewlix/wiki/Curried).
+
 The documentation pages below use [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity.
 
 1. [The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
 2. [Console template](https://github.com/KBMackenzie/mewlix/wiki/Console)
 3. [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
+4. [Curried variants](https://github.com/KBMackenzie/mewlix/wiki/Curried)
 
 ## Extending the Language
 1. [Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports)

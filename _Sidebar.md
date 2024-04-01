@@ -32,6 +32,8 @@
 
 [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/Graphic)
 
+[Curried variants](https://github.com/KBMackenzie/mewlix/wiki/Curried)
+
 # Extending the Language
 [Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports)
 
