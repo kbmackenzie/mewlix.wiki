@@ -65,5 +65,3 @@ If you **really** want to, however, the [std.poke](https://github.com/KBMackenzi
 
 ### Higher Order Functions: `map()`, `filter()`, `fold()`
 The base library includes a few higher order functions for working with shelves in a simple and concise way; namely [map](https://github.com/KBMackenzie/mewlix/wiki/std#stdmap), [filter](https://github.com/KBMackenzie/mewlix/wiki/std#stdfilter) and [fold](https://github.com/KBMackenzie/mewlix/wiki/std#stdfold).
-
-~~Mewlix was written by a functional programming addict. This was inevitable.~~
