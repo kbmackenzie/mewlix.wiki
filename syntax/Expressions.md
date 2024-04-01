@@ -96,7 +96,7 @@ meow :3"Cats have [10 - 1] lives!"
 ```
 The expressions between square brackets are evaluated at runtime, and their results become part of the string.
 
-## Meow Expression
+## `meow`
 The `meow` expression is used to display text on the screen:
 ```mewlix
 meow "Hello world!"
@@ -114,7 +114,7 @@ This is how it works across for each project mode:
 | graphic  | The `meow` expression writes text to the canvas.        |
 | liibrary | No implementation. An exception will be thrown.         |
 
-## Listen Expression
+## `listen`
 The `listen` expression is used to read input from the user:
 ```mewlix
 mew input = listen "Enter a number:"
@@ -132,7 +132,7 @@ This is how it works across for each project mode:
 | graphic  | No implementation. An exception will be thrown.                    |
 | liibrary | No implementation. An exception will be thrown.                    |
 
-## Throw Expression
+## `throw`
 The `throw` expression is used to throw an error anywhere in your program:
 ```mewlix
 throw "My error!"
