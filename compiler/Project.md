@@ -82,6 +82,8 @@ Additional flags you can pass to the Mewlix compiler. This list can contain the 
 | `no-std`    | Tell the compiler not to implicitly import `std` in yarn balls.        |
 | `no-readme` | Tell the compiler not to generate a `README.md` file.                  |
 
+To learn more about each flag, read the [command-line interface documentation](https://github.com/KBMackenzie/mewlix/wiki/CLI#compiler-options).
+
 # Building a Project
 You can build your project with the `mewlix build` command:
 ```bash
