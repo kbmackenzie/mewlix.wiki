@@ -26,6 +26,10 @@ The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 ca
 # The `std.graphic` Yarn Ball
 The `std.graphic` yarn ball is an extension of the standard library that's included when you build your project with the `graphic` project mode. When imported without an alias, its default name is `graphic`.
 
+A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std.graphic` yarn ball is available, as explained [here](https://github.com/KBMackenzie/mewlix/wiki/Curried#stdgraphic).
+
+The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
+
 The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
 ## Table of Contents

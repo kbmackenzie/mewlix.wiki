@@ -2,7 +2,9 @@
 
 Mewlix's standard library's core is the `std` yarn ball. It contains functions for string and shelf manipulation, type conversion and basic mathematical operations.
 
-All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the `--no-std` compiler flag. To learn more about compiler flags, read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
+A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std` yarn ball is available, as explained [here](https://github.com/KBMackenzie/mewlix/wiki/Curried#std).
+
+All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the [`--no-std` compiler flag](https://github.com/KBMackenzie/mewlix/wiki/CLI) or add `no-std` in the [*'flags'* field of your project file](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file).
 
 The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
