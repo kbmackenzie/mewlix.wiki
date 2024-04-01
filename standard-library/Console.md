@@ -72,10 +72,12 @@ This function expects a shelf of strings as argument. Each string should be a fi
 ```
 
 ## console.write_file
-**type:** `(string, string?) -> nothing`
+**type:** `(string?, string) -> nothing`
 
 Creates a text file from a string, and adds a download button for it in the console.
 
 This function expects the following arguments:
-1. The contents for the text file, as a string.
-2. An optional string argument defining the file name. When absent, a default filename is used, which follows the pattern: `mewlix-<year>-<month>-<day>.txt`.
+1. The filename.
+2. The contents for the file.
+
+The first argument is optional; you can pass `nothing` to let the virtual console auto-generate a name.
