@@ -35,7 +35,7 @@ And operator precedence is as follows:
 > todo: add precedence table
 
 ## Function Composition (`:>`)
-The left-associative function composition operator (`:>`) creates a new function by composing two functions.
+The left-to-right function composition operator (`:>`) creates a new function by composing two functions.
 
 The expression `f :> g` is equivalent to `=^oxo^= (x) => g(f(x))`.
 
