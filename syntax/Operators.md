@@ -16,7 +16,7 @@ All of Mewlix's operators are explained in this simple table:
 | not          | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
 | \*           | infix   | Multiplication operator.                                                       |
 | /            | infix   | Division operator.                                                             |
-| %            | infix   | Modulo operator.                                                               |
+| %            | infix   | Modulo operator. See [this section](#modulo-).                                 |
 | +            | infix   | Addition operator.                                                             |
 | -            | infix   | Subtraction operator.                                                          |
 | <=, >=, <, > | infix   | Comparison operators. See [this section](#comparison) to learn more.           |
@@ -109,6 +109,11 @@ meow (bird is Cat)
 -- prints: false
 ```
 It always returns a boolean value.
+
+## Modulo (`%`)
+The modulo (`%`) operator performs, as you might imagine, a [modulo](https://en.wikipedia.org/wiki/Modulo) operation.
+
+It's slightly different from the module operator found in languages like C and JavaScript: While C's modulo operator's result always has the same sign as the *dividend*, an accurate modulo operation's result always has the same sign as the divisor. You can read more about the topic [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder#description)!
 
 ## Ternary Operator
 The conditional operator, also known as the *ternary operator*, is better understood by example:
