@@ -116,6 +116,23 @@ std.poke(["c", "a", "t"], -1) -- "c"
 std.poke("cat", -1)           -- "t"
 ```
 
+## std.char
+**type:** `(number) -> string`
+
+Converts a numeric value to an [ASCII character](https://en.wikipedia.org/wiki/ASCII).
+
+It expects the following arguments:
+1. A numeric value between 0 and 127, corresponding to a valid ASCII code.
+
+It returns a single-character string—the way to represent a character in Mewlix.
+
+## std.bap
+**type:** `(string) -> number`
+
+Converts the first character in a string to its numeric [ASCII code](https://en.wikipedia.org/wiki/ASCII).
+
+If the first character isn't an ASCII character, an exception is thrown.
+
 ## std.nuzzle
 
 **type:** `(any) -> boolean`
