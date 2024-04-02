@@ -17,10 +17,14 @@ A function is declared with the `=^.x.^=` statement:
   bring a + b
 meowmeow
 ```
-A function always returns a value in Mewlix. If no value is explicitly returned, the function returns `nothing`.
+To return a value from a function, use the `bring` statement. When no expression is passed to `bring`, it returns `nothing`. You can use `bring` this way to return early from a procedure.
 
-### Bring
-The `bring` statement is used to return values from functions. If no value is passed to `bring` , it returns `nothing`.
+When a function doesn't explicitly return a value, `nothing` is returned instead.
+
+A function binding is constant; you cannot re-assign it:
+```mewlix
+sum = nothing   -- Runtime error!
+```
 
 ## Clowders
 A clowder—the cat-oriented equivalent of a class—can be created with the `clowder` statement:
@@ -35,6 +39,11 @@ clowder Animal
   meowmeow
 meowmeow
 ```
+A clowder binding is constant; you cannot re-assign it:
+```mewlix
+Animal = nothing    -- Runtime error!
+```
+
 To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders).
 
 ## Control Flow
