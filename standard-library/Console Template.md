@@ -22,9 +22,9 @@ The `std.console` yarn ball is an extension of the standard library that's inclu
 
 It includes a number of functions for writing to the console and otherwise manipulating the console window.
 
-A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std.console` yarn ball is available, as explained [here](https://github.com/KBMackenzie/mewlix/wiki/curried-variants#stdconsole).
+A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std.console` yarn ball is available, as explained [here](https://github.com/kbmackenzie/mewlix/wiki/curried-variants#stdconsole).
 
-The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
+The documentation below uses [type descriptions](https://github.com/kbmackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
 ## console.clear
 **type:** `() -> nothing`

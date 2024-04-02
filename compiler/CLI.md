@@ -7,7 +7,7 @@ Mewlix's compiler comes with a helpful command-line interface, with the followin
 | `package` | Package a Mewlix project's build output into a `.zip` file. |
 | `clean`   | Clean the project directory.                                |
 
-Read the [documentation page for project files](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
+Read the [documentation page for project files](https://github.com/kbmackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
 
 # Text Encoding
 A Mewlix source file should be an **UTF-8** text file and should have the `.mews` extension.

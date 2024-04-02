@@ -12,7 +12,7 @@
 
 **Q:** *"I'm having issues running my Mewlix project locally using the `file:///` scheme!"*
 
-**A:** [This is for security reasons](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors/CORSRequestNotHttp#loading_a_local_file). Most modern browsers heavily limit what you can do using the `file:///` scheme. If you want to run a project locally, use the `mewlix run` command; this will run your project in a simple HTTP server. You can read the [documentation for Mewlix's command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI) to learn more.
+**A:** [This is for security reasons](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors/CORSRequestNotHttp#loading_a_local_file). Most modern browsers heavily limit what you can do using the `file:///` scheme. If you want to run a project locally, use the `mewlix run` command; this will run your project in a simple HTTP server. You can read the [documentation for Mewlix's command-line interface](https://github.com/kbmackenzie/mewlix/wiki/CLI) to learn more.
 
 ----
 

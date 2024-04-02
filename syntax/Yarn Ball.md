@@ -1,6 +1,6 @@
 In Mewlix, a module is called a **yarn ball**. 
 
-![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-yarnball.webp)
+![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/kbmackenzie/mewlix/wiki/imgs/cat-yarnball.webp)
 
 Yarn balls have **string keys**, which you can use to identify them. To set the **string key** for a given yarn ball, include the `yarn ball` declaration at the top of your file:
 ```mewlix
@@ -52,9 +52,9 @@ You're still free to export setters for fields in a yarn ball. Those will work f
 A yarn ball always exports all of its top-level bindings. No explicit 'export'-like statement is required.
 
 ## Implicit Imports
-The compiler implicit imports the `std` yarn ball on every module when it compiles them. There's a reason why: the `std` yarn ball contains functions that cover for Mewlix's limitations, such as string manipulation. [Read the documentation for the `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std) for more information.
+The compiler implicit imports the `std` yarn ball on every module when it compiles them. There's a reason why: the `std` yarn ball contains functions that cover for Mewlix's limitations, such as string manipulation. [Read the documentation for the `std` yarn ball](https://github.com/kbmackenzie/mewlix/wiki/std) for more information.
 
-To keep this from happening, you can pass in the `--no-std` flag to the compiler. You can read the [documentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI) to learn more.
+To keep this from happening, you can pass in the `--no-std` flag to the compiler. You can read the [documentation page for the command-line interface](https://github.com/kbmackenzie/mewlix/wiki/CLI) to learn more.
 
 ## Circular Imports
 Mewlix does not allow circular imports. Two yarn balls cannot recursively import each other: This will lead to a stack overflow error.
@@ -73,7 +73,7 @@ takes foo
 ```
 Trying to import either of these yarn balls will lead to a stack overflow, as they recursively import each other, without end.
 
-![Looping animation of a cartoon cat falling through a portal.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-portal.webp)
+![Looping animation of a cartoon cat falling through a portal.](https://github.com/kbmackenzie/mewlix/wiki/imgs/cat-portal.webp)
 
 A workaround for this issue is to use **nested imports**:
 ```mewlix

@@ -1,6 +1,6 @@
 A Mewlix project is a collection of yarn balls, resource files and compiler flags + options, all of should be in a `mewlix.yaml` project file in the root of the project's directory.
 
-![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/KBMackenzie/mewlix/wiki/imgs/cat-shelf.webp)
+![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/kbmackenzie/mewlix/wiki/imgs/cat-shelf.webp)
 
 # Project File
 A `mewlix.yaml` project file is, as the extension implies, a [YAML](https://yaml.org/) file. It's meant to hold core information about your project, such as where to look for source files, what project template to use when building, and so on.
@@ -9,7 +9,7 @@ You can **create a new project** in your current directory with the `mewlix new`
 ```bash
 mewlix new example-project
 ```
-To know more, read the [documentation page for the command-line interface](https://github.com/KBMackenzie/mewlix/wiki/CLI).
+To know more, read the [documentation page for the command-line interface](https://github.com/kbmackenzie/mewlix/wiki/CLI).
 
 When you create a new project with `mewlix new`, a `mewlix.yaml` project file is added to your current directory, with the 'name' field already set to the chosen name.
 
@@ -47,9 +47,9 @@ There are **three** available project modes:
 | library | No template will be used for your project.                   |
 
 To learn more, read the documentation page for each project mode:
-- [Console template](https://github.com/KBMackenzie/mewlix/wiki/console-template)
-- [Graphic template](https://github.com/KBMackenzie/mewlix/wiki/graphic-template)
-- [Library mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
+- [Console template](https://github.com/kbmackenzie/mewlix/wiki/console-template)
+- [Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
+- [Library mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode)
 
 ## Entrypoint
 The string key for your project's main yarn ball: the yarn ball that will be evaluated first at runtime. This field is optional, and its default key is `main`.
@@ -72,7 +72,7 @@ A list of paths for your project's 'assets': any file or directory you wish to i
 ## Special Imports
 The `specialImports` field is a little unique: It can be used to safely import JavaScript objects and modules into Mewlix. It can be used to extend the language's capabilities and interact with JavaScript libraries.
 
-Read the [documentation page on special imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports) to learn more!
+Read the [documentation page on special imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports) to learn more!
 
 ## Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
@@ -82,7 +82,7 @@ Additional flags you can pass to the Mewlix compiler. This list can contain the 
 | `no-std`    | Tell the compiler not to implicitly import `std` in yarn balls.        |
 | `no-readme` | Tell the compiler not to generate a `README.md` file.                  |
 
-To learn more about each flag, read the [command-line interface documentation](https://github.com/KBMackenzie/mewlix/wiki/CLI#compiler-options).
+To learn more about each flag, read the [command-line interface documentation](https://github.com/kbmackenzie/mewlix/wiki/CLI#compiler-options).
 
 # Building a Project
 You can build your project with the `mewlix build` command:
@@ -102,7 +102,7 @@ You can hit `Ctrl + C` on your terminal to stop the server when you're done.
 
 > "Why do I need a local HTTP server? Can't I just run the project using the `file:///` scheme?"
 
-No, you cannot. I explain why in the [FAQ](https://github.com/KBMackenzie/mewlix/wiki/FAQ). To simplify: Modern browsers heavily limit what code can be run when a page is using the `file:///` scheme.
+No, you cannot. I explain why in the [FAQ](https://github.com/kbmackenzie/mewlix/wiki/FAQ). To simplify: Modern browsers heavily limit what code can be run when a page is using the `file:///` scheme.
 
 # Packaging a Project
 You can **package** your project into a neat `.zip` archive with the `mewlix package` command:

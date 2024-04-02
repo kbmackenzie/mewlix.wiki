@@ -1,7 +1,7 @@
 # The Mewlix Namespace
 All of Mewlix's runtime dependencies—its base library, state, and *all* yarn balls—live in a single object inside of JavaScript's global object: **the Mewlix namespace**.
 
-The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/KBMackenzie/mewlix/wiki/console-template) and [graphic](https://github.com/KBMackenzie/mewlix/wiki/graphic-template) templates, of course.
+The Mewlix namespace is the beating heart of the language. **All** of Mewlix lives inside it, and Mewlix avoids making changes to anything outside of it—except the DOM in the [console](https://github.com/kbmackenzie/mewlix/wiki/console-template) and [graphic](https://github.com/kbmackenzie/mewlix/wiki/graphic-template) templates, of course.
 
 > "Why a globally available object?"
 
@@ -12,7 +12,7 @@ If you wish to tamper with the Mewlix namespace—injecting new yarn balls, dest
 ## Library Mode
 The `library` project mode is designed to make it easy to use custom HTML/CSS/JavaScript with Mewlix, *and* for easily modifying the Mewlix namespace after it's loaded but before any yarn balls are run.
 
-You should read the documentation page on the [library template](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode) before continuing if you haven't already!
+You should read the documentation page on the [library template](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode) before continuing if you haven't already!
 
 ## The Mewlix API
 

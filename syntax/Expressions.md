@@ -1,6 +1,6 @@
 Mewlix has a lot of expressions, most of which are composed of other expressions. This document explains the most important ones in depth.
 
-Reading the [operator table](https://github.com/KBMackenzie/mewlix/wiki/Operators) is highly recommended before reading this document!
+Reading the [operator table](https://github.com/kbmackenzie/mewlix/wiki/Operators) is highly recommended before reading this document!
 
 ## Comments
 Mewlix's line comments start with two dashes (`--`) and span the rest of the line:
@@ -43,7 +43,7 @@ mew empty = =^-x-^= []
 meow empty.something
 -- prints: nothing
 ```
-To check for the existence of a key in a box, use the [`in` operator](https://github.com/KBMackenzie/mewlix/wiki/Operators#in).
+To check for the existence of a key in a box, use the [`in` operator](https://github.com/kbmackenzie/mewlix/wiki/Operators#in).
 
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
@@ -54,7 +54,7 @@ The values are added **in order** to the shelf, from left to right.
 
 Remember that shelves are a **LIFO** *(last in, first out)* data structure. In the example above, the value `3` is the last one added; thus, `peek shelf` would give us the value `3`.
 
-To learn more, read the [documentation page on shelves](https://github.com/KBMackenzie/mewlix/wiki/Shelf)!
+To learn more, read the [documentation page on shelves](https://github.com/kbmackenzie/mewlix/wiki/Shelf)!
 
 ## Box Expressions (`=^-x-^=`)
 A box expression can be used to create a new box and initialize it with values:
@@ -65,14 +65,14 @@ mew cat = =^-x-^= [
   hobbies: ["eating", "sleeping"]
 ]
 ```
-A box is a collection of key-value pairs. Boxes are **reference types**. Mewlix also supports class-like boxes, called **clowders**. To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)!
+A box is a collection of key-value pairs. Boxes are **reference types**. Mewlix also supports class-like boxes, called **clowders**. To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders)!
 
 ## Function Expressions (`=^oxo^=`)
 An anonymous function can be created with the `=^oxo^=` expression:
 ```
 mew sum = =^oxo^= (a, b) => a + b
 ```
-**Note:** The `=^oxo^=` expression is very useful for [kitty trains](https://github.com/KBMackenzie/mewlix/wiki/Kitty-Train)!
+**Note:** The `=^oxo^=` expression is very useful for [kitty trains](https://github.com/kbmackenzie/mewlix/wiki/Kitty-Train)!
 
 ## Clowder Instantiation
 You can create instances of a clowder with the `new` expression:
@@ -86,7 +86,7 @@ You can pass arguments to a `new` expression when instantiating a clowder:
 mew garden = new Garden("cattails", "petunias", "buttercups")
 ```
 
-To learn more, read the [documentation page on clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
+To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders)
 
 ## Yarn Strings
 A yarn string is a special string literal that can contain expressions within it. Expressions should be between square brackets:
@@ -142,4 +142,4 @@ The `throw` expression always returns `nothing`.
 
 When you throw an error with the `throw` expression, the name of the `.mews` file and line number are remembered by the compiler and included in the error message for convenience.
 
-A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](https://github.com/KBMackenzie/mewlix/wiki/Statements#error-handling)!
+A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](https://github.com/kbmackenzie/mewlix/wiki/Statements#error-handling)!

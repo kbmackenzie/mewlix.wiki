@@ -1,6 +1,6 @@
 Mewlix's compiler provides a way to easily inject JavaScript expressions into Mewlix through *'special imports'*. This feature is primarily intended for easily importing JavaScript modules and objects into Mewlix in a simple, template-agnostic manner.
 
-This is the simplest way to extend the language's capabilities. For more complex extensions—such as using custom HTML/CSS and heavily mutating the Mewlix namespace—see the [library project mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode).
+This is the simplest way to extend the language's capabilities. For more complex extensions—such as using custom HTML/CSS and heavily mutating the Mewlix namespace—see the [library project mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode).
 
 ## Table of Contents
 1. [Special Imports](#special-imports)

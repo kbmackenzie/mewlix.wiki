@@ -2,7 +2,7 @@ Type descriptions are used throughout the standard library documentation for cla
 
 They're extremely simple:
 
-1. [Type names](https://github.com/KBMackenzie/mewlix/wiki/Types) are used for all basic types.
+1. [Type names](https://github.com/kbmackenzie/mewlix/wiki/Types) are used for all basic types.
 
 2. When a specific clowder is expected, the clowder's name is used.
 

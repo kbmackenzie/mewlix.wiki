@@ -1,43 +1,43 @@
 # Overview
-[Home](https://github.com/KBMackenzie/mewlix/wiki/Home)
+[Home](https://github.com/kbmackenzie/mewlix/wiki/Home)
 
-[FAQ](https://github.com/KBMackenzie/mewlix/wiki/FAQ)
+[FAQ](https://github.com/kbmackenzie/mewlix/wiki/FAQ)
 
 # Syntax
-[Types](https://github.com/KBMackenzie/mewlix/wiki/Types)
+[Types](https://github.com/kbmackenzie/mewlix/wiki/Types)
 
-[Shelf](https://github.com/KBMackenzie/mewlix/wiki/Shelf)
+[Shelf](https://github.com/kbmackenzie/mewlix/wiki/Shelf)
 
-[Operators](https://github.com/KBMackenzie/mewlix/wiki/Operators)
+[Operators](https://github.com/kbmackenzie/mewlix/wiki/Operators)
 
-[Expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions)
+[Expressions](https://github.com/kbmackenzie/mewlix/wiki/Expressions)
 
-[Statements](https://github.com/KBMackenzie/mewlix/wiki/Statements)
+[Statements](https://github.com/kbmackenzie/mewlix/wiki/Statements)
 
-[Clowders](https://github.com/KBMackenzie/mewlix/wiki/Clowders)
+[Clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders)
 
-[Whitespace](https://github.com/KBMackenzie/mewlix/wiki/Whitespace)
+[Whitespace](https://github.com/kbmackenzie/mewlix/wiki/Whitespace)
 
-[Yarn Ball](https://github.com/KBMackenzie/mewlix/wiki/Yarn-Ball)
+[Yarn Ball](https://github.com/kbmackenzie/mewlix/wiki/Yarn-Ball)
 
 # Compilation
-[Command-Line Interface](https://github.com/KBMackenzie/mewlix/wiki/CLI)
+[Command-Line Interface](https://github.com/kbmackenzie/mewlix/wiki/CLI)
 
-[Projects](https://github.com/KBMackenzie/mewlix/wiki/Project)
+[Projects](https://github.com/kbmackenzie/mewlix/wiki/Project)
 
 # Standard Library
-[The `std` yarn ball](https://github.com/KBMackenzie/mewlix/wiki/std)
+[The `std` yarn ball](https://github.com/kbmackenzie/mewlix/wiki/std)
 
-[Console template](https://github.com/KBMackenzie/mewlix/wiki/console-template)
+[Console template](https://github.com/kbmackenzie/mewlix/wiki/console-template)
 
-[Graphic template](https://github.com/KBMackenzie/mewlix/wiki/graphic-template)
+[Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
 
-[Curried variants](https://github.com/KBMackenzie/mewlix/wiki/curried-variants)
+[Curried variants](https://github.com/kbmackenzie/mewlix/wiki/curried-variants)
 
 # Extending the Language
-[Special Imports](https://github.com/KBMackenzie/mewlix/wiki/Special-Imports)
+[Special Imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports)
 
-[Library Mode](https://github.com/KBMackenzie/mewlix/wiki/Library-Mode)
+[Library Mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode)
 
-[The Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API)
+[The Mewlix API](https://github.com/kbmackenzie/mewlix/wiki/API)
 

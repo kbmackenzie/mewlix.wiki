@@ -61,7 +61,7 @@ Whenever the `meow` expression is used, the text in the `<p>` tag will change:
 ## Injecting Yarn Ball
 As another simple example, let us define an empty page with an `<input type="checkbox">` element and a `<label>`.
 
-We can define a new yarn ball, `page.checkbox`, through the [Mewlix API](https://github.com/KBMackenzie/mewlix/wiki/API), and we can export functions for interacting with the checkbox:
+We can define a new yarn ball, `page.checkbox`, through the [Mewlix API](https://github.com/kbmackenzie/mewlix/wiki/API), and we can export functions for interacting with the checkbox:
 ```html
 <!DOCTYPE html>
 <html>

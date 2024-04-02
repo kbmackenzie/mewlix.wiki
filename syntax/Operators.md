@@ -52,7 +52,7 @@ That example is too simple, however. Function pipes really shine on longer chain
 
 It's simular to Haskell's [&](https://hackage.haskell.org/package/base-4.19.1.0/docs/Data-Function.html#v:-38-) function and F#'s [|>](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/symbol-and-operator-reference/#function-symbols-and-operators) operator.
 
-**Note:** Function pipes are more easily written with curried functions. To learn about currying in Mewlix, read the documentation page on [kitty trains](https://github.com/KBMackenzie/mewlix/wiki/Kitty-Train)!
+**Note:** Function pipes are more easily written with curried functions. To learn about currying in Mewlix, read the documentation page on [kitty trains](https://github.com/kbmackenzie/mewlix/wiki/Kitty-Train)!
 
 ## Comparison
 In Mewlix, the comparison operators `<`, `>`, `<=` and `>=` **only work** on **strings, numbers and booleans**. You cannot compare values of any other type with these operators.

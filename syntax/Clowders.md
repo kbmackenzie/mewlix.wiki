@@ -43,7 +43,7 @@ meow charlie.introduction()
 ```
 
 ## Instantiation
-You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](https://github.com/KBMackenzie/mewlix/wiki/Expressions).
+You can create a new instance of a clowder with the `new` expression, as previously stated. A deeper explanation of that expression can be found [in the documentation page for expressions](https://github.com/kbmackenzie/mewlix/wiki/Expressions).
 
 ## Method Ownership
 A clowder's instance methods are always bound to the clowder instance that owns them. This means a method *always knows* what its owner is, and the `home` keyword in a method will **never** change meaning.
