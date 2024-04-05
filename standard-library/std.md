@@ -128,7 +128,7 @@ If the numeric value is outside of the range `0 <= value <= 65535`, an exception
 
 Returns a numeric value representing the first UTF-16 code unit in the string.
 
-It calls JavaScript's [String.prototype.charCodeAt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charCodeAt) under the hood.
+It calls JavaScript's [String.prototype.charCodeAt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charCodeAt) method under the hood.
 
 ## std.nuzzle
 
