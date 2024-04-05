@@ -59,9 +59,14 @@ As getting the length of a shelf is an O(n) operation, you should not perform it
 If you wish to iterate over a shelf, use the `it's raining/catch` statement. To learn more, read the [documentation for loop statements](https://github.com/kbmackenzie/mewlix/wiki/Statements#loops).
 
 ### Indexing / Lookup
-As shelves are a stack-like, LIFO data structure, indexing into a shelf requires traversing it, which makes it an O(n) operation. For this reason, you should almost never index into a shelf.
+As shelves are a *last in, first out* data structure, performing an indexed lookup in a shelf requires traversing it in order: an **O(n)** operation.
 
-If you **really** want to, however, the [std.poke](https://github.com/kbmackenzie/mewlix/wiki/std#stdpoke) function from the base library will let you do it.
+The `std` yarn ball provides a few functions for indexing into shelves and inserting/removing items:
+1. [std.poke](https://github.com/KBMackenzie/mewlix/wiki/std#stdpoke)
+1. [std.insert](https://github.com/KBMackenzie/mewlix/wiki/std#stdinsert)
+1. [std.remove](https://github.com/KBMackenzie/mewlix/wiki/std#stdremove)
+
+**All** of these functions have an O(n) time complexity, however, and they should be used **very sparingly**! Too much shelf-poking will surely get you in trouble. Imagine if you broke a vase!
 
 ### Higher Order Functions: `map()`, `filter()`, `fold()`
 The base library includes a few higher order functions for working with shelves in a simple and concise way; namely [map](https://github.com/kbmackenzie/mewlix/wiki/std#stdmap), [filter](https://github.com/kbmackenzie/mewlix/wiki/std#stdfilter) and [fold](https://github.com/kbmackenzie/mewlix/wiki/std#stdfold).
