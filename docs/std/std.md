@@ -548,17 +548,24 @@ Thus, *'min'* and *'max'* are both inclusive.
 ## std.count
 **type:** `(number, number?) -> [number]`
 
-Generates a shelf holding a sequence of numbers. Akin to Python's `range()` function.
+Generates a shelf holding a sequence of numbers.
 
 It behaves differently based on its number of arguments:
 1. When given a single argument `a`, it generates a sequence of numbers starting at 0 until `a`.
 2. When given two arguments, `a` and `b`, it generates a sequence of numbers starting at `a` and ending in `b`.
 
+As shelves are a *last in, first out* data structure, `std.count` creates shelves in such a way where the **starting number** for the sequence is **always at the top of the shelf.**
+
 ```mewlix
-std.count(3)      -- [0, 1, 2, 3]
-std.count(1, 3)   -- [1, 2, 3]
-std.count(3, 1)   -- [3, 2, 1]
+std.count(3)      -- [3, 2, 1, 0]
+std.count(1, 3)   -- [3, 2, 1]
+std.count(3, 1)   -- [1, 2, 3]
 std.count(1, 1)   -- [1]
+```
+
+**Note:** This function expects its arguments to be **whole numbers**. Any floating point arguments are rounded down:
+```mewlix
+std.count(3.2) == std.count(3)
 ```
 
 ----
