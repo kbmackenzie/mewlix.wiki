@@ -53,10 +53,7 @@ When the `knock over` operator is used on an empty shelf, it returns an empty sh
 An explanation for additional operations one might want to perform on shelves, and their peculiarities:
 
 ### Length (`...?`):
-The length operator (`...?`) can be used to get the length of a shelf. The operation is O(n), as the entire shelf must be traversed. The result is not cached, so you should cache it yourself!
-
-As getting the length of a shelf is an O(n) operation, you should not perform it inside of a loop.
-If you wish to iterate over a shelf, use the `it's raining/catch` statement. To learn more, read the [documentation for loop statements](https://github.com/kbmackenzie/mewlix/wiki/Statements#loops).
+The length operator (`...?`) can be used to get the length of a shelf. It's an **O(1)** operation.
 
 ### Indexing / Lookup
 As shelves are a *last in, first out* data structure, performing an indexed lookup in a shelf requires traversing it in order: an **O(n)** operation.

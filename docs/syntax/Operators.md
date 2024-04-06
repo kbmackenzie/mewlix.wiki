@@ -5,7 +5,7 @@ All of Mewlix's operators are explained in this simple table:
 | paw at       | prefix  | Asks for the type of its operand. See [this section](#paw-at).                 |
 | is           | infix   | Asks if a box is an instance of a clowder. See [this section](#is).            |
 | claw at      | prefix  | Asks all key-value pairs in a box as a shelf. See [this section](#claw-at).    |
-| ...?         | postfix | Asks the length of a shelf, string or box. See [this section](#length-).       |
+| ...?         | postfix | Asks length of shelf or string. **O(1)**. See [this section](#length-).        |
 | peek         | prefix  | Looks at the item at the top of a shelf. **O(1)**.                             |
 | push         | infix   | Pushes an item to the top of a shelf. **O(1)**.                                |
 | pop          | prefix  | Removes an item from the top of a shelf. **O(1)**.                             |
@@ -73,7 +73,7 @@ false > true    -- false
 ```
 
 ## Length (`...?`)
-The postfix operator `...?` is used to ask the 'length' of a value. It always returns a number.
+The postfix operator `...?` returns the **length** of a shelf or a string. It has **O(1)** time complexity for both.
 
 ```mewlix
 mew shelf = ["banana", "guava", "apple"]
@@ -82,14 +82,7 @@ meow shelf...?
 -- prints: 3
 ```
 
-It has unique behavior depending on the **type** of its operand, as detailed in the table below:
-
-| Type   | Behavior of `...?`                             |
-|--------|------------------------------------------------|
-| shelf  | Counts the number of items in the shelf. O(n). |
-| string | Gets the length of a string. O(1).             |
-| box    | Counts the number of keys in the box. O(n).    |
-| ...    | Throws an error for any other value.           |
+If its operand isn't a shelf nor a string, an exception is thrown.
 
 ## `in`
 The `in` operator asks if its left operand is contained in its right operand. It always returns a boolean.
