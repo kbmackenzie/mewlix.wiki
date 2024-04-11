@@ -7,12 +7,12 @@ We can define a new clowder with the `clowder` statement:
 clowder Cat
   =^.x.^= wake(name)
     home.name = name
-  meowmeow
+  ~meow
 
   =^.x.^= introduction()
     bring "meow, i'm " .. home.name
-  meowmeow
-meowmeow
+  ~meow
+~meow
 ```
 
 The `wake()` method is our clowder's **constructor**. When you create a new instance of a clowder with a `new` expression, the constructor is called on that instance.
@@ -27,8 +27,8 @@ When defining a clowder, we can specify inheritance with the `is` keyword:
 clowder Charlie is Cat
   =^.x.^= wake()
     outside("charlie")
-  meowmeow
-meowmeow
+  ~meow
+~meow
 ```
 
 As you can see, you can call the parent clowder's constructor with `outside()`.
@@ -63,13 +63,13 @@ A clowder that inherits from another clowder can override its parent clowder's m
 clowder Bob is Cat
   =^.x.^= wake()
     outside("bob")
-  meowmeow
+  ~meow
 
   -- Override 'introduction' method from the Cat clowder.
   =^.x.^= introduction()
     bring "bob does not like introducing himself."
-  meowmeow
-meowmeow
+  ~meow
+~meow
 
 mew bob = new Bob()
 ```

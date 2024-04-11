@@ -9,28 +9,28 @@ As an example, this:
 =^.x.^= fib(n)
   peek if n == 0
     bring 0
-  meowmeow
+  ~meow
 
   peek if n == 1
     bring 1
-  meowmeow
+  ~meow
 
   bring fib(n - 1) + fib(n - 2)
-meowmeow
+~meow
 ```
 ... Will be parsed the same way as this:
 ```mewlix
 =^.x.^= fib(n)
 peek if n == 0
 bring 0
-meowmeow
+~meow
 
 peek if n == 1
 bring 1
-meowmeow
+~meow
 
 bring fib(n - 1) + fib(n - 2)
-meowmeow
+~meow
 ```
 
 **Line breaks** have meaning—each statement in the body of that example function is terminated by a line break.
@@ -43,11 +43,11 @@ Wherever line breaks are required, you can instead use a **semicolon** to achiev
 As an example, let's rewrite `fib` with a few semicolons:
 ```
 =^.x.^= fib(n)
-  peek if n == 0; bring 0; meowmeow
-  peek if n == 1; bring 1; meowmeow
+  peek if n == 0; bring 0; ~meow
+  peek if n == 1; bring 1; ~meow
 
   bring fib(n - 1) + fib(n - 2)
-meowmeow
+~meow
 ```
 A lot cleaner and more concise!
 

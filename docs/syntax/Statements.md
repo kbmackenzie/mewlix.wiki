@@ -15,7 +15,7 @@ A function is declared with the `=^.x.^=` statement:
 ```mewlix
 =^.x.^= sum(a, b)
   bring a + b
-meowmeow
+~meow
 ```
 To return a value from a function, use the `bring` statement. When no expression is passed to `bring`, it returns `nothing`. You can use `bring` this way to return early from a procedure.
 
@@ -32,12 +32,12 @@ A clowder—the cat-oriented equivalent of a class—can be created with the `cl
 clowder Animal
   =^.x.^= wake(name)
     home.name = name
-  meowmeow
+  ~meow
 
   =^.x.^= speak()
     throw "Not implemented!"
-  meowmeow
-meowmeow
+  ~meow
+~meow
 ```
 A clowder binding is constant; you cannot re-assign it:
 ```mewlix
@@ -53,7 +53,7 @@ peek if x < 10
   meow "x is less than 10"
 otherwise
   meow "x is greater or equal to 10"
-meowmeow
+~meow
 ```
 
 If you need more levels of nested conditionals, you can use `or if maybe`:
@@ -64,7 +64,7 @@ or if x == 10
   meow "x is 10"
 otherwise
   meow "x is greater than 10"
-meowmeow
+~meow
 ```
 
 ## Loops
@@ -72,7 +72,7 @@ A simple *'while'* loop can be written with the `stare while` statement:
 ```mewlix
 stare while x > 0
   x = x - 1
-meowmeow
+~meow
 ```
 This is all you need; any other kind of loop can be created from a *'while'* loop.
 
@@ -82,7 +82,7 @@ mew kitties = [1, 2, 3]
 
 it's raining kitties! catch a kitty!
   meow kitty
-meowmeow
+~meow
 
 -- in order:
 -- prints: 3
@@ -114,7 +114,7 @@ watch attentively
   dummy()
 pounce on error
   meow :3"dummy() failed with: [error]!"
-meowmeow
+~meow
 ```
 In the example above, the exception caught is bound to the identifier `error`.
 The choice of `error` for the identifier is arbitrary: Any valid identifier can be used.

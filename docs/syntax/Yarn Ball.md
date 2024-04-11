@@ -88,7 +88,7 @@ yarn ball bar
 =^.x.^= with_foo(key)
     takes foo
     bring foo[key]
-meowmeow
+~meow
 -------------
 ```
 This is safe to do, and because yarn balls are cached, it's also not going to have a noticeable effect on performance.
