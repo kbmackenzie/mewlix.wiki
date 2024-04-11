@@ -47,22 +47,22 @@ Animal = nothing    -- Runtime error!
 To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders).
 
 ## Control Flow
-A simple *'if/else'* conditional can be written with a `peek/otherwise` statement:
+A simple *'if/else'* conditional can be written with a `look if/else just` statement:
 ```mewlix
-peek if x < 10
+look if x < 10
   meow "x is less than 10"
-otherwise
+else just
   meow "x is greater or equal to 10"
 ~meow
 ```
 
 If you need more levels of nested conditionals, you can use `or if maybe`:
 ```mewlix
-peek if x < 10
+look if x < 10
   meow "x is less than 10"
 or if x == 10
   meow "x is 10"
-otherwise
+else just
   meow "x is greater than 10"
 ~meow
 ```
