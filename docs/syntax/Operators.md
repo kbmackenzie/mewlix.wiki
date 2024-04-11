@@ -1,34 +1,34 @@
 All of Mewlix's operators are explained in this simple table:
 
-| Operator     | Type    | Description                                                                    |
-|--------------|---------|--------------------------------------------------------------------------------|
-| paw at       | prefix  | Asks for the type of its operand. See [this section](#paw-at).                 |
-| is           | infix   | Asks if a box is an instance of a clowder. See [this section](#is).            |
-| claw at      | prefix  | Asks all key-value pairs in a box as a shelf. See [this section](#claw-at).    |
-| ...?         | postfix | Asks length of shelf or string. **O(1)**. See [this section](#length-).        |
-| peek         | prefix  | Looks at the item at the top of a shelf. **O(1)**.                             |
-| push         | infix   | Pushes an item to the top of a shelf. **O(1)**.                                |
-| pop          | prefix  | Removes an item from the top of a shelf. **O(1)**.                             |
-| ..           | infix   | Concatenate strings. Always converts its operands to strings. **O(n)**.        |
-| in           | infix   | Asks if a value is contained in another. See [this section](#in).              |
-| ^            | infix   | Power operator.                                                                |
-| -            | prefix  | Unary negation operator.                                                       |
-| not          | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
-| \*           | infix   | Multiplication operator.                                                       |
-| /            | infix   | Division operator.                                                             |
-| %            | infix   | Modulo operator. See [this section](#modulo-).                                 |
-| +            | infix   | Addition operator.                                                             |
-| -            | infix   | Subtraction operator.                                                          |
-| <=, >=, <, > | infix   | Comparison operators. See [this section](#comparison) to learn more.           |
-| ==           | infix   | Equality operator. Always performs strict comparisons.                         |
-| !=           | infix   | Inverse equality operator.                                                     |
-| and          | infix   | Boolean 'and' operator. Short-circuits.                                        |
-| or           | infix   | Boolean 'or' operator. Short-circuits.                                         |
-| nand         | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
-| nor          | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
-| if/else      | ternary | Ternary operator. See [this section](#ternary-operator).                       |
-| \|>          | infix   | Function pipe operator. See [this section](#function-pipes-).                  |
-| :>           | infix   | Function composition operator. See [this section](#function-composition-).     |
+| Operator          | Type    | Description                                                                    |
+|-------------------|---------|--------------------------------------------------------------------------------|
+| look closely at   | prefix  | Asks for the type of its operand. See [this section](#look-closely-at).        |
+| is                | infix   | Asks if a box is an instance of a clowder. See [this section](#is).            |
+| claw at           | prefix  | Asks all key-value pairs in a box as a shelf. See [this section](#claw-at).    |
+| ...?              | postfix | Asks length of shelf or string. **O(1)**. See [this section](#length-).        |
+| paw at            | prefix  | Looks at the item at the top of a shelf. **O(1)**.                             |
+| push              | infix   | Pushes an item to the top of a shelf. **O(1)**.                                |
+| knock over        | prefix  | Removes an item from the top of a shelf. **O(1)**.                             |
+| ..                | infix   | Concatenate strings. Always converts its operands to strings. **O(n)**.        |
+| in                | infix   | Asks if a value is contained in another. See [this section](#in).              |
+| ^                 | infix   | Power operator.                                                                |
+| -                 | prefix  | Unary negation operator.                                                       |
+| not               | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
+| \*                | infix   | Multiplication operator.                                                       |
+| /                 | infix   | Division operator.                                                             |
+| %                 | infix   | Modulo operator. See [this section](#modulo-).                                 |
+| +                 | infix   | Addition operator.                                                             |
+| -                 | infix   | Subtraction operator.                                                          |
+| <=, >=, <, >      | infix   | Comparison operators. See [this section](#comparison) to learn more.           |
+| ==                | infix   | Equality operator. Always performs strict comparisons.                         |
+| !=                | infix   | Inverse equality operator.                                                     |
+| and               | infix   | Boolean 'and' operator. Short-circuits.                                        |
+| or                | infix   | Boolean 'or' operator. Short-circuits.                                         |
+| nand              | infix   | Boolean 'nand' operator. Short-circuits. See [this section](#nand-and-nor).    |
+| nor               | infix   | Boolean 'nor' operator. Short-circuits. See [this section](#nand-and-nor).     |
+| if/else           | ternary | Ternary operator. See [this section](#ternary-operator).                       |
+| \|>               | infix   | Function pipe operator. See [this section](#function-pipes-).                  |
+| :>                | infix   | Function composition operator. See [this section](#function-composition-).     |
 
 And operator precedence is as follows:
 
@@ -133,10 +133,10 @@ meow (x and y) == ((x nand y) nand (x nand y))
 -- prints: true
 ```
 
-## `paw at`
-The `paw at` operator allows you to inspect the **type** of a value at runtime:
+## `look closely at`
+The `look closely at` operator allows you to inspect the **type** of a value at runtime:
 ```mewlix
-meow (paw at ":3")
+look closely at ":3" |> std.meowf
 -- prints: string
 ```
 It returns a string representation of the type.
@@ -158,7 +158,7 @@ The `claw at` expression retrieves the key-value pairs of a box and returns them
 ```mewlix
 mew fruits = =^-x-^= [ banana: "yellow", apple: "red" ]
 
-meow (claw at fruits)
+claw at fruits |> std.meowf
 -- prints: [ =^-x-^= [ key: "banana", value: "yellow" ], =^-x-^= [ key: "apple", value: "red" ] ]
 ```
 The operation is **O(n)**, and can be a little costly for big objects due to how many boxes are created.

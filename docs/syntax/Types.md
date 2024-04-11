@@ -71,11 +71,11 @@ nothing .. []        -- "nothing[]"
 At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
 ```mewlix
 takes tutorial
-meow (paw at tutorial.invalid)
+meow (look closely at tutorial.invalid)
 -- prints: unrecognized
 ```
 The *'unrecognized'* type isn't really a type of its own, however.
 
-When the `paw at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a JavaScript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `paw at` operator.
+When the `look closely at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a JavaScript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `look closely at` operator.
 
 It'd thus be wrong to call *'unrecognized'* a Mewlix type: *'unrecognized'* represents any value that **isn't** a valid Mewlix type.
