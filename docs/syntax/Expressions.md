@@ -52,7 +52,7 @@ mew shelf = [1, 2, 3]
 ```
 The values are added **in order** to the shelf, from left to right.
 
-Remember that shelves are a **LIFO** *(last in, first out)* data structure. In the example above, the value `3` is the last one added; thus, `peek shelf` would give us the value `3`.
+Remember that shelves are a **LIFO** *(last in, first out)* data structure. In the example above, the value `3` is the last one added; thus, `paw at shelf` would give us the value `3`.
 
 To learn more, read the [documentation page on shelves](https://github.com/kbmackenzie/mewlix/wiki/Shelf)!
 

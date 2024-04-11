@@ -8,7 +8,7 @@ Due to its nature as a **persistent data structure**, a shelf behaves like a *'v
 
 > "A new shelf is created every time? Wouldn't that make the operation O(n)?"
 
-No, thankfully! Mewlix's shelves are implemented as singly-linked lists with immutable nodes behind the scenes, and all of the basic shelf operations (`push`, `knock over` and `peek`) operate only on the 'top' of the list. Shelves will share nodes, which is perfectly fine to do, as nodes are immutable.
+No, thankfully! Mewlix's shelves are implemented as singly-linked lists with immutable nodes behind the scenes, and all of the basic shelf operations (`push`, `knock over` and `paw at`) operate only on the 'top' of the list. Shelves will share nodes, which is perfectly fine to do, as nodes are immutable.
 
 Thus, the time complexity of these three basic operations is O(1). 
 
@@ -27,19 +27,19 @@ meow fruits
 -- prints: ["banana", "guava", "apple"]
 ```
 
-### peek
-Peeks the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
+### paw at
+Looks at the value at the top of a shelf. *(Remember: Shelves are a LIFO (last in, first out) data structure.)*
 ```mewlix
 mew fruits = ["banana", "guava", "apple"]
-mew top = peek fruits
+mew top = paw at fruits
 
 meow top
 -- prints: apple
 ```
-When the `peek` operator is used on an empty shelf, it returns `nothing`.
+When the `paw at` operator is used on an empty shelf, it returns `nothing`.
 
 ### knock over
-Knocks over the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
+Knocks the shelf over, dropping the value at the top of the shelf. *(Remember: Shelves are immutable. This doesn't mutate the original shelf.)*
 ```mewlix
 mew fruits = ["banana", "guava", "apple"]
 fruits = knock over fruits

@@ -93,7 +93,7 @@ Converts a string to all uppercase.
 
 Looks up an index in a shelf or string. Indices start at 0.
 
-For shelves, a lookup starts at the **top of the shelf**. This means `std.poke(shelf, 0) == peek shelf`.
+For shelves, a lookup starts at the **top of the shelf**. This means `std.poke(shelf, 0) == paw at shelf`.
 
 **Note:** While this function's time-complexity for strings is **O(1)**, its time-complexity for shelves is **O(n)** due to the nature of shelves and how they work. Keep that in mind!
 
