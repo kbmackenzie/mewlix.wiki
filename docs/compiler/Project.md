@@ -7,7 +7,7 @@ A `mewlix.yaml` project file is, as the extension implies, a [YAML](https://yaml
 
 You can **create a new project** in your current directory with the `mewlix new` command, passing in the name for your new project:
 ```bash
-mewlix new example-project
+mewlix new "example project"
 ```
 To know more, read the [documentation page for the command-line interface](https://github.com/kbmackenzie/mewlix/wiki/CLI).
 
@@ -125,5 +125,5 @@ To make the compiler ignore the existence of a project file when building, you c
 
 You can still pass in additional compiler flags to configure your project:
 ```bash
-mewlix build -s 'src/' --name example --console
+mewlix build -s "src/" --name "example project" --console
 ```
