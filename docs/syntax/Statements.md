@@ -76,11 +76,11 @@ stare while x > 0
 ```
 This is all you need; any other kind of loop can be created from a *'while'* loop.
 
-For convenience, however, Mewlix has an additional loop type: the `it's raining/catch` loop. It works similarly to a `foreach` loop in C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item.
+For convenience, however, Mewlix has an additional loop type: the `chase after/in` loop. It works similarly to the 'foreach' type of loops found in some C-family languages: It lets you iterate through a **shelf** or a **string**, performing actions on each item.
 ```mewlix
 mew kitties = [1, 2, 3]
 
-it's raining kitties! catch a kitty!
+chase after kitty in kitties!!!!!!!!!!
   meow kitty
 ~meow
 
@@ -89,6 +89,8 @@ it's raining kitties! catch a kitty!
 -- prints: 2
 -- prints: 1
 ```
+The number of exclamation marks (`!!!`) after the expression is completely arbitrary, from 0 to infinity.
+
 In the example above, a new item from the shelf is bound to the identifier "kitty" in each iteration of the loop.
 The choice of "kitty" for that identifier is purely thematic; any identifier can be used.
 
