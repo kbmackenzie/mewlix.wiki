@@ -5,6 +5,16 @@ This is affectionately nicknamed a **kitty train**:
 =^oxo^= (a) => =^oxo^= (b) => =^oxo^= (c) => some_func(a, b, c)
 ```
 
+Kitty trains can also be organized like this:
+```mewlix
+=^oxo^= (a)
+  => =^oxo^= (b)
+  => =^oxo^= (c)
+  => =^oxo^= (d)
+  => =^oxo^= (e) => some_func(a, b, c, d, e)
+```
+This can make them more readable when there are many parameters.
+
 Mewlix's standard library functions aren't curried. This is by design, as Mewlix is primarily an imperative language.
 
 A kitty train can help curry standard library functions:
