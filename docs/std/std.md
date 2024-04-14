@@ -317,6 +317,28 @@ A fold is a little hard to explain concisely, so I won't bother to explain it he
 std.fold(=^oxo^= (acc, x) => acc + x, 0, [1, 2, 3]) -- 6
 ```
 
+## std.any
+**type:** `((🐱) -> boolean, [🐱]) -> [🐱]`
+
+Asks if any item in the shelf satisfies a predicate.
+
+This function expects the following arguments:
+1. A predicate function.
+2. A shelf.
+
+If the shelf is empty, this function returns `false`.
+
+## std.all
+**type:** `((🐱) -> boolean, [🐱]) -> [🐱]`
+
+Asks if all items in the shelf satisfy a predicate.
+
+This function expects the following arguments:
+1. A predicate function.
+2. A shelf.
+
+If the shelf is empty, this function returns `true`.
+
 ## std.zip
 **type:** `([any], [any]) -> [box]`
 
@@ -324,6 +346,24 @@ Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
 ```
 std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 2, second: 4 ]]
 ```
+
+## std.foreach
+**type:** `((🐱) -> any, [🐱]) -> nothing`
+
+Apply a function to each item in a shelf. This function is similar to [std.map](#stdmap), but it discards results instead of keeping them, and it's more efficient.
+
+This function expects the following arguments:
+1. A function to be called for each item.
+2. A shelf.
+
+## std.repeat
+**type:** `(number, () -> any) -> nothing`
+
+Repeatedly invoke a callback function `n` times.
+
+This function expects the following arguments:
+1. A number indicating how many times the function should be invoked.
+2. A callback function to be invoked.
 
 ----
 
