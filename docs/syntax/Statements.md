@@ -5,6 +5,12 @@ A variable is declared with the `mew` keyword:
 ```mewlix
 mew foo = ":3"
 ```
+A constant is declared similarly... but LOUDER!
+```mewlix
+mew foo!!!!! = ":3"
+```
+Any number of exclamation marks may be used when declaring constants, so long as there's at least one.
+
 A few things you should know about variables in Mewlix are:
 - A variable is always local to the block it was declared in.
 - You cannot reference a variable before creating it.
