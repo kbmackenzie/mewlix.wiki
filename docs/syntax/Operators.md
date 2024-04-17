@@ -16,6 +16,7 @@ All of Mewlix's operators are explained in this simple table:
 | not               | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
 | \*                | infix   | Multiplication operator.                                                       |
 | /                 | infix   | Division operator.                                                             |
+| //                | infix   | Floor division operator.                                                       |
 | %                 | infix   | Modulo operator. See [this section](#modulo-).                                 |
 | +                 | infix   | Addition operator.                                                             |
 | -                 | infix   | Subtraction operator.                                                          |
