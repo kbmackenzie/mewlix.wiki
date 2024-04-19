@@ -156,6 +156,8 @@ There are 9 error codes, all explained in the table below:
 | CriticalError     | 7  | An edge case that hasn't been accounted for. Extremely rare.      |
 | ExternalError     | 8  | A non-Mewlix error; a normal JavaScript error, for example.       |
 
+The [`std` yarn ball's `error` field](https://github.com/kbmackenzie/mewlix/wiki/std#stderror) contains a [cat tree](#cat-trees) with constants representing each error code.
+
 You're heavily discouraged from silencing any errors with the `ExternalError` error code.
 
 When you want to rethrow an error (without losing any of the special context JavaScript errors have behind the scenes), you can rethrow them with the `rethrow` keyword:
@@ -164,7 +166,7 @@ When you want to rethrow an error (without losing any of the special context Jav
 watch attentively
   -- <logic>
 pounce on error
-  look if error.name == "ExternalError"
+  look if error.name == std.error.ExternalError
     rethrow
   ~meow
   -- ... <rest of logic>
