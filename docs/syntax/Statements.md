@@ -115,6 +115,18 @@ When an assertion fails, an error is thrown. It functions very similarly to C's 
 
 Additionally, the compiler remembers what `.mews` file and what line number an assertion was defined in, and this information is included in the error message.
 
+## `throw`
+The `throw` expression is used to throw an error anywhere in your program:
+```mewlix
+throw "My error!"
+```
+The value passed to the `throw` expression is always converted to a string.
+The `throw` expression always returns `nothing`.
+
+When you throw an error with the `throw` expression, the name of the exact `.mews` file and line number where the assertion appears are remembered by the compiler and included in the error message for convenience.
+
+A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](#error-handling) (right below)!
+
 ## Error Handling
 The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` statement:
 ```mewlix
@@ -127,7 +139,7 @@ pounce on error
 In the example above, the exception caught is bound to the identifier `error`.
 The choice of `error` for the identifier is arbitrary: Any valid identifier can be used.
 
-The error value received in the `pounce on` block is guaranteed to be a **box** with the following properties:
+The error value received in the `pounce on` block is always a special **box** with the following properties:
 - **name:** The string name for the error code.
 - **id:** An integer ID for the error code.
 
@@ -146,4 +158,17 @@ There are 9 error codes, all explained in the table below:
 
 You're heavily discouraged from silencing any errors with the `ExternalError` error code.
 
-If you ever encounter any errors with the `CriticalError` error code, please be sure to report them!
+When you want to rethrow an error (without losing any of the special context JavaScript errors have behind the scenes), you can rethrow them with the `rethrow` keyword:
+
+```mewlix
+watch attentively
+  -- <logic>
+pounce on error
+  look if error.name == "ExternalError"
+    rethrow
+  ~meow
+  -- ... <rest of logic>
+~meow
+```
+
+If you ever encounter any errors with the `CriticalError` error code, please be sure to report them. Those are always edge cases and aren't meant to be thrown.

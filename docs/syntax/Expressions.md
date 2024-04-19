@@ -131,15 +131,3 @@ This is how it works across for each project mode:
 | console  | The `listen` expression prompts the user for input in the console. |
 | graphic  | No implementation. An exception will be thrown.                    |
 | liibrary | No implementation. An exception will be thrown.                    |
-
-## `throw`
-The `throw` expression is used to throw an error anywhere in your program:
-```mewlix
-throw "My error!"
-```
-The value passed to the `throw` expression is always converted to a string.
-The `throw` expression always returns `nothing`.
-
-When you throw an error with the `throw` expression, the name of the `.mews` file and line number are remembered by the compiler and included in the error message for convenience.
-
-A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](https://github.com/kbmackenzie/mewlix/wiki/Statements#error-handling)!
