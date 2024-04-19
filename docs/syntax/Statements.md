@@ -23,13 +23,35 @@ A function is declared with the `=^.x.^=` statement:
   bring a + b
 ~meow
 ```
-To return a value from a function, use the `bring` statement. When no expression is passed to `bring`, it returns `nothing`. You can use `bring` this way to return early from a procedure.
+To return a value from a function, use the `bring` statement.
 
-When a function doesn't explicitly return a value, `nothing` is returned instead.
-
-A function binding is constant; you cannot re-assign it:
+When declared with an unique key, a function binding is constant; you cannot re-assign it:
 ```mewlix
 sum = nothing   -- Runtime error!
+```
+Alternatively, you may choose to use the **function assignment** syntax, assigning a function to a variable or box property using an expression between square brackets:
+```mewlix
+mew op = =^-x-^= []
+
+=^.x.^= [op.sum]()
+  bring a + b
+~meow
+```
+In the example above, the function is assigned to the `sum` property of the `op` box.
+When a function doesn't explicitly return a value, `nothing` is returned instead.
+
+### Early Return
+The `bring` statement must always be followed by an expression. Even if it's nothing!
+
+As early returns are a common pattern in imperative languageslanguages, Mewlix has the `run away` statement, which is designed for early returns and is purely syntactic sugar for `bring nothing`:
+
+```mewlix
+=^.x.^= fight(monster)
+  look if monster.level > 10
+    run away
+  ~meow
+  attack(monster)
+~meow
 ```
 
 ## Clowders
