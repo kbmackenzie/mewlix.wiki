@@ -54,6 +54,40 @@ As early returns are a common pattern in imperative languageslanguages, Mewlix h
 ~meow
 ```
 
+## Cat Trees
+A cat tree is an [enum](https://en.wikipedia.org/wiki/Enumerated_type):
+```mewlix
+cat tree Colors
+  Pink
+  Purple
+  Magenta
+~meow
+```
+Each cat tree constant is a special **box** with the following properties:
+- **name**: The constant's name, as a string.
+- **value**: The constant's numeric value.
+
+Enumeration starts at 0, as the feline gods intended.
+
+Additionally...
+
+... Cat tree constants can be compared:
+```mewlix
+assert Colors.Pink != Colors.Purple
+```
+... Cat tree constants return their name when stringified, meaning they can be used as box keys:
+```mewlix
+meow Colors.Pink -- prints: Pink
+
+mew hexcodes! = =^-x-^= []
+hexcodes[Colors.Magenta] = "#FF00FF"
+meow hexcodes[Colors.Magenta] -- prints: #FF00FF
+```
+... Cat tree bindings are constant; you cannot re-assign them:
+```mewlix
+Colors = nothing    -- Runtime error!
+```
+
 ## Clowders
 A clowder—the cat-oriented equivalent of a class—can be created with the `clowder` statement:
 ```mewlix
