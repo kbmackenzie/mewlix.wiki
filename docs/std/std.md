@@ -705,3 +705,10 @@ The functions in this section aren't meant to be used for anything other than de
 Logs a value to the debugging console, if any exists.
 
 **Note:** Not to be confused with [std.logn](#stdlogn)!
+
+## std.error
+**type:** `box`
+
+A [cat tree](https://github.com/kbmackenzie/mewlix/wiki/Statements#cat-trees) containing constants for every error code, intended to make error handling a little simpler.
+
+See the [documentation on error handling](https://github.com/kbmackenzie/mewlix/wiki/Statements#error-handling) to learn more.
