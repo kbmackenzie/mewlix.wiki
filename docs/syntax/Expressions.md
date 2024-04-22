@@ -45,6 +45,37 @@ meow empty.something
 ```
 To check for the existence of a key in a box, use the [`in` operator](https://github.com/kbmackenzie/mewlix/wiki/Operators#in).
 
+## Function Call
+To call a function, simply add a pair of parenthesis (`()`) after its identifier. Function arguments should go between the parenthesis, separated by a comma:
+```mewlix
+cat.hunt("bird")
+```
+Function arguments can also be written across multiple lines like this:
+```mewlix
+cat.hunt(
+  "bird",
+  "bug",
+  "tv remote"
+)
+```
+
+## Do Expression
+A `do` expression can be used to simplify function calls when there are too many arguments—or simply to make calls look a little bit more thematic.
+
+A function call like this:
+```mewlix
+tasks.finish([something, or_other, maybe_this], also_this)
+```
+... can be rewritten as:
+```mewlix
+do tasks.finish => [something, or other, maybe_this], also_this
+```
+**Note:** To include `do` expressions between other expressions, you must wrap them in parenthesis:
+```mewlix
+meow (do sum => x, y) * z
+```
+... And this sort of defeats their purpose. As such, `do` expressions are best used for procedures that are called in their own line, rather than functions that will be called within longer expressions.
+
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
 ```mewlix
