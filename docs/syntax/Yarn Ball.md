@@ -6,6 +6,8 @@ Yarn balls have **string keys**, which you can use to identify them. To set the 
 ```mewlix
 yarn ball tutorial.yarn
 ```
+When a script doesn't have a `yarn ball` declaration, its string key defaults to 'main'.
+
 Dots in string keys are optional. They matter when deciding a default name for an import, however, so it's good to use them instead of dashes or any similar character if all you want to do is separate the names in a namespace-like notation.
 
 A few things you should understand about yarnballs are:
@@ -21,14 +23,9 @@ The `takes` statement in the example above creates a new binding in the current 
 
 When you *don't* assign a yarn ball any alias, the compiler uses its default name; typically the last part of its string key after a dot:
 ```mewlix
--- Default name: yarn
-takes tutorial.yarn
-
--- Default name: graphic
-takes std.graphic
-
--- Default name: very_long_name
-takes very_long_name
+takes tutorial.yarn     -- Default name: yarn
+takes std.graphic       -- Default name: graphic
+takes very_long_name    -- Default name: very_long_name
 ```
 
 ### Import Lists
