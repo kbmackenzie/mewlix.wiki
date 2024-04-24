@@ -16,6 +16,14 @@ A few things you should know about variables in Mewlix are:
 - You cannot reference a variable before creating it.
 - Variables do not have types, and can contain values of any type.
 
+## Variable Assignment
+A variable can be assigned to in the way you would expect:
+```mewlix
+mew x = 1
+x = 2
+```
+A constant, on the other hand, cannot have its value re-assigned. Erm, obviously. As you would expect.
+
 ## Functions
 A function is declared with the `=^.x.^=` statement:
 ```mewlix
