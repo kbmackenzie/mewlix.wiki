@@ -68,13 +68,23 @@ tasks.finish([something, or_other, maybe_this], also_this)
 ```
 ... can be rewritten as:
 ```mewlix
-do tasks.finish => [something, or other, maybe_this], also_this
+do tasks.finish <- [something, or other, maybe_this], also_this
 ```
+
+Additionally, `do` expressions without arguments...
+```mewlix
+tasks.start()
+```
+... don't need the arrow:
+```mewlix
+do tasks.start
+```
+
 **Note:** To include `do` expressions between other expressions, you must wrap them in parenthesis:
 ```mewlix
-meow (do sum => x, y) * z
+meow (do sum <- x, y) * z
 ```
-... And this sort of defeats their purpose. As such, `do` expressions are best used for procedures that are called in their own line, rather than functions that will be called within longer expressions.
+... And this sort of defeats their purpose. As such, `do` expressions are best used for procedures that are called on their own line, rather than functions that will be called within longer expressions.
 
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
@@ -101,7 +111,7 @@ A box is a collection of key-value pairs. Boxes are **reference types**. Mewlix 
 ## Function Expressions (`=^oxo^=`)
 An anonymous function can be created with the `=^oxo^=` expression:
 ```
-mew sum = =^oxo^= (a, b) => a + b
+mew sum = =^oxo^= (a, b) -> a + b
 ```
 **Note:** The `=^oxo^=` expression is very useful for [kitty trains](https://github.com/kbmackenzie/mewlix/wiki/Kitty-Train)!
 

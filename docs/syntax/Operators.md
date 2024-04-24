@@ -38,7 +38,7 @@ And operator precedence is as follows:
 ## Function Composition (`:>`)
 The left-to-right function composition operator (`:>`) creates a new function by composing two functions.
 
-The expression `f :> g` is equivalent to `=^oxo^= (x) => g(f(x))`.
+The expression `f :> g` is equivalent to `=^oxo^= (x) -> g(f(x))`.
 
 It's similar to Haskell's [>>>](https://hackage.haskell.org/package/base-4.19.1.0/docs/Control-Arrow.html#v:-62--62--62-) function.
 
