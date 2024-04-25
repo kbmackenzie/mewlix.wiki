@@ -45,12 +45,60 @@ meow empty.something
 ```
 To check for the existence of a key in a box, use the [`in` operator](https://github.com/kbmackenzie/mewlix/wiki/Operators#in).
 
-## Function Call
-To call a function, simply add a pair of parenthesis (`()`) after its identifier. Function arguments should go between the parenthesis, separated by a comma:
+## Function Calls
+The preferred way to call functions in Mewlix is using a `do` expression, like such:
 ```mewlix
-cat.hunt("bird")
+do f <- x, y, z
 ```
-Function arguments can also be written across multiple lines like this:
+However, Mewlix also supports calling functions with the function call operator `()`, like such:
+```mewlix
+f(x, y, z)
+```
+Explanations for both types of calls can be found below.
+
+### The `do` Expression
+
+A function `sum` that accepts two arguments can be called like this with a `do` expression:
+```mewlix
+do sum <- a, b
+```
+In this example, `x` and `y` are arguments passed to the function. Arguments in `do` expressions must appear after the arrow (`<-`), and must be separated by comma.
+
+When calling functions that don't accept any arguments, the arrow can be omitted:
+```mewlix
+do something
+```
+
+The `do` expression is the preferred way to call functions in Mewlix. It shines when chaining function calls and when piping functions with the `|>` operator.
+
+Function chaining becomes more readable:
+```mewlix
+do h <- c, do g <- b, do f <- a     -- This is equivalent to: h(c,g(b,f(a)))
+```
+Function pipes with higher order functions also become more readable:
+```mewlix
+takes std.curry as c
+
+collection |> do c.map <- =^oxo^= (x) -> do action <- x
+```
+
+Do keep in mind, however, that the `do` expression treats *everything* to its right as a function argument. 
+
+Thus, to include `do` expressions **between** other expressions, you must wrap it in **parenthesis**:
+```mewlix
+meow (do sum <- x, y) * z
+```
+When including multiple function calls in an expression, **using the `()` operator** may be best.
+
+### The `()` Operator
+
+The `()` operator is another way to call functions. It closely resembles what you'd find in C-family languages; in fact, it tries to match the behavior of C's `()` operator.
+
+The syntax is simple: an identifier followed by parenthesis. Arguments go between the parenthesis, separated by a comma:
+```mewlix
+sum(a, b)
+```
+When calling functions this way, arguments can be spread across multiple lines:
 ```mewlix
 cat.hunt(
   "bird",
@@ -58,33 +106,7 @@ cat.hunt(
   "tv remote"
 )
 ```
-
-## Do Expression
-A `do` expression can be used to simplify function calls when there are too many arguments—or simply to make calls look a little bit more thematic.
-
-A function call like this:
-```mewlix
-tasks.finish([something, or_other, maybe_this], also_this)
-```
-... can be rewritten as:
-```mewlix
-do tasks.finish <- [something, or other, maybe_this], also_this
-```
-
-Additionally, `do` expressions without arguments...
-```mewlix
-tasks.start()
-```
-... don't need the arrow:
-```mewlix
-do tasks.start
-```
-
-**Note:** To include `do` expressions between other expressions, you must wrap them in parenthesis:
-```mewlix
-meow (do sum <- x, y) * z
-```
-... And this sort of defeats their purpose. As such, `do` expressions are best used for procedures that are called on their own line, rather than functions that will be called within longer expressions.
+This way of calling functions is best for functions that take many arguments, as you can easily spread them across multiple lines without needing to [escape line ends](https://github.com/kbmackenzie/mewlix/wiki/Whitespace).
 
 ## Shelf Expressions
 A shelf expression can be used to create a new shelf and initialize it with values:
