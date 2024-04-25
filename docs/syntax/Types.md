@@ -22,20 +22,25 @@ nothing     -- type: "nothing"
 ```
 
 ## Type Conversions
-Mewlix avoids performing implicit type conversions as much as it can. The author believes implicit type conversions are pure evil.
+Mewlix is a **strongly typed** language. It avoids performing implicit type conversions **as much** as it can. The author believes implicit type conversions are pure evil.
 
 *... Even in a very silly cat-themed esoteric language.*
 
-As an example, most operators and expressions will throw exceptions if they receive values of unexpected types. Basic arithmetic operators like the addition (`+`) and multiplication (`*`) operators will only accept **numbers**, throwing an exception on any other value. You can't perform string concatenation with `+`; use the [`..` operator instead](#string-concatenation-).
+As an example, most operators and expressions will throw exceptions if they receive values of unexpected types. Basic arithmetic operators like the addition (`+`) and multiplication (`*`) operators will only accept **numbers**, throwing an exception on any other value.
 
-The only places where type conversion occurs in Mewlix are as follows:
-- Condition expressions, where values can be truthy or falsey. See [this section](#truthy-values) for more information.
+As a rather harsh example, the `+` operator works only on numbers; it cannot do string concatenation. If `a + b` can't yield a number, an exception is thrown.
+
+To perform string concatenation, [use the `..` operator instead](#string-concatenation-).
+
+The **only places** where implicit type conversion occurs in Mewlix are as follows:
+
+- Condition expressions, where values must be interpreted as *'truthy'* or *'falsey'*—though this hardly counts, as **the only 'falsey' values** in Mewlix are `false` and `null`. See [this section](#truthy-values) for more information.
 - String interpolation with [yarn-strings](https://github.com/kbmackenzie/mewlix/wiki/Expressions#yarn-strings).
-- The `..` operator. See [this section](#string-concatenation-) for more information.
+- The `..` operator, which always stringifies its operands before concatenating them. See [this section](#string-concatenation-) for more information.
 - The `not` operator, which always converts its operand to a boolean value before negating it.
 - The `meow` and `listen` expressions, which must always convert values to strings before displaying them.
 - The `throw` expression, which converts its operand to a string to include it in the error message.
-- [Property lookup](https://github.com/kbmackenzie/mewlix/wiki/Expressions#property-lookup), as boxes can only have string keys.
+- [Property lookup with the `[]` operator](https://github.com/kbmackenzie/mewlix/wiki/Expressions#property-lookup), as boxes can only have string keys.
 
 ## Truthy Values
 In Mewlix, a *truthy* value is any value that's considered 'true' in a condition expression and that, when converted to a boolean with `std.nuzzle`, returns `true`. 
@@ -45,7 +50,7 @@ Similarly, a *falsey* vale is any value that's considered 'false' in a condition
 **All** values in Mewlix are *truthy* **except** for `false` and `nothing`, which are *falsey* values.
 
 ## String Concatenation (`..`)
-As a side note, the `+` operator can't be used for concatenating strings like in other languages. This is __by design.__ You should instead use the `..` operator:
+The `+` operator cannot be used for concatenating strings, unlike most popular C-family languages. This is __by design__. You should instead use the `..` operator:
 ```mewlix
 "hello" + "world"  -- Bad!
 
@@ -68,14 +73,17 @@ nothing .. []        -- "nothing[]"
 ```
 
 ## The 'unrecognized' type
-At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type:
+At first glance, Mewlix may appear to have an additional type, the *'unrecognized'* type.
+
+Say we were importing a foreign object through a [language extension](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports):
 ```mewlix
-takes tutorial
-meow (look closely at tutorial.invalid)
+takes foreign_object
+
+meow (look closely at foreign_object)
 -- prints: unrecognized
 ```
 The *'unrecognized'* type isn't really a type of its own, however.
 
-When the `look closely at` operator encounters an object that doesn't belong inside Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a JavaScript object to be considered a valid Mewlix object, and if such requirements aren't met, that object is considered *'unrecognized'* by the `look closely at` operator.
+When the `look closely at` operator encounters a value that doesn't belong in Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a value—for example, a JavaScript object—to be considered as a valid Mewlix value. If such requirements aren't met, that value is considered *'unrecognized'* by the `look closely at` operator.
 
 It'd thus be wrong to call *'unrecognized'* a Mewlix type: *'unrecognized'* represents any value that **isn't** a valid Mewlix type.

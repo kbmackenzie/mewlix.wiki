@@ -19,7 +19,7 @@ It can span multiple lines.
 ```
 
 ## Property Lookup
-To look up a key in a box, use the dot (`.`) expression:
+To look up a key in a box, use the dot operator (`.`):
 ```mewlix
 mew cat = =^-x-^= [
   name: "charlie",
@@ -29,7 +29,7 @@ mew cat = =^-x-^= [
 meow cat.name
 -- prints: charlie
 ```
-Alternatively, you can use square brackets (`[]`) for property lookup:
+Alternatively, you can use the square bracket operator (`[]`):
 ```mewlix
 meow cat["coat"]
 -- prints: tabby
