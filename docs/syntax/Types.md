@@ -1,17 +1,18 @@
 Mewlix has five primitive types and two reference types, along with the `nothing` type, which represents the absence of any value.
 
-| Type      | Behavior       | Description                          |
-|-----------|----------------|--------------------------------------|
-| number    | value type     | Integers and floating point numbers. |
-| string    | value type     | Self-explanatory.                    |
-| boolean   | value type     | Self-explanatory.                    |
-| shelf     | value type     | A stack-like LIFO data structure.    |
-| box       | reference type | A collection of key-value pairs.     |
-| function  | value type     | Self-explanatory.                    |
-| yarn ball | reference type | An imported yarn ball.               |
-| nothing   | value type     | The absence of value.                |
+| Type      | Behavior       | Description                              |
+|-----------|----------------|------------------------------------------|
+| number    | value type     | Integers and floating point numbers.     |
+| string    | value type     | Self-explanatory.                        |
+| boolean   | value type     | Self-explanatory.                        |
+| shelf     | value type     | A stack-like persistent data structure.  |
+| box       | reference type | A collection of key-value pairs.         |
+| function  | value type     | Self-explanatory.                        |
+| yarn ball | reference type | An imported yarn ball.                   |
+| nothing   | value type     | The absence of value.                    |
 
 Numbers, booleans, strings and functions operate very similarly to how they do in JavaScript.
+
 Mewlix's clowders, the cat-oriented equivalent of classes, create boxes when instantiated. 
 
 ```
