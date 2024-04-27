@@ -12,7 +12,7 @@ The curried variant of the `std` yarn ball:
 ```mewlix
 takes std.curry as std_
 
-[1, 2, 3] |> std_.map(=^oxo^= (x) -> x * x) |> std_.meowf
+[1, 2, 3] |> (do std_.map <- =^oxo^= (x) -> x * x) |> std_.meowf
 -- prints: [1, 4, 9]
 ```
 As the `std` yarn ball is always implicitly imported in every yarn ball, you can't import `std.curry` as `std`, as that will generate a name conflict.

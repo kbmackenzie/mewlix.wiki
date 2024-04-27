@@ -15,13 +15,4 @@ Kitty trains can also be organized like this:
 ```
 This can make them more readable when there are many parameters.
 
-Mewlix's standard library functions aren't curried. This is by design, as Mewlix is primarily an imperative language.
-
-A kitty train can help curry standard library functions:
-```mewlix
--- A curried map function:
-mew map_ = =^oxo^= (fn) -> =^oxo^= (xs) -> std.map(fn, xs)
-
--- More useful in pipes:
-[1, 2, 3] |> map_(=^oxo^= x -> x * x)
-```
+**Note:** Mewlix's standard library [already offers curried versions of every standard yarn ball](https://github.com/kbmackenzie/mewlix/wiki/curried-variants), so wrapping standard library functions this way is not necessary.
