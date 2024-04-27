@@ -94,12 +94,12 @@ We can define a new yarn ball, `page.checkbox`, through the [Mewlix API](https:/
 
 And we can then use it inside Mewlix:
 ```mewlix
-takes page.checkbox as checkbox
+from page.checkbox takes is_checked, set_state, change_message
 
-meow checkbox.is_checked()
+meow is_checked()
 
-checkbox.set_state(true)
-assert checkbox.is_checked()
+do set_state <- true
+assert is_checked()
 
-checkbox.change_message("It's my box now!")
+do change_message <- "It's my box now!"
 ```

@@ -65,9 +65,9 @@ A list of paths for your project's source files. Instead of listing individual f
 **Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your source files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ## Assets
-A list of paths for your project's 'assets': any file or directory you wish to include in the compiled project. When you build a project, all asset files are copied to the `output/` folder. If you include a directory in this list, the entire directory (and all of its subdirectories) are copied recursively.
+A list of paths for your project's 'assets': any files you wish to include in the build output. When you build a project, all asset files are copied to the `output/` folder. If you include a directory in this list, the entire directory and all of its subdirectories are copied recursively.
 
-**Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
+**Note:** All paths added to this list should be **relative to the project's root folder**; that is, the folder where your project's `mewlix.yaml` file is. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ## Special Imports
 The `specialImports` field is a little unique: It can be used to safely import JavaScript objects and modules into Mewlix. It can be used to extend the language's capabilities and interact with JavaScript libraries.
