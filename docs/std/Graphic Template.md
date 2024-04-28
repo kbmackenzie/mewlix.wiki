@@ -123,12 +123,12 @@ spritesheet("res/spritesheet.png", [
 A set of functions for drawing sprites and rectangles to the canvas.
 
 ## graphic.draw
-**type:** `(string, number, number) -> nothing`
+**type:** `(string, number?, number?) -> nothing`
 
 Draw a sprite on the screen at a specified (x, y) position. This function expects the following arguments:
 1. A string key associated with an already-loaded sprite.
-2. The x coordinate to draw the sprite in.
-3. The y coordinate to draw the sprite in.
+2. The x coordinate to draw the sprite in. When omitted, it defaults to 0.
+3. The y coordinate to draw the sprite in. When omitted, it defaults to 0.
 
 ## graphic.measure
 **type:** `(string) -> box`
@@ -163,12 +163,12 @@ Fill the canvas with a solid color. This function expects the following argument
 A set of functions for writing text to the canvas.
 
 ## graphic.write
-**type:** `(any, number, number, box?) -> nothing`
+**type:** `(any, number?, number?, box?) -> nothing`
 
 Draw text on the screen at a specified (x, y) position. This function expects the following arguments:
 1. A value of any type, which will be converted to a string and then drawn on the canvas.
-2. The x coordinate to draw the text in.
-3. The y coordinate to draw the text in.
+2. The x coordinate to draw the text in. When omitted, it defaults to 0.
+3. The y coordinate to draw the text in. When omitted, it defaults to 0.
 4. An optional box holding a number of text options.
 
 The optional box parameter can contain any of these fields:
