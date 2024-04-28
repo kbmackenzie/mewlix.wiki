@@ -72,26 +72,48 @@ cat tree Colors
 ~meow
 ```
 Each cat tree constant is a special **box** with the following properties:
-- **name**: The constant's name, as a string.
+- **key**: The constant's string key.
 - **value**: The constant's numeric value.
+- **parent**: The name of the cat tree the constant belongs to.
 
 Enumeration starts at 0, as the feline gods intended.
+
+From the cat tree in the example above, we would get:
+```mewlix
+meow Colors.Pink.key
+-- prints: Pink
+
+meow Colors.Pink.value
+-- prints: 0
+
+meow Colors.Pink.parent
+-- prints: Colors
+```
 
 Additionally...
 
 ... Cat tree constants can be compared:
 ```mewlix
 assert Colors.Pink != Colors.Purple
+assert Colors.Pink == Colors.Pink
 ```
-... Cat tree constants return their name when stringified, meaning they can be used as box keys:
-```mewlix
-meow Colors.Pink -- prints: Pink
 
+... Cat tree constants return an unique string when stringified:
+```mewlix
+meow Colors.Pink
+-- prints: Colors.Pink
+```
+
+... Cat tree constants can be used efficiently as box keys:
+```mewlix
 mew hexcodes! = =^-x-^= []
 hexcodes[Colors.Magenta] = "#FF00FF"
-meow hexcodes[Colors.Magenta] -- prints: #FF00FF
+
+meow hexcodes[Colors.Magenta]
+-- prints: #FF00FF
 ```
-... Cat tree bindings are constant; you cannot re-assign them:
+
+**Note:** Cat tree bindings are constant; you cannot re-assign them:
 ```mewlix
 Colors = nothing    -- Runtime error!
 ```
