@@ -12,7 +12,8 @@ All of Mewlix's operators are explained in this simple table:
 | ..                | infix   | Concatenate strings. Always converts its operands to strings. **O(n)**.        |
 | in                | infix   | Asks if a value is contained in another. See [this section](#in).              |
 | ^                 | infix   | Power operator.                                                                |
-| -                 | prefix  | Unary negation operator.                                                       |
+| - (unary)         | prefix  | Unary minus operator; negates a numeric value.                                 |
+| + (unary)         | prefix  | Unary plus operator; [does nothing, but type-checks its operand](#unary-plus). |
 | not               | prefix  | Boolean negation operator. Always converts its operand to a boolean.           |
 | \*                | infix   | Multiplication operator.                                                       |
 | /                 | infix   | Division operator.                                                             |
@@ -103,6 +104,20 @@ meow (bird is Cat)
 -- prints: false
 ```
 It always returns a boolean value.
+
+## Unary Plus
+The unary plus (`+`) operator expects a number as operand. It does nothing by default other than **type-check** its operand to ensure it's a number.
+
+It can, thus, be used as a simple way to **assert** a value is a number:
+```mewlix
++x  -- Throws an exception if 'x' isn't a number.
+
+-- It has a similar effect to this assertion:
+assert look closely at x == "number"
+```
+The one advantage of unary plus over `assert` is a more helpful error code—as `assert` errors will always have the type `CatOnComputer` regardless of the condition.
+
+**Note:** The unary plus operator does not perform any type conversion of any form. To convert a value to number, use the standard library function [`std.slap`](https://github.com/kbmackenzie/mewlix/wiki/std#stdslap).
 
 ## Modulo (`%`)
 The modulo (`%`) operator performs, as you might imagine, a [modulo](https://en.wikipedia.org/wiki/Modulo) operation.
