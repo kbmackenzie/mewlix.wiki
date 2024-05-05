@@ -32,9 +32,28 @@ All of Mewlix's operators are explained in this simple table:
 | \|>               | infix   | Function pipe operator. See [this section](#function-pipes-).                  |
 | :>                | infix   | Function composition operator. See [this section](#function-composition-).     |
 
-And operator precedence is as follows:
-
-> todo: add precedence table
+### Operator Precedence
+A list of operators in order of precedence, from highest to lowest, can be found below.
+**Note:** Operators with the same precedence are separated with a vertical bar (`|`).
+```
+. | [] | ()
+look closely at | is | claw at | ...?
+paw at | push | knock over
+.. | in
+^
++ (unary) | - (unary) | not
+* | / | // | %
++ | -
+<= | >= | < | >
+== | !=
+and
+or
+nand
+nor
+if/else
+|>
+:>
+```
 
 ## Function Composition (`:>`)
 The left-to-right function composition operator (`:>`) creates a new function by composing two functions.
