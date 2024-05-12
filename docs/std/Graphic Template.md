@@ -66,7 +66,7 @@ Load a resource and bind it to a string key. It accepts the following arguments:
 2. The path to the resource file you wish to load.
 3. An optional box parameter only required when cropping image resources.
 
-File paths should be relative to your project's *root*—that is, the folder where your project's `mewlix.yaml` file is located. Be sure you've also [listed all resource files as **assets** in your project file](https://github.com/kbmackenzie/mewlix/wiki/Project#assets)!
+File paths should be relative to your project's *root*—that is, the folder where your project's `mewlix.yaml` file is located. Be sure you've also [listed all resource files as **assets** in your project file](https://github.com/kbmackenzie/mewlix/wiki/Packaging#assets)!
 
 The resource type is determined by the file extension:
 - Image files (`.png`, `.jpg`, `.bmp`) will load a sprite.

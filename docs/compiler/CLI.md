@@ -2,12 +2,12 @@ Mewlix's compiler comes with a helpful command-line interface, with the followin
 | Command   | Description                                                 |
 |-----------|-------------------------------------------------------------|
 | `new`     | Create a new Mewlix project in the current directory.       |
-| `build`   | Build a Mewlix project.                                     |
-| `run`     | Run a Mewlix project in a simple HTTP server.               |
-| `package` | Package a Mewlix project's build output into a `.zip` file. |
+| `build`   | Build project.                                              |
+| `run`     | Run project. Its behavior differs based on project mode.    |
+| `package` | Package project's build output into a `.zip` file.          |
 | `clean`   | Clean the project directory.                                |
 
-Read the [documentation page for project files](https://github.com/kbmackenzie/mewlix/wiki/Project#project-file) to know more about each of these compiler options.
+Read the [documentation page for project files](https://github.com/kbmackenzie/mewlix/wiki/Packaging#project-file) to know more about each of these compiler options.
 
 # Text Encoding
 A Mewlix source file should be an **UTF-8** text file and should have the `.mews` extension.
@@ -26,7 +26,7 @@ Available options:
 
 Available commands:
   build                    Build project
-  run                      Run project in a local HTTP server
+  run                      Run project
   package                  Package project's build output into a .zip archive
   new                      Create a new project in the current directory
   clean                    Clean project directory, removing 'output' folder
@@ -43,7 +43,7 @@ Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-l|--library)]
 Available options:
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             No template
+  -l,--library             Library template
   -h,--help                Show this help text
 ```
 
@@ -51,8 +51,8 @@ Available options:
 ```
 Usage: mewlix build [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                     [(-c|--console) | (-g|--graphic) | (-l|--library)] 
-                    [-a|--asset PATH] [-q|--quiet] [--no-std] [--no-readme] 
-                    [-s|--standalone]
+                    [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
+                    [--no-readme] [-s|--standalone]
 
   Build project
 
@@ -61,9 +61,10 @@ Available options:
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             No template
+  -l,--library             Library template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
+  -p,--pretty              Prettify compiler output
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
@@ -74,23 +75,25 @@ Available options:
 ```
 Usage: mewlix run [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                   [(-c|--console) | (-g|--graphic) | (-l|--library)] 
-                  [-a|--asset PATH] [-q|--quiet] [--no-std] [--no-readme] 
-                  [-s|--standalone] [-p|--port INT]
+                  [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
+                  [--no-readme] [-s|--standalone] [--port INT] [--no-browser]
 
-  Run project in a local HTTP server
+  Run project
 
 Available options:
   -n,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             No template
+  -l,--library             Library template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
+  -p,--pretty              Prettify compiler output
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
-  -p,--port INT            Port number to use when running the project
+  --port INT               Port number to use when running project
+  --no-browser             Don't launch web browser when running project
   -h,--help                Show this help text
 ```
 
@@ -98,8 +101,8 @@ Available options:
 ```
 Usage: mewlix package [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
                       [(-c|--console) | (-g|--graphic) | (-l|--library)] 
-                      [-a|--asset PATH] [-q|--quiet] [--no-std] [--no-readme] 
-                      [-s|--standalone]
+                      [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
+                      [--no-readme] [-s|--standalone]
 
   Package project's build output into a .zip archive
 
@@ -108,9 +111,10 @@ Available options:
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             No template
+  -l,--library             Library template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
+  -p,--pretty              Prettify compiler output
   --no-std                 Do not include std library binding when compiling
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
@@ -136,6 +140,9 @@ Silence log messages. The compiler won't log anything to `stdout` when you use t
 
 **Note:** Any error messages will still be logged to `stderr`!
 
+## `-p` / `--pretty`
+Prettify compilation output. This makes the generated `yarnballs.js` file more readable by adding indentation and linebreaks.
+
 ## `--no-std`
 Tells the compiler not to implicitly import the `std` module when compiling yarn balls.
 
@@ -145,7 +152,7 @@ takes std as _std
 ```
 
 ## `--no-readme`
-Tells the compiler not to generate a `README.md` file when building a project.
+Do not auto-generate a `README.md` file when building a project.
 
 ## `-s` / `--standalone`
 Ignore the existence of a project file in the current directory and use project defaults instead.
@@ -154,3 +161,8 @@ This option is useful if you wish to build a single `.mews` file once, without c
 ```bash
 mewlix build -s "src/" --name "example project" --console
 ```
+
+## `--no-browser`
+Do not automatically launch web browser when running project (only valid if using `console` or `graphic` mode).
+
+This flag is only valid for the `run` command!

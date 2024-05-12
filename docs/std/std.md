@@ -4,7 +4,7 @@ Mewlix's standard library's core is the `std` yarn ball. It contains functions f
 
 A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std` yarn ball is available, as explained [here](https://github.com/KBMackenzie/mewlix/wiki/curried-variants#std).
 
-All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the [`--no-std` compiler flag](https://github.com/KBMackenzie/mewlix/wiki/CLI) or add `no-std` in the [*'flags'* field of your project file](https://github.com/KBMackenzie/mewlix/wiki/Project#project-file).
+All Mewlix yarn balls implicitly import the `std` yarn ball by default. To keep this from happening, use the [`--no-std` compiler flag](https://github.com/KBMackenzie/mewlix/wiki/CLI) or add `no-std` in the [*'flags'* field of your project file](https://github.com/KBMackenzie/mewlix/wiki/Packaging#project-file).
 
 The documentation below uses [type descriptions](https://github.com/KBMackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
@@ -664,7 +664,7 @@ All it does is call JavaScript's [Date.now()](https://developer.mozilla.org/en-U
 
 Reads text from a given file in the server or from an external source.
 
-**Note**: File paths should be relative to your project's *root*—that is, the folder where your project's `mewlix.yaml` file is located. Be sure you've also [listed all resource files as **assets** in your project file](https://github.com/kbmackenzie/mewlix/wiki/Project#assets)!
+**Note**: File paths should be relative to your project's *root*—that is, the folder where your project's `mewlix.yaml` file is located. Be sure you've also [listed all resource files as **assets** in your project file](https://github.com/kbmackenzie/mewlix/wiki/Packaging#assets)!
 
 ----
 

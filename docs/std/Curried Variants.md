@@ -17,7 +17,7 @@ takes std.curry as std_
 ```
 As the `std` yarn ball is always implicitly imported in every yarn ball, you can't import `std.curry` as `std`, as that will generate a name conflict.
 
-To get around that, you should build your project with the [`--no-std` compiler flag](https://github.com/kbmackenzie/mewlix/wiki/CLI#compiler-options), or add `no-std` to the ['flags' field in your project file](https://github.com/kbmackenzie/mewlix/wiki/Project#project-file).
+To get around that, you should build your project with the [`--no-std` compiler flag](https://github.com/kbmackenzie/mewlix/wiki/CLI#compiler-options), or add `no-std` to the ['flags' field in your project file](https://github.com/kbmackenzie/mewlix/wiki/Packaging#project-file).
 
 After that, you're free to define your own `std`:
 ```mewlix

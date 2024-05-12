@@ -1,3 +1,5 @@
+# Packaging
+
 A Mewlix project is a collection of yarn balls, resource files and compiler flags + options, all of should be in a `mewlix.yaml` project file in the root of the project's directory.
 
 ![Looping animation of a cartoon cat playing with a ball of yarn.](https://github.com/kbmackenzie/mewlix/wiki/imgs/cat-shelf.webp)
@@ -42,14 +44,14 @@ Your project's `mode` determines what template the compiler will use when buildi
 There are **three** available project modes:
 | Mode    | Description                                                  |
 |---------|--------------------------------------------------------------|
-| console | The console template will be used for your project.          |
-| graphic | The graphic template will be used for your project.          |
-| library | No template will be used for your project.                   |
+| console | Runs a virtual console UI.                                   |
+| graphic | Runs a small game engine, meant for HTML5 games.             |
+| library | No custom HTML/CSS; bundle scripts for use in Node.js.       |
 
 To learn more, read the documentation page for each project mode:
 - [Console template](https://github.com/kbmackenzie/mewlix/wiki/console-template)
 - [Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
-- [Library mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode)
+- [Library template](https://github.com/kbmackenzie/mewlix/wiki/library-template)
 
 ## Entrypoint
 The string key for your project's main yarn ball: the yarn ball that will be evaluated first at runtime. This field is optional, and its default key is `main`.
@@ -62,25 +64,25 @@ This field is optional, and its default value is `auto`. You really shouldn't ch
 ## Sources
 A list of paths for your project's source files. Instead of listing individual files, you're **highly encouraged** to list a directory instead, like `src/`: When a directory is added to this list, the compiler will recursively look for `.mews` files in the specified directory and all of its sub-directories. The majority of the time, `src/` is the only directory you need in this list.
 
-**Note:** All paths added to this list should be **relative to the project's folder**. Be sure to keep all your source files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
-
 ## Assets
 A list of paths for your project's 'assets': any files you wish to include in the build output. When you build a project, all asset files are copied to the `output/` folder. If you include a directory in this list, the entire directory and all of its subdirectories are copied recursively.
 
 **Note:** All paths added to this list should be **relative to the project's root folder**; that is, the folder where your project's `mewlix.yaml` file is. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
 ## Special Imports
-The `specialImports` field is a little unique: It can be used to safely import JavaScript objects and modules into Mewlix. It can be used to extend the language's capabilities and interact with JavaScript libraries.
+The `specialImports` field is a little unique: It can be used to safely extend the language by injecting custom JavaScript expressions *at compile time*. Each expression is bound to a key, and can be imported like a normal yarn ball.
 
 Read the [documentation page on special imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports) to learn more!
 
 ## Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
-| String      | Description                                                            |
-|-------------|------------------------------------------------------------------------|
-| `quiet`     | Silence log messages. Error messages will still be logged to `stderr`. |
-| `no-std`    | Tell the compiler not to implicitly import `std` in yarn balls.        |
-| `no-readme` | Tell the compiler not to generate a `README.md` file.                  |
+| String       | Description                                                            |
+|--------------|------------------------------------------------------------------------|
+| `quiet`      | Silence log messages. Error messages will still be logged to `stderr`. |
+| `pretty`     | Prettify compilation output.                                           |
+| `no-std`     | Tell the compiler not to implicitly import the `std` yarn ball.        |
+| `no-readme`  | Tell the compiler not to generate a `README.md` file.                  |
+| `no-browser` | Do not automatically launch web browser when running project.          |
 
 To learn more about each flag, read the [command-line interface documentation](https://github.com/kbmackenzie/mewlix/wiki/CLI#compiler-options).
 
@@ -89,14 +91,24 @@ You can build your project with the `mewlix build` command:
 ```bash
 mewlix build
 ```
-When you run this command, the compiler will look for a `mewlix.yaml` project file in the current directory. This search is not recursive: the compiler will **not** look at sub-directories. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `output` folder.
+When you run this command, the compiler will look for a `mewlix.yaml` project file in the current directory. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `output` folder.
 
 # Running a Project
-You can run your project in a local server with the `mewlix run` command:
+You can run your project with the `mewlix run` command:
 ```bash
 mewlix run
 ```
-When you run this command, the compiler will look for a project file, read it, build the project if it hasn't yet been built, and then run the built project in a simple local HTTP server. This simple server is meant purely for testing.
+Its behavior differs based on project mode:
+| Mode    | Description                                                  |
+|---------|--------------------------------------------------------------|
+| console | Runs the project in a local HTTP server.                     |
+| graphic | Runs the project in a local HTTP server.                     |
+| library | Runs the project using Node.js, if available.                |
+
+When you run this command, the compiler will look for a project file, read it, build the project if it hasn't yet been built, and then run the built project.
+
+### HTTP Server
+When running projects using the `console` or `graphic` project mode, the compiler will start a local HTTP server. This server is very simple and meant purely for testing.
 
 You can hit `Ctrl + C` on your terminal to stop the server when you're done.
 
@@ -111,7 +123,7 @@ mewlix package
 ```
 When you run this command, the compiler will look for a project file, read it, build the project if it hasn't yet been built, and then package the build output into a `.zip` archive with the same name as the project.
 
-The `.zip` file produced by this command can be uploaded to [itch.io](https://itch.io/), and your project will most likely be playable in the browser if you've built your project in `console` or `graphic` mode.
+When using the `console` or `graphic` project mode, the `.zip` file produced by this command should be compatible with websites like [itch.io](https://itch.io/) and should be fully playable when uploaded.
 
 # Cleaning
 You can clean the build output in your project's directory with the `mewlix clean` command:
