@@ -659,13 +659,6 @@ Returns the time elapsed since the [epoch](https://developer.mozilla.org/en-US/d
 
 All it does is call JavaScript's [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) static method.
 
-## std.read_file
-**type:** `(string) -> string`
-
-Reads text from a given file in the server or from an external source.
-
-**Note**: File paths should be relative to your project's *root*—that is, the folder where your project's `mewlix.yaml` file is located. Be sure you've also [listed all resource files as **assets** in your project file](https://github.com/kbmackenzie/mewlix/wiki/Packaging#assets)!
-
 ----
 
 # JSON
