@@ -637,11 +637,6 @@ A set of functions for interacting with the outside world.
 
 A function wrapper around the [`meow` expression](https://github.com/KBMackenzie/mewlix/wiki/Expressions#meow).
 
-## std.listenf
-**type:** `(any) -> string`
-
-A function wrapper around the [`listen` expression](https://github.com/KBMackenzie/mewlix/wiki/Expressions#listen).
-
 ## std.date
 **type:** `() -> box`
 

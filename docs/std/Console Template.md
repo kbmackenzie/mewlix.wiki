@@ -11,11 +11,8 @@ The console includes a settings menu located in the upper right corner. The sett
 - The color of the console's error messages.
 - Whether or not the input box should be highlighted when focused, for [accessibility reasons](https://stackoverflow.com/a/9274994/19764270). You can set this to always be on by default through the `std.console` yarn ball's `highlight` function.
 
-## `meow` and `listen`
-When using the `console` project mode, the `meow` and `listen` expressions gain special definitions:
-
-- The `meow` expression writes a new line to the console.
-- The `listen` expression prompts the user for input in the console, and returns that input.
+## `meow`
+When using the `console` project mode, the `meow` has special behavior: It writes a new line to the console. It functions the same as `console.write`!
 
 # The `std.console` Yarn Ball
 The `std.console` yarn ball is an extension of the standard library that's included when you build your project with the `console` project mode. When imported without an alias, its default name is `console`.
@@ -25,6 +22,19 @@ It includes a number of functions for writing to the console and otherwise manip
 A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std.console` yarn ball is available, as explained [here](https://github.com/kbmackenzie/mewlix/wiki/curried-variants#stdconsole).
 
 The documentation below uses [type descriptions](https://github.com/kbmackenzie/mewlix/wiki/Type-Descriptions) for clarity!
+
+## console.run
+**type:** `((string) -> string) -> nothing`
+
+Begins a *Read -> Eval -> Print* loop:
+- The console asks user for input.
+- When input is received, it's passed as argument to a callback function.
+- The callback function's return value is printed to the screen.
+- The cycle repeats.
+
+This function is the recommended way of interacting with console input.
+
+As already mentioned, it expects a callback function as argument. This callback function will always receive a string as argument, and should *preferably* return a string.
 
 ## console.clear
 **type:** `() -> nothing`

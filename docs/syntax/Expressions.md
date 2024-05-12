@@ -175,22 +175,4 @@ This is how it works across for each project mode:
 |----------|---------------------------------------------------------|
 | console  | The `meow` expression writes a new line to the console. |
 | graphic  | The `meow` expression writes text to the canvas.        |
-| liibrary | No implementation. An exception will be thrown.         |
-
-## `listen`
-The `listen` expression is used to read input from the user:
-```mewlix
-mew input = listen "Enter a number:"
-```
-The value passed to the `listen` expression is optional. If a value is passed, it's converted to a string and displayed on the screen before asking for input.
-The `listen` expression returns the input it reads receives, which will always be a string.
-
-### Implementation
-The `listen` expression is special: It behaves differently depending on the **project mode**, as it relies on the template to implement it.
-
-This is how it works across for each project mode:
-| Mode     | Description                                                        |
-|----------|--------------------------------------------------------------------|
-| console  | The `listen` expression prompts the user for input in the console. |
-| graphic  | No implementation. An exception will be thrown.                    |
-| liibrary | No implementation. An exception will be thrown.                    |
+| liibrary | The `meow` expression functions the same as `std.log`.  |

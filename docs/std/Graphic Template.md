@@ -11,12 +11,8 @@ It lets you create little HTML5 canvas games:
 
 The best way to learn how to use the graphic project mode is to look at the [example project showcase](#)!
 
-## `meow` and `listen`
-When using the `graphic` project mode, the `meow` and `listen` expressions gain special definitions:
-
-- The `meow` expression writes text to the canvas. The text options for the `meow` statement—such as font, color and alignment—can be set with the `meow_options()` function from `std.graphic`.
-
-- The `listen` expression has **no implementation** in the `graphic` project mode, and will always throw an error.
+## `meow`
+When using the `graphic` project mode, the `meow` expressions gains a special definition: It writes text to the canvas. The text options for the `meow` statement—such as font, color and alignment—can be set with the `meow_options()` function from `std.graphic`.
 
 ## Pixel Canvas
 The pixel canvas' dimensions are **128 x 128 pixels**. In practice, the HTML5 canvas used is much bigger for the sake of ensuring image quality, but you shouldn't worry about that.
@@ -65,8 +61,8 @@ This function should only ever be called inside of the game loop function passed
 ## graphic.load
 **type:** `(string, string, box?) -> nothing`
 
-Load a resource file and bind it to a string key. It accepts the following arguments:
-1. A string key.
+Load a resource and bind it to a string key. It accepts the following arguments:
+1. A string key to bind the resource to.
 2. The path to the resource file you wish to load.
 3. An optional box parameter only required when cropping image resources.
 
@@ -89,7 +85,7 @@ graphic.load("player", "res/player.png")
 graphic.load("crop_example", "res/spritesheet.png", new Rectangle(0, 0, 16, 16))
 ```
 
-**Note:** This function may take a while to load large resource files. You should load all your resource files *before* calling `graphic.init()`.
+**Note:** This function enqueues resources to be loaded, but resources are only truly loaded when **graphic.init** is called.
 
 ## graphic.thumbnail
 **type:** `(() -> nothing) -> nothing`
@@ -118,6 +114,8 @@ spritesheet("res/spritesheet.png", [
   =^-x-^= [ key: "example-frame-1", rect: new Rectangle(16, 0, 16, 16) ],
 ])
 ```
+
+**Note:** This function enqueues resources to be loaded, but resources are only truly loaded when **graphic.init** is called.
 
 # Drawing
 A set of functions for drawing sprites and rectangles to the canvas.

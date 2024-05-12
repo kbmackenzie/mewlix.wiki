@@ -39,7 +39,7 @@ The **only places** where implicit type conversion occurs in Mewlix are as follo
 - String interpolation with [yarn-strings](https://github.com/kbmackenzie/mewlix/wiki/Expressions#yarn-strings).
 - The `..` operator, which always stringifies its operands before concatenating them. See [this section](#string-concatenation-) for more information.
 - The `not` operator, which always converts its operand to a boolean value before negating it.
-- The `meow` and `listen` expressions, which must always convert values to strings before displaying them.
+- The `meow` expression, which must always convert its operand to a string before displaying it.
 - The `throw` expression, which converts its operand to a string to include it in the error message.
 - [Property lookup with the `[]` operator](https://github.com/kbmackenzie/mewlix/wiki/Expressions#property-lookup), as boxes can only have string keys.
 
