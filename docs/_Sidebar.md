@@ -23,7 +23,7 @@
 # Compilation
 [Command-Line Interface](https://github.com/kbmackenzie/mewlix/wiki/CLI)
 
-[Projects](https://github.com/kbmackenzie/mewlix/wiki/Project)
+[Projects](https://github.com/kbmackenzie/mewlix/wiki/Packaging)
 
 # Standard Library
 [The `std` yarn ball](https://github.com/kbmackenzie/mewlix/wiki/std)
@@ -33,11 +33,3 @@
 [Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
 
 [Curried variants](https://github.com/kbmackenzie/mewlix/wiki/curried-variants)
-
-# Extending the Language
-[Special Imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports)
-
-[Library Mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode)
-
-[The Mewlix API](https://github.com/kbmackenzie/mewlix/wiki/API)
-

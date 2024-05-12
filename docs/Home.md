@@ -24,7 +24,7 @@ The language's types, operators, expressions, statements and module system:
 All about the compiler's command-line interface and the `mewlix.yaml` configuration file:
 
 1. [Command-Line Interface](https://github.com/kbmackenzie/mewlix/wiki/CLI)
-2. [Projects](https://github.com/kbmackenzie/mewlix/wiki/Project)
+2. [Projects](https://github.com/kbmackenzie/mewlix/wiki/Packaging)
 
 ## Standard Library
 The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`:
@@ -38,7 +38,5 @@ The documentation pages below use [type descriptions](https://github.com/kbmacke
 3. [Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
 4. [Curried variants](https://github.com/kbmackenzie/mewlix/wiki/curried-variants)
 
-## Extending the Language
-1. [Special Imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports)
-2. [Library Mode](https://github.com/kbmackenzie/mewlix/wiki/Library-Mode)
-2. [The Mewlix API](https://github.com/kbmackenzie/mewlix/wiki/API)
+## Language Extensions
+Under construction!
