@@ -31,12 +31,12 @@ flags: []
 You can freely tweak all of the fields in your project file to your taste. An explanation of what every field does (and what their default values are + whether or not they're optional) can be found below.
 
 ## Name
-The name of your project. The name is used in log messages and in the auto-generated `README.md` file in your project's `output` folder.
+The name of your project. The name is used in log messages and in the auto-generated `README.md` file in your project's `build` folder.
 
 Additionally, when using the **console** and **graphic** project templates, the page title is set to the project name. 
 
 ## Description
-A description for your project. This field is entirely optional; the description will only ever be used inside of the auto-generated `README.md` file in your project's `output` folder.
+A description for your project. This field is entirely optional; the description will only ever be used inside of the auto-generated `README.md` file in your project's `build` folder.
 
 ## Mode
 Your project's `mode` determines what template the compiler will use when building it.
@@ -65,7 +65,7 @@ This field is optional, and its default value is `auto`. You really shouldn't ch
 A list of paths for your project's source files. Instead of listing individual files, you're **highly encouraged** to list a directory instead, like `src/`: When a directory is added to this list, the compiler will recursively look for `.mews` files in the specified directory and all of its sub-directories. The majority of the time, `src/` is the only directory you need in this list.
 
 ## Assets
-A list of paths for your project's 'assets': any files you wish to include in the build output. When you build a project, all asset files are copied to the `output/` folder. If you include a directory in this list, the entire directory and all of its subdirectories are copied recursively.
+A list of paths for your project's 'assets': any files you wish to include in the build output. When you build a project, all asset files are copied to the `build/` folder. If you include a directory in this list, the entire directory and all of its subdirectories are copied recursively.
 
 **Note:** All paths added to this list should be **relative to the project's root folder**; that is, the folder where your project's `mewlix.yaml` file is. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
 
@@ -91,7 +91,7 @@ You can build your project with the `mewlix build` command:
 ```bash
 mewlix build
 ```
-When you run this command, the compiler will look for a `mewlix.yaml` project file in the current directory. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `output` folder.
+When you run this command, the compiler will look for a `mewlix.yaml` project file in the current directory. If a project file is found. the compiler will read it and use the project data to build your project. The build output is always placed in the `build` folder.
 
 # Running a Project
 You can run your project with the `mewlix run` command:
@@ -130,7 +130,7 @@ You can clean the build output in your project's directory with the `mewlix clea
 ```bash
 mewlix clean
 ```
-This command is rather simple: It looks for a `mewlix.yaml` project file to ensure there's a Mewlix project in the current directory, and it removes the `output` folder from the current directory, if any is found.
+This command is rather simple: It looks for a `mewlix.yaml` project file to ensure there's a Mewlix project in the current directory, and it removes the `build` folder from the current directory, if any is found.
 
 # Building Without a Project File
 To make the compiler ignore the existence of a project file when building, you can pass in the `-s` or `--standalone` flag. The compiler will use the built-in defaults for a project when you do so.
