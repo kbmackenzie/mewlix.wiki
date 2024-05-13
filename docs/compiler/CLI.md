@@ -29,7 +29,7 @@ Available commands:
   run                      Run project
   package                  Package project's build output into a .zip archive
   new                      Create a new project in the current directory
-  clean                    Clean project directory, removing 'output' folder
+  clean                    Clean project directory, removing build folder
 ```
 
 ... And a detailed `--help` message for every command available, too:
@@ -125,7 +125,7 @@ Available options:
 ```
 Usage: mewlix clean [-s|--standalone]
 
-  Clean project directory, removing 'output' folder
+  Clean project directory, removing build folder
 
 Available options:
   -s,--standalone          Ignore project file, use project defaults
