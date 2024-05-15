@@ -24,7 +24,7 @@ A [curried](https://en.wikipedia.org/wiki/Currying) variant of the `std.console`
 The documentation below uses [type descriptions](https://github.com/kbmackenzie/mewlix/wiki/Type-Descriptions) for clarity!
 
 ## console.run
-**type:** `((string) -> string) -> nothing`
+**type:** `((string) -> any, (() -> any)?) -> nothing`
 
 Begins a *Read -> Eval -> Print* loop:
 - The console asks user for input.
@@ -34,7 +34,9 @@ Begins a *Read -> Eval -> Print* loop:
 
 This function is the recommended way of interacting with console input.
 
-As already mentioned, it expects a callback function as argument. This callback function will always receive a string as argument, and should *preferably* return a string.
+It expects the following arguments:
+1. A function accepting a string as input and returning a value to be printed to the console. Input read from the user will be passed as argument to this function.
+2. An optional function returning a value to be printed just before the console asks the user for input.
 
 ## console.clear
 **type:** `() -> nothing`
