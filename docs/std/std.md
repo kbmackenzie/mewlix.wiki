@@ -357,13 +357,13 @@ This function expects the following arguments:
 2. A shelf.
 
 ## std.repeat
-**type:** `(number, () -> any) -> nothing`
+**type:** `(number, (number?) -> any) -> nothing`
 
 Repeatedly invoke a callback function `n` times.
 
 This function expects the following arguments:
 1. A number indicating how many times the function should be invoked.
-2. A callback function to be invoked.
+2. A callback function to be invoked. The function may optionally accept a numeric argument, which will always be equal to the number of times the function has been called so far (starting at `0`).
 
 ----
 
