@@ -27,7 +27,7 @@ All about the compiler's command-line interface and the `mewlix.yaml` configurat
 2. [Projects](https://github.com/kbmackenzie/mewlix/wiki/Packaging)
 
 ## Standard Library
-The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`:
+The `std` yarn ball and the two template-specific libraries, `std.console` and `std.graphic`.
 
 All standard yarn balls have [curried](https://en.wikipedia.org/wiki/Currying) variants, as explained [here](https://github.com/kbmackenzie/mewlix/wiki/curried-variants).
 
