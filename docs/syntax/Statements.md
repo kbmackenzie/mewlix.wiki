@@ -228,6 +228,7 @@ The choice of `error` for the identifier is arbitrary: Any valid identifier can 
 The error value received in the `pounce on` block is always a special **box** with the following properties:
 - **name:** The string name for the error code.
 - **id:** An integer ID for the error code.
+- **message:** The error message, as a string. When no error message is attached, this becomes **nothing**.
 
 There are 9 error codes, all explained in the table below:
 | Name              | Id | Description                                                       |
