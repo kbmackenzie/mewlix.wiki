@@ -699,6 +699,6 @@ Logs a value to the debugging console, if any exists.
 ## std.error
 **type:** `box`
 
-A [cat tree](https://github.com/kbmackenzie/mewlix/wiki/Statements#cat-trees) containing constants for every error code, intended to make error handling a little simpler.
+A box containing numeric constants for every error code, intended to make error handling a little simpler.
 
 See the [documentation on error handling](https://github.com/kbmackenzie/mewlix/wiki/Statements#error-handling) to learn more.
