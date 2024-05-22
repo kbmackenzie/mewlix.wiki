@@ -41,11 +41,13 @@ The documentation below uses [type descriptions](https://github.com/kbmackenzie/
 A set of core functions for loading resources and initializing the canvas game loop.
 
 ## graphic.init
-**type:** `(() -> nothing) -> nothing`
+**type:** `((number?) -> nothing) -> nothing`
 
 Initialize the canvas, passing your game loop function as argument.
 
 The game loop function will be called every frame. The canvas is **always cleared** every frame before the game loop function is called.
+
+Additionally, the game loop function can accept an optional numeric argument: the **delta time** (the amount of time elapsed since the last frame), in seconds. See [graphic.delta](#graphicdelta).
 
 In the event of an exception inside of the game loop, an error screen will be shown.
 
@@ -54,9 +56,9 @@ In the event of an exception inside of the game loop, an error screen will be sh
 
 Get the *'delta time'*: the amount of time that has elapsed since the previous frame, in seconds.
 
-This function should only ever be called inside of the game loop function passed to `init()`.
+This function should only ever be called inside the game loop.
 
-**Note:** This function *will return 0* when called in the first frame, as there's no *'previous'* frame. Be sure to guard against that and avoid division by zero errors.
+Additionally, the delta time value will always be 0 in the first frame, as there's no *'previous'* frame. It will also be 0 if `init()` hasn't been called yet.
 
 ## graphic.load
 **type:** `(string, string, box?) -> nothing`
