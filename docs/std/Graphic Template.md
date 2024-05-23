@@ -47,6 +47,13 @@ Additionally, the game loop function can accept an optional numeric argument: th
 
 In the event of an exception inside of the game loop, an error screen will be shown.
 
+## graphic.init_
+**type:** `((number?) -> nothing) -> nothing`
+
+Like [graphic.init](#graphicinit), but calls [graphic.thumbnail](#graphicthumbnail) first.
+
+It passes the same game loop function to both.
+
 ## graphic.delta
 **type:** `() -> number`
 
