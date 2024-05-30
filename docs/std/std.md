@@ -344,7 +344,7 @@ If the shelf is empty, this function returns `true`.
 
 Zip two shelves together into a shelf of tuples. Akin to Haskell's `zip`.
 ```
-std.zip([1, 2], [3, 4])   -- [=^-x-^= [ first: 1, second: 3 ], =^-x-^= [ first: 2, second: 4 ]]
+std.zip([1, 2], [3, 4])   -- [📦 [ first: 1, second: 3 ], 📦 [ first: 2, second: 4 ]]
 ```
 
 ## std.foreach
@@ -377,7 +377,7 @@ Most functions in this category return a **box**.
 
 Create a box holding two items, stored as `.first` and `.second` respectively.
 ```
-std.tuple(1, 2)           -- =^-x-^= [ first: 1, second: 2 ]
+std.tuple(1, 2)           -- 📦 [ first: 1, second: 2 ]
 ```
 
 ## std.table

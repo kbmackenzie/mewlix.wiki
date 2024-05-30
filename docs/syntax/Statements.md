@@ -45,7 +45,7 @@ sum = nothing   -- Runtime error!
 ```
 Alternatively, you may choose to use the **function assignment** syntax, assigning a function to a variable or box property using an expression between square brackets:
 ```mewlix
-mew op = =^-x-^= []
+mew op = 📦 []
 
 🐱 [op.sum]()
   bring a + b
@@ -112,7 +112,7 @@ meow Colors.Pink
 
 ... Cat tree constants can be used efficiently as box keys:
 ```mewlix
-mew hexcodes! = =^-x-^= []
+mew hexcodes! = 📦 []
 hexcodes[Colors.Magenta] = "#FF00FF"
 
 meow hexcodes[Colors.Magenta]

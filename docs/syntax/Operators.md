@@ -191,10 +191,10 @@ The string returned for each type can be found in the table below:
 ## `claw at`
 The `claw at` expression retrieves the key-value pairs of a box and returns them as a shelf of tuple-like boxes:
 ```mewlix
-mew fruits = =^-x-^= [ banana: "yellow", apple: "red" ]
+mew fruits = 📦 [ banana: "yellow", apple: "red" ]
 
 claw at fruits |> std.meowf
--- prints: [ =^-x-^= [ key: "banana", value: "yellow" ], =^-x-^= [ key: "apple", value: "red" ] ]
+-- prints: [ 📦 [ key: "banana", value: "yellow" ], 📦 [ key: "apple", value: "red" ] ]
 ```
 The operation is **O(n)**, and can be a little costly for big objects due to how many boxes are created.
 

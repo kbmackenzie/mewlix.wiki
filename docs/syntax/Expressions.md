@@ -21,7 +21,7 @@ It can span multiple lines.
 ## Property Lookup
 To look up a key in a box, use the dot operator (`.`):
 ```mewlix
-mew cat = =^-x-^= [
+mew cat = 📦 [
   name: "charlie",
   coat: "tabby",
 ]
@@ -38,7 +38,7 @@ Any expression can go between the square brackets. If the expression results in 
 
 When a key isn't found in a box, `nothing` is returned:
 ```mewlix
-mew empty = =^-x-^= []
+mew empty = 📦 []
 
 meow empty.something
 -- prints: nothing
@@ -119,8 +119,16 @@ Remember that shelves are a **LIFO** *(last in, first out)* data structure. In t
 
 To learn more, read the [documentation page on shelves](https://github.com/kbmackenzie/mewlix/wiki/Shelf)!
 
-## Box Expressions (`=^-x-^=`)
+## Box Expressions (`📦`)
 A box expression can be used to create a new box and initialize it with values:
+```mewlix
+mew cat = 📦 [
+  name: "charlie",
+  coat: "tabby",
+  hobbies: ["eating", "sleeping"]
+]
+```
+**Alternatively,** the `=^-x-^=` symbol can be used to create a new box:
 ```mewlix
 mew cat = =^-x-^= [
   name: "charlie",

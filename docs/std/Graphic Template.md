@@ -115,8 +115,8 @@ This function loads the spritesheet image into memory and iterates through the s
 from std.graphic takes spritesheet, Rectangle
 
 spritesheet("res/spritesheet.png", [
-  =^-x-^= [ key: "example-frame-0", rect: new Rectangle(0,  0, 16, 16) ],
-  =^-x-^= [ key: "example-frame-1", rect: new Rectangle(16, 0, 16, 16) ],
+  📦 [ key: "example-frame-0", rect: new Rectangle(0,  0, 16, 16) ],
+  📦 [ key: "example-frame-1", rect: new Rectangle(16, 0, 16, 16) ],
 ])
 ```
 
