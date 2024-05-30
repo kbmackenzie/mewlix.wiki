@@ -2,16 +2,16 @@
 
 This is affectionately nicknamed a **kitty train**:
 ```mewlix
-=^oxo^= (a) -> =^oxo^= (b) -> =^oxo^= (c) -> some_func(a, b, c)
+🐈 (a) -> 🐈 (b) -> 🐈 (c) -> 🐈 (d) -> 🐈 (e) -> some_func(a, b, c, d, e)
 ```
 
 Kitty trains can also be organized like this:
 ```mewlix
-=^oxo^= (a)
-  -> =^oxo^= (b)
-  -> =^oxo^= (c)
-  -> =^oxo^= (d)
-  -> =^oxo^= (e) -> some_func(a, b, c, d, e)
+🐈 (a)
+  -> 🐈 (b)
+  -> 🐈 (c)
+  -> 🐈 (d)
+  -> 🐈 (e) -> some_func(a, b, c, d, e)
 ```
 This can make them more readable when there are many parameters.
 

@@ -285,7 +285,7 @@ It expects the following arguments:
 2. A shelf.
 
 ```mewlix
-std.map(=^oxo^= (x) -> x * x, [1, 2, 3]) -- [1, 4, 9]
+std.map(🐈 (x) -> x * x, [1, 2, 3]) -- [1, 4, 9]
 ```
 
 ## std.filter
@@ -298,7 +298,7 @@ It expects the following arguments:
 2. A shelf.
 
 ```mewlix
-std.filter(=^oxo^= (x) -> x % 2 == 0, [1, 2, 3, 4]) -- [2, 4]
+std.filter(🐈 (x) -> x % 2 == 0, [1, 2, 3, 4]) -- [2, 4]
 ```
 
 ## std.fold
@@ -314,7 +314,7 @@ It expects the following arguments:
 A fold is a little hard to explain concisely, so I won't bother to explain it here. There are plenty of good resources for it online. Here's the [Wikipedia page on folds](https://en.wikipedia.org/wiki/Fold_(higher-order_function))!
 
 ```mewlix
-std.fold(=^oxo^= (acc, x) -> acc + x, 0, [1, 2, 3]) -- 6
+std.fold(🐈 (acc, x) -> acc + x, 0, [1, 2, 3]) -- 6
 ```
 
 ## std.any

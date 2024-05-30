@@ -79,7 +79,7 @@ Function pipes with higher order functions also become more readable:
 ```mewlix
 takes std.curry as c
 
-collection |> do c.map <- =^oxo^= (x) -> do action <- x
+collection |> do c.map <- 🐈 (x) -> do action <- x
 ```
 
 Do keep in mind, however, that the `do` expression treats *everything* to its right as a function argument. 
@@ -130,12 +130,16 @@ mew cat = =^-x-^= [
 ```
 A box is a collection of key-value pairs. Boxes are **reference types**. Mewlix also supports class-like boxes, called **clowders**. To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders)!
 
-## Function Expressions (`=^oxo^=`)
-An anonymous function can be created with the `=^oxo^=` expression:
+## Function Expressions (`🐈`)
+An anonymous function can be created with the `🐈` expression:
+```mewlix
+mew sum = 🐈 (a, b) -> a + b
 ```
+**Alternatively,** the `=^oxo^=` symbol can be used:
+```mewlix
 mew sum = =^oxo^= (a, b) -> a + b
 ```
-**Note:** The `=^oxo^=` expression is very useful for [kitty trains](https://github.com/kbmackenzie/mewlix/wiki/Kitty-Train)!
+**Note:** The `🐈` expression is very useful for [kitty trains](https://github.com/kbmackenzie/mewlix/wiki/Kitty-Train)!
 
 ## Clowder Instantiation
 You can create instances of a clowder with the `new` expression:
