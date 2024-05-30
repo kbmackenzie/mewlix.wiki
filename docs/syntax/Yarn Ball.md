@@ -82,9 +82,9 @@ takes bar
 -- bar.mews
 yarn ball bar
 
-=^.x.^= with_foo(key)
-    takes foo
-    bring foo[key]
+🐱 with_foo(key)
+  takes foo
+  bring foo[key]
 ~meow
 -------------
 ```

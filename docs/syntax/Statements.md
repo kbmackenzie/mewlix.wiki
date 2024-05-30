@@ -25,7 +25,13 @@ x = 2
 A constant, on the other hand, cannot have its value re-assigned. Erm, obviously. As you would expect.
 
 ## Functions
-A function is declared with the `=^.x.^=` statement:
+A function is declared with the `🐱` statement:
+```mewlix
+🐱 sum(a, b)
+  bring a + b
+~meow
+```
+**Alternatively**, the symbol `=^.x.^=` can be used:
 ```mewlix
 =^.x.^= sum(a, b)
   bring a + b
@@ -41,7 +47,7 @@ Alternatively, you may choose to use the **function assignment** syntax, assigni
 ```mewlix
 mew op = =^-x-^= []
 
-=^.x.^= [op.sum]()
+🐱 [op.sum]()
   bring a + b
 ~meow
 ```
@@ -54,7 +60,7 @@ The `bring` statement must always be followed by an expression. Even if it's not
 As early returns are a common pattern in imperative languageslanguages, Mewlix has the `run away` statement, which is designed for early returns and is purely syntactic sugar for `bring nothing`:
 
 ```mewlix
-=^.x.^= fight(monster)
+🐱 fight(monster)
   look if monster.level > 10
     run away
   ~meow
@@ -122,11 +128,11 @@ Colors = nothing    -- Runtime error!
 A clowder—the cat-oriented equivalent of a class—can be created with the `clowder` statement:
 ```mewlix
 clowder Animal
-  =^.x.^= wake(name)
+  🐱 wake(name)
     home.name = name
   ~meow
 
-  =^.x.^= speak()
+  🐱 speak()
     throw "Not implemented!"
   ~meow
 ~meow

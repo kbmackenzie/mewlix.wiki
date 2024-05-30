@@ -5,11 +5,11 @@ In Mewlix, classes are called **clowders**. If you're wondering: [a clowder is a
 We can define a new clowder with the `clowder` statement:
 ```mewlix
 clowder Cat
-  =^.x.^= wake(name)
+  🐱 wake(name)
     home.name = name
   ~meow
 
-  =^.x.^= introduction()
+  🐱 introduction()
     bring "meow, i'm " .. home.name
   ~meow
 ~meow
@@ -25,7 +25,7 @@ The `look outside()` expression can be used to invoke a parent clowder's constru
 When defining a clowder, we can specify inheritance with the `is` keyword:
 ```mewlix
 clowder Charlie is Cat
-  =^.x.^= wake()
+  🐱 wake()
     outside("charlie")
   ~meow
 ~meow
@@ -61,12 +61,12 @@ meow hi()                       -- Call method alias
 A clowder that inherits from another clowder can override its parent clowder's methods by simply re-defining them:
 ```mewlix
 clowder Bob is Cat
-  =^.x.^= wake()
+  🐱 wake()
     outside("bob")
   ~meow
 
   -- Override 'introduction' method from the Cat clowder.
-  =^.x.^= introduction()
+  🐱 introduction()
     bring "bob does not like introducing himself."
   ~meow
 ~meow
