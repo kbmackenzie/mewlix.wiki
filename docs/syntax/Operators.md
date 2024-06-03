@@ -2,7 +2,7 @@ All of Mewlix's operators are explained in this simple table:
 
 | Operator          | Type    | Description                                                                    |
 |-------------------|---------|--------------------------------------------------------------------------------|
-| look closely at   | prefix  | Asks for the type of its operand. See [this section](#look-closely-at).        |
+| type of           | prefix  | Asks for the type of its operand. See [this section](#type-of).                |
 | is                | infix   | Asks if a box is an instance of a clowder. See [this section](#is).            |
 | claw at           | prefix  | Asks all key-value pairs in a box as a shelf. See [this section](#claw-at).    |
 | ...?              | postfix | Asks length of shelf or string. **O(1)**. See [this section](#length-).        |
@@ -37,7 +37,7 @@ A list of operators in order of precedence, from highest to lowest, can be found
 **Note:** Operators with the same precedence are separated with a vertical bar (`|`).
 ```
 . | [] | ()
-look closely at | is | claw at | ...?
+type of | is | claw at | ...?
 paw at | push | knock over
 .. | in
 ^
@@ -132,7 +132,7 @@ It can, thus, be used as a simple way to **assert** a value is a number:
 +x  -- Throws an exception if 'x' isn't a number.
 
 -- It has a similar effect to this assertion:
-assert look closely at x == "number"
+assert type of x == "number"
 ```
 The one advantage of unary plus over `assert` is a more helpful error code—as `assert` errors will always have the type `CatOnComputer` regardless of the condition.
 
@@ -168,10 +168,10 @@ meow (x and y) == ((x nand y) nand (x nand y))
 -- prints: true
 ```
 
-## `look closely at`
-The `look closely at` operator allows you to inspect the **type** of a value at runtime:
+## `type of`
+The `type of` operator allows you to inspect the **type** of a value at runtime:
 ```mewlix
-look closely at ":3" |> std.meowf
+type of ":3" |> std.meowf
 -- prints: string
 ```
 It returns a string representation of the type.

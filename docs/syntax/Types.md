@@ -80,11 +80,11 @@ Say we were importing a foreign object through a [language extension](https://gi
 ```mewlix
 takes foreign_object
 
-meow (look closely at foreign_object)
+meow (type of foreign_object)
 -- prints: unrecognized
 ```
 The *'unrecognized'* type isn't really a type of its own, however.
 
-When the `look closely at` operator encounters a value that doesn't belong in Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a value—for example, a JavaScript object—to be considered as a valid Mewlix value. If such requirements aren't met, that value is considered *'unrecognized'* by the `look closely at` operator.
+When the `type of` operator receives a value that doesn't belong in Mewlix, it returns `'unrecognized'`. There are requirements that must be met for a value—for example, a JavaScript object—to be considered as a valid Mewlix value. If such requirements aren't met, that value is considered *'unrecognized'* by the `type of` operator.
 
 It'd thus be wrong to call *'unrecognized'* a Mewlix type: *'unrecognized'* represents any value that **isn't** a valid Mewlix type.
