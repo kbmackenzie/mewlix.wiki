@@ -222,7 +222,7 @@ A `throw` expression always throws errors with the `CatOnComputer` error code. T
 ## Error Handling
 The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` statement:
 ```mewlix
-watch attentively
+watch
   dummy()
 pounce on error
   meow :3"dummy() failed with: [error]!"
@@ -256,7 +256,7 @@ You're heavily discouraged from silencing any errors with the `ExternalError` er
 When you want to rethrow an error (without losing any of the special context JavaScript errors have behind the scenes), you can rethrow them with the `rethrow` keyword:
 
 ```mewlix
-watch attentively
+watch
   -- <logic>
 pounce on error
   look if error.id == std.error.ExternalError
