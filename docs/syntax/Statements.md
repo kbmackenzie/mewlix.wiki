@@ -214,17 +214,16 @@ When an assertion fails, an error is thrown. It functions very similarly to C's 
 
 Additionally, the compiler remembers what `.mews` file and what line number an assertion was defined in, and this information is included in the error message.
 
-## `throw`
-The `throw` expression is used to throw an error anywhere in your program:
+## `explode`
+The `explode` statement is used to throw an error anywhere in your program:
 ```mewlix
-throw "My error!"
+explode "HELP!!"
 ```
-The value passed to the `throw` expression is always converted to a string.
-The `throw` expression always returns `nothing`.
+The value passed to the `explode` statement is always converted to a string.
 
-When you throw an error with the `throw` expression, the name of the exact `.mews` file and line number where the assertion appears are remembered by the compiler and included in the error message for convenience.
+When you throw an error with the `explode` statement, the name of the exact `.mews` file and line number where the assertion appears are remembered by the compiler and included in the error message for convenience.
 
-A `throw` expression always throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](#error-handling) (right below)!
+Additionally, the `explode` statement throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](#error-handling) (right below)!
 
 ## Error Handling
 The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` statement:
@@ -246,21 +245,22 @@ The error value received in the `pounce on` block is always a special **box** wi
 There are 9 error codes, all explained in the table below:
 | Name              | Id | Description                                                       |
 |-------------------|----|-------------------------------------------------------------------|
-| TypeMismatch      | 0  | Thrown when operations receive a value of an unexpteced type.     |
+| TypeMismatch      | 0  | Thrown when operations receive a value of an unexpected type.     |
 | InvalidOperation  | 1  | Thrown when attempting to perform an invalid operation.           |
 | InvalidConversion | 2  | Thrown when a type conversion operation cannot be performed.      |
-| CatOnComputer     | 3  | Any error thrown with a `throw` expression or `assert` statement. |
+| CatOnComputer     | 3  | Any error thrown with the `explode` or `assert` statements.       |
 | Console           | 4  | Any error thrown by the console template's core.                  |
 | Graphic           | 5  | Any error thrown by the graphic template's core.                  |
 | InvalidImport     | 6  | Any error related to importing a yarn ball.                       |
-| CriticalError     | 7  | An edge case that hasn't been accounted for. Extremely rare.      |
+| CriticalError     | 7  | A critical error. See [this section](#critical-errors).           |
 | ExternalError     | 8  | A non-Mewlix error; a normal JavaScript error, for example.       |
 
 The [`std` yarn ball's `error` field](https://github.com/kbmackenzie/mewlix/wiki/std#stderror) contains a box with numeric constants representing the **id** of each error code.
 
 You're heavily discouraged from silencing any errors with the `ExternalError` error code.
 
-When you want to rethrow an error (without losing any of the special context JavaScript errors have behind the scenes), you can rethrow them with the `rethrow` keyword:
+### `rethrow`
+When you want to rethrow an error without losing any of the special context JavaScript errors have behind the scenes (such as stack traces), you can use the `rethrow` statement:
 
 ```mewlix
 watch
@@ -273,4 +273,5 @@ pounce on error
 ~meow
 ```
 
-If you ever encounter any errors with the `CriticalError` error code, please be sure to report them. Those are always edge cases and aren't meant to be thrown.
+### Critical Errors
+If you ever encounter any errors with the `CriticalError` error code, please be sure to report them. Those are always edge cases and are **never** meant to be thrown.

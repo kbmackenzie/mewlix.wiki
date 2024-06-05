@@ -40,7 +40,7 @@ The **only places** where implicit type conversion occurs in Mewlix are as follo
 - The `..` operator, which always stringifies its operands before concatenating them. See [this section](#string-concatenation-) for more information.
 - The `not` operator, which always converts its operand to a boolean value before negating it.
 - The `meow` expression, which must always convert its operand to a string before displaying it.
-- The `throw` expression, which converts its operand to a string to include it in the error message.
+- The `explode` expression, which converts its operand to a string to include it in the error message.
 - [Property lookup with the `[]` operator](https://github.com/kbmackenzie/mewlix/wiki/Expressions#property-lookup), as boxes can only have string keys.
 
 ## Truthy Values
