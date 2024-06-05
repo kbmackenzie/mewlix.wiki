@@ -73,3 +73,27 @@ clowder Bob is Cat
 
 mew bob = new Bob()
 ```
+
+## String Representation
+You can override how a clowder is stringified by defining a `.to_string()` method in your clowder:
+
+```mewlix
+clowder Bob is Cat
+  🐱 wake()
+    outside("bob")
+  ~meow
+
+  🐱 introduction()
+    bring "bob does not like introducing himself."
+  ~meow
+
+  🐱 to_string()
+    bring "bob does not need a string representation."
+  ~meow
+  
+~meow
+
+mew bob = new Bob()
+meow bob
+-- prints "bob does not need a string representation."
+```
