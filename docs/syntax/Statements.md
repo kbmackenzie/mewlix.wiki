@@ -69,7 +69,7 @@ As early returns are a common pattern in imperative languageslanguages, Mewlix h
 ```
 
 ## Cat Trees
-A cat tree is an [enum](https://en.wikipedia.org/wiki/Enumerated_type):
+A cat tree is structure resembling an [enum](https://en.wikipedia.org/wiki/Enumerated_type):
 ```mewlix
 cat tree Colors
   Pink
@@ -77,23 +77,29 @@ cat tree Colors
   Magenta
 ~meow
 ```
-Each cat tree constant is a special **box** with the following properties:
+Each key defined in the example above—`Pink`, `Purple` and `Magenta`—become constants inside the cat tree. Each constant is a assigned a numeric value in order.
+
+Cat tree constants are special boxes with the following properties:
 - **key**: The constant's string key.
 - **value**: The constant's numeric value.
-- **parent**: The name of the cat tree the constant belongs to.
+- **parent**: The name of the cat tree the constant belongs to, as a string.
+
+And the following methods:
+- **prev():** Return the cat tree value that comes before the current one, or nothing if there isn't one.
+- **next():** Return the cat tree value that comes after the current one, or nothing if there isn't one.
 
 Enumeration starts at 0, as the feline gods intended.
 
-From the cat tree in the example above, we would get:
+### Lookup
+Constants can be looked up inside a cat tree by their string key:
 ```mewlix
-meow Colors.Pink.key
--- prints: Pink
-
-meow Colors.Pink.value
--- prints: 0
-
-meow Colors.Pink.parent
--- prints: Colors
+meow Colors.Pink
+meow Colors['Pink']
+```
+... Or by their numeric value:
+```mewlix
+meow Colors[0]
+assert Colors.Pink == Colors[0]
 ```
 
 Additionally...
@@ -106,22 +112,23 @@ assert Colors.Pink == Colors.Pink
 
 ... Cat tree constants return an unique string when stringified:
 ```mewlix
-meow Colors.Pink
--- prints: Colors.Pink
+meow Colors.Pink        -- prints: Colors.Pink
+meow Colors[1]          -- prints: Colors.Purple
+meow Colors['Magenta']  -- prints: Colors.Magenta
 ```
 
 ... Cat tree constants can be used efficiently as box keys:
 ```mewlix
 mew hexcodes! = 📦 []
-hexcodes[Colors.Magenta] = "#FF00FF"
 
-meow hexcodes[Colors.Magenta]
--- prints: #FF00FF
+hexcodes[Colors.Pink]    = "#ff8080"
+hexcodes[Colors.Purple]  = "#8000ff"
+hexcodes[Colors.Magenta] = "#ff0080"
 ```
 
 **Note:** Cat tree bindings are constant; you cannot re-assign them:
 ```mewlix
-Colors = nothing    -- Runtime error!
+Colors = nothing        -- Runtime error!
 ```
 
 ## Clowders
