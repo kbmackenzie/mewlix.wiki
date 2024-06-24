@@ -24,7 +24,6 @@ entrypoint: main
 port: auto
 sources: []
 assets: []
-specialImports: {}
 flags: []
 ```
 
@@ -68,11 +67,6 @@ A list of paths for your project's source files. Instead of listing individual f
 A list of paths for your project's 'assets': any files you wish to include in the build output. When you build a project, all asset files are copied to the `build/` folder. If you include a directory in this list, the entire directory and all of its subdirectories are copied recursively.
 
 **Note:** All paths added to this list should be **relative to the project's root folder**; that is, the folder where your project's `mewlix.yaml` file is. Be sure to keep all your asset files inside of your project folder. Paths to files outside of the project folder will lead to a compiler error.
-
-## Special Imports
-The `specialImports` field is a little unique: It can be used to safely extend the language by injecting custom JavaScript expressions *at compile time*. Each expression is bound to a key, and can be imported like a normal yarn ball.
-
-Read the [documentation page on special imports](https://github.com/kbmackenzie/mewlix/wiki/Special-Imports) to learn more!
 
 ## Flags
 Additional flags you can pass to the Mewlix compiler. This list can contain the following values:
