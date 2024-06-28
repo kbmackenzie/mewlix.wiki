@@ -36,32 +36,32 @@ Available commands:
 
 ## `new --help`
 ```
-Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-l|--library)]
+Usage: mewlix new [NAME] [(-c|--console) | (-g|--graphic) | (-n|--node)]
 
   Create a new project in the current directory
 
 Available options:
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             Library template
+  -n,--node                Node.js template
   -h,--help                Show this help text
 ```
 
 ## `build --help`
 ```
-Usage: mewlix build [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
-                    [(-c|--console) | (-g|--graphic) | (-l|--library)] 
+Usage: mewlix build [FILES] [-o|--name STRING] [-e|--entrypoint KEY] 
+                    [(-c|--console) | (-g|--graphic) | (-n|--node)] 
                     [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
                     [--no-readme] [-s|--standalone]
 
   Build project
 
 Available options:
-  -n,--name STRING         Project name
+  -o,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             Library template
+  -n,--node                Node.js template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
   -p,--pretty              Prettify compiler output
@@ -73,19 +73,19 @@ Available options:
 
 ## `run --help`
 ```
-Usage: mewlix run [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
-                  [(-c|--console) | (-g|--graphic) | (-l|--library)] 
+Usage: mewlix run [FILES] [-o|--name STRING] [-e|--entrypoint KEY] 
+                  [(-c|--console) | (-g|--graphic) | (-n|--node)] 
                   [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
                   [--no-readme] [-s|--standalone] [--port INT] [--no-browser]
 
   Run project
 
 Available options:
-  -n,--name STRING         Project name
+  -o,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             Library template
+  -n,--node                Node.js template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
   -p,--pretty              Prettify compiler output
@@ -99,19 +99,19 @@ Available options:
 
 ## `package --help`
 ```
-Usage: mewlix package [FILES] [-n|--name STRING] [-e|--entrypoint KEY] 
-                      [(-c|--console) | (-g|--graphic) | (-l|--library)] 
+Usage: mewlix package [FILES] [-o|--name STRING] [-e|--entrypoint KEY] 
+                      [(-c|--console) | (-g|--graphic) | (-n|--node)] 
                       [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
                       [--no-readme] [-s|--standalone]
 
   Package project's build output into a .zip archive
 
 Available options:
-  -n,--name STRING         Project name
+  -o,--name STRING         Project name
   -e,--entrypoint KEY      Project entrypoint
   -c,--console             Console template
   -g,--graphic             Graphic template
-  -l,--library             Library template
+  -n,--node                Node.js template
   -a,--asset PATH          Project asset
   -q,--quiet               Silence compiler messages
   -p,--pretty              Prettify compiler output

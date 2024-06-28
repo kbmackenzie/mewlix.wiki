@@ -43,14 +43,14 @@ Your project's `mode` determines what template the compiler will use when buildi
 There are **three** available project modes:
 | Mode    | Description                                                  |
 |---------|--------------------------------------------------------------|
-| console | Runs a virtual console UI.                                   |
-| graphic | Runs a small game engine, meant for HTML5 games.             |
-| library | No custom HTML/CSS; bundle scripts for use in Node.js.       |
+| console | A virtual console.                                           |
+| graphic | A little game framework for pixel games.                     |
+| node    | No HTML/CSS; bundle scripts for use in Node.js.              |
 
 To learn more, read the documentation page for each project mode:
 - [Console template](https://github.com/kbmackenzie/mewlix/wiki/console-template)
 - [Graphic template](https://github.com/kbmackenzie/mewlix/wiki/graphic-template)
-- [Library template](https://github.com/kbmackenzie/mewlix/wiki/library-template)
+- [Node template](https://github.com/kbmackenzie/mewlix/wiki/node-template)
 
 ## Entrypoint
 The string key for your project's main yarn ball: the yarn ball that will be evaluated first at runtime. This field is optional, and its default key is `main`.
@@ -97,7 +97,7 @@ Its behavior differs based on project mode:
 |---------|--------------------------------------------------------------|
 | console | Runs the project in a local HTTP server.                     |
 | graphic | Runs the project in a local HTTP server.                     |
-| library | Runs the project using Node.js, if available.                |
+| node    | Runs the project using Node.js, if available.                |
 
 When you run this command, the compiler will look for a project file, read it, build the project if it hasn't yet been built, and then run the built project.
 
