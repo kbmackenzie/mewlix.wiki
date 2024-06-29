@@ -48,6 +48,15 @@ You're still free to export setters for fields in a yarn ball. Those will work f
 ## Exporting Values
 A yarn ball always exports all of its top-level bindings. No explicit 'export'-like statement is required.
 
+**All** top-level bindings are exported—except those with names beginning with an underscore (`_`):
+```mewlix
+-- Public field (exported):
+mew pub = "This is a public variable!"
+
+-- Private field (not exported):
+mew _priv = "This is a private variable!"
+```
+
 ## Implicit Imports
 The compiler implicit imports the `std` yarn ball on every module when it compiles them. There's a reason why: the `std` yarn ball contains functions that cover for Mewlix's limitations, such as string manipulation. [Read the documentation for the `std` yarn ball](https://github.com/kbmackenzie/mewlix/wiki/std) for more information.
 
