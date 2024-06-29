@@ -445,3 +445,10 @@ It contains the following methods:
 | set_pixel | `(number, number, Color) -> nothing` | Set color of pixel at position (x, y).                |
 | get_pixel | `(number, number) -> Color`          | Get color of pixel at position (x, y) as a Color box. |
 | to_sprite | `(string) -> nothing`                | Create a new sprite associated with a string key.     |
+
+## graphic.page_background
+**type:** `(🐱) -> nothing | where 🐱 ∈ { string, Color }`
+
+Set the background color for the body of the page—as in, the page itself, not the canvas.
+
+To paint the canvas' background instead, use [graphic.paint](#graphicpaint)
