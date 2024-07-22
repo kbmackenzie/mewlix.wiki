@@ -111,13 +111,13 @@ The `in` operator asks if its left operand is contained in its right operand. It
 It behaves differently based on the **type** of its right operand:
 | Type   | Behavior of `in`                                                                                       |
 |--------|--------------------------------------------------------------------------------------------------------|
-| shelf  | Asks whether the shelf contains the value in the left operand.                                         |
+| shelf  | Asks whether the shelf contains the left operand.                                         |
 | string | Given the left operand is a string, asks whether the left operand is a substring of the right operand. |
-| box    | Given the left operand is a string, asks whether the string in the left operand is a key in the box.   |
+| box    | Given the left operand is a string, asks whether its left operand is a key in the box.   |
 | ...    | Throws an exception for any other type.                                                                |
 
 ## `is`
-The `is` operator asks whether its left operand is an instance of the clowder in the right operand. It always returns a boolean.
+The `is` operator asks whether its left operand is a clowder instance of its right operand.
 ```mewlix
 meow (bird is Cat)
 -- prints: false
@@ -141,7 +141,9 @@ The one advantage of unary plus over `assert` is a more helpful error code—as 
 ## Modulo (`%`)
 The modulo (`%`) operator performs, as you might imagine, a [modulo](https://en.wikipedia.org/wiki/Modulo) operation.
 
-It's slightly different from the module operator found in languages like C and JavaScript: While C's modulo operator's result always has the same sign as the *dividend*, an accurate modulo operation's result always has the same sign as the divisor. You can read more about the topic [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder#description)!
+**Note:** It's different from the remainder operator (`%`) found in languages like C and JavaScript; although that difference isn't noticeable for positive numbers.
+
+A concise explanation of the difference can be found [here](https://stackoverflow.com/a/13683709).
 
 ## Ternary Operator
 The conditional operator, also known as the *ternary operator*, is better understood by example:
