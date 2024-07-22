@@ -1,4 +1,4 @@
-Mewlix has a lot of expressions, most of which are composed of other expressions. This document explains the most important ones in depth.
+A concise explanation of the most important expressions in Mewlix.
 
 Reading the [operator table](https://github.com/kbmackenzie/mewlix/wiki/Operators) is highly recommended before reading this document!
 
