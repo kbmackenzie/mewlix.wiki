@@ -19,6 +19,8 @@ The `wake()` method is our clowder's **constructor**. When you create a new inst
 
 The `home` keyword can be used inside methods to refer to the clowder instance that owns that method. A method is always bound to the clowder instance that owns it upon instantiation. This keyword is **only valid inside methods**. To learn more, read [this section](#method-ownership).
 
+The `outside` keyword can be used to refer to the clowder instance's parent instance. This keyword is **only valid inside methods**.
+
 The `look outside()` expression can be used to invoke a parent clowder's constructor.
 
 ## Inheritance
@@ -26,12 +28,12 @@ When defining a clowder, we can specify inheritance with the `is` keyword:
 ```mewlix
 clowder Charlie is Cat
   🐱 wake()
-    outside("charlie")
+    look outside("charlie")
   ~meow
 ~meow
 ```
 
-As you can see, you can call the parent clowder's constructor with `outside()`.
+As you can see, you can call the parent clowder's constructor with `look outside()`.
 You can also override methods defined in a parent clowder by simply re-defining them in the child clowder.
 
 In this example, if we instantiate `Charlie` and call the `introduction()` method, we receive the following input:
@@ -72,28 +74,4 @@ clowder Bob is Cat
 ~meow
 
 mew bob = new Bob()
-```
-
-## String Representation
-You can override how a clowder is stringified by defining a `.to_string()` method in your clowder:
-
-```mewlix
-clowder Bob is Cat
-  🐱 wake()
-    outside("bob")
-  ~meow
-
-  🐱 introduction()
-    bring "bob does not like introducing himself."
-  ~meow
-
-  🐱 to_string()
-    bring "bob does not need a string representation."
-  ~meow
-  
-~meow
-
-mew bob = new Bob()
-meow bob
--- prints "bob does not need a string representation."
 ```
