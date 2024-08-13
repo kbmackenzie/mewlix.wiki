@@ -61,7 +61,7 @@ As early returns are a common pattern in imperative languageslanguages, Mewlix h
 
 ```mewlix
 🐱 fight(monster)
-  look if monster.level > 10
+  pounce when monster.level > 10
     run away
   ~meow
   attack(monster)
@@ -152,22 +152,22 @@ Animal = nothing    -- Runtime error!
 To learn more, read the [documentation page on clowders](https://github.com/kbmackenzie/mewlix/wiki/Clowders).
 
 ## Control Flow
-A simple *'if/else'* conditional can be written with a `look if/else just` statement:
+A simple *'if/else'* conditional can be written with a `pounce when/else hiss` statement:
 ```mewlix
-look if x < 10
+pounce when x < 10
   meow "x is less than 10"
-else just
+else hiss
   meow "x is greater or equal to 10"
 ~meow
 ```
 
-If you need more levels of nested conditionals, you can use `or if maybe`:
+If you need more levels of nested conditionals, you can use `or when`:
 ```mewlix
-look if x < 10
+pounce when x < 10
   meow "x is less than 10"
-or if x == 10
+or when x == 10
   meow "x is 10"
-else just
+else hiss
   meow "x is greater than 10"
 ~meow
 ```
@@ -226,7 +226,7 @@ When you throw an error with the `explode` statement, the name of the exact `.me
 Additionally, the `explode` statement throws errors with the `CatOnComputer` error code. To learn more about error codes, read the [documentation page on error handling](#error-handling) (right below)!
 
 ## Error Handling
-The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce` statement:
+The cat-oriented equivalent of a `try/catch` statement is the `watch/pounce on` statement:
 ```mewlix
 watch
   dummy()
@@ -266,7 +266,7 @@ When you want to rethrow an error without losing any of the special context Java
 watch
   -- <logic>
 pounce on error
-  look if error.id == std.error.ExternalError
+  pounce when error.id == std.error.ExternalError
     rethrow
   ~meow
   -- ... <rest of logic>

@@ -7,11 +7,11 @@ While **line breaks** have great meaning in Mewlix when parsing statements, any 
 As an example, this:
 ```mewlix
 🐱 fib(n)
-  look if n == 0
+  pounce when n == 0
     bring 0
   ~meow
 
-  look if n == 1
+  pounce when n == 1
     bring 1
   ~meow
 
@@ -21,11 +21,11 @@ As an example, this:
 ... Will be parsed the same way as this:
 ```mewlix
 🐱 fib(n)
-look if n == 0
+pounce when n == 0
 bring 0
 ~meow
 
-look if n == 1
+pounce when n == 1
 bring 1
 ~meow
 
@@ -43,8 +43,8 @@ Wherever line breaks are required, you can instead use a **semicolon** to achiev
 As an example, let's rewrite `fib` with a few semicolons:
 ```
 🐱 fib(n)
-  look if n == 0; bring 0; ~meow
-  look if n == 1; bring 1; ~meow
+  pounce when n == 0; bring 0; ~meow
+  pounce when n == 1; bring 1; ~meow
 
   bring fib(n - 1) + fib(n - 2)
 ~meow
