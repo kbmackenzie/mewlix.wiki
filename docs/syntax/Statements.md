@@ -176,6 +176,7 @@ else hiss
 A simple *'while'* loop can be written with the `stare while` statement:
 ```mewlix
 stare while x > 0
+  -- ... <logic> ...
   x = x - 1
 ~meow
 ```
