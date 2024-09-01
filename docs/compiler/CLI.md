@@ -76,7 +76,8 @@ Available options:
 Usage: mewlix run [FILES] [-o|--name STRING] [-e|--entrypoint KEY] 
                   [(-c|--console) | (-g|--graphic) | (-n|--node)] 
                   [-a|--asset PATH] [-q|--quiet] [-p|--pretty] [--no-std] 
-                  [--no-readme] [-s|--standalone] [--port INT] [--no-browser]
+                  [--no-readme] [-s|--standalone] [--port INT] [-r|--rebuild] 
+                  [--no-browser]
 
   Run project
 
@@ -93,6 +94,7 @@ Available options:
   --no-readme              Do not auto-generate a README file
   -s,--standalone          Ignore project file, use project defaults
   --port INT               Port number to use when running project
+  -r,--rebuild             Rebuild project
   --no-browser             Don't launch web browser when running project
   -h,--help                Show this help text
 ```
